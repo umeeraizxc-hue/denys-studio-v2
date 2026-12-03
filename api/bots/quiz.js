@@ -5,7 +5,7 @@ const TASKS = { land: ['Лендінг під рекламу', 3000], calc: ['С
 const TERMS = { fast: ['Терміново (2–3 дні)', 1000], std: ['Стандарт (4–6 днів)', 0], flex: ['Не горить (1–2 тижні)', 0] };
 
 export async function handleQuizUpdate(update, token) {
-  if (update.callback_query) {
+  if (update.callback_query?.message) {
     const cq = update.callback_query;
     const chatId = cq.message.chat.id;
     const msgId = cq.message.message_id;
@@ -82,7 +82,7 @@ export async function handleQuizUpdate(update, token) {
         },
       });
       await notifyAdmin(token,
-        `🔥 <b>Новий прорахунок у Quiz Bot</b>\n👤 ${userLabel(cq.from)}\n• Ніша: ${NICHES[niche]}\n• Формат: ${TASKS[task]?.[0]}\n• Вилка: ${base}–${max} грн`
+        `🔥 <b>Новий прорахунок · Quiz</b>\n👤 ${userLabel(cq.from)}\n• Ніша: ${NICHES[niche]}\n• Формат: ${TASKS[task]?.[0]}\n• Вилка: ${base}–${max} грн`
       );
       return;
     }
@@ -98,7 +98,7 @@ export async function handleQuizUpdate(update, token) {
       reply_markup: { remove_keyboard: true },
     });
     await notifyAdmin(token,
-      `📞 <b>Гарячий лід (Quiz Bot)</b>\n👤 ${userLabel(msg.from)}\n📱 Телефон: <code>${msg.contact.phone_number}</code>`
+      `📞 <b>Новий контакт · Quiz</b>\n👤 ${userLabel(msg.from)}\n📱 Телефон: <code>${escapeHtml(msg.contact.phone_number)}</code>`
     );
     return;
   }
@@ -123,7 +123,7 @@ export async function handleQuizUpdate(update, token) {
     await sendMessage(token, chatId, '✅ Повідомлення передано менеджеру! Якщо хочете пройти квіз заново — натисніть /start.', {
       reply_markup: { remove_keyboard: true },
     });
-    await notifyAdmin(token, `💬 <b>Повідомлення / контакт (Quiz Bot)</b>\n👤 ${userLabel(msg.from)}\n📝 ${escapeHtml(msg.text)}`);
+    await notifyAdmin(token, `💬 <b>Повідомлення · Quiz</b>\n👤 ${userLabel(msg.from)}\n📝 ${escapeHtml(msg.text)}`);
   }
 }
 

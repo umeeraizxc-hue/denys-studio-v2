@@ -2,9 +2,9 @@
 
 | Бот | Змінна з токеном | Вебхук | Mini App за командою `/app` |
 | --- | --- | --- | --- |
-| Quiz Lead Bot | `BOT_QUIZ_TOKEN` | `/api/bots/quiz` | DROP Store |
-| Support & CRM Bot | `BOT_SUPPORT_TOKEN` | `/api/bots/support` | BLADE Barbershop |
-| Funnel & Booking Bot | `BOT_FUNNEL_TOKEN` | `/api/bots/funnel` | BREW Coffee |
+| Quiz | `BOT_QUIZ_TOKEN` | `/api/bots/quiz` | DROP Store |
+| Support | `BOT_SUPPORT_TOKEN` | `/api/bots/support` | BLADE Barbershop |
+| Booking | `BOT_FUNNEL_TOKEN` | `/api/bots/funnel` | BREW Coffee |
 
 1. Створіть трьох ботів через офіційний `@BotFather`. Збережіть їхні токени в захищеному місці. Відкрийте кожен чат і надішліть `/start`, щоб бот міг надсилати вам сповіщення.
 2. Додайте змінні до **Project Settings → Environment Variables** на Vercel для середовища **Production**. Потрібні три токени, `ADMIN_CHAT_ID` і `PUBLIC_BASE_URL` з HTTPS-адресою опублікованого сайту. Створіть секрет командою `openssl rand -hex 32` і додайте його як `TELEGRAM_WEBHOOK_SECRET`. Запустіть новий деплой після збереження змінних.

@@ -16,7 +16,7 @@
 * `/miniapps/brew-order` → `MINIAPPS/brew-order/index.html` (BREW — предзаказ кофе + лояльность)
 
 ## 3 независимых Telegram-бота (Vercel Serverless + локальный запуск)
-* `/api/bots/quiz` → `api/bots/quiz.js` (Quiz Lead Bot — квиз-калькулятор заявок)
-* `/api/bots/support` → `api/bots/support.js` (Support & CRM Bot — FAQ + тикеты)
-* `/api/bots/funnel` → `api/bots/funnel.js` (Funnel & Booking Bot — чек-лист + запись)
+* `/api/bots/quiz` → `api/bots/quiz.js` (Quiz — квиз-калькулятор заявок)
+* `/api/bots/support` → `api/bots/support.js` (Support — FAQ + тикеты)
+* `/api/bots/funnel` → `api/bots/funnel.js` (Booking — чек-лист + запись)
 * Инструкция запуска: `BOTS_SETUP.md`

@@ -60,6 +60,7 @@
     .field { width:100%; padding:11px 13px; border-radius:10px; border:1px solid var(--line); background:var(--bg); font:inherit; font-size:14px; margin-bottom:10px; }
     .promo-row { display:flex; gap:8px; margin:12px 0; }
     .promo-row input { flex:1; margin:0; }
+    .promo-error { margin: -4px 0 12px; color: #902020; font-size: 13px; }
     .promo-apply { padding:0 14px; border-radius:10px; border:1px solid var(--text); background:var(--surface); font-weight:700; font-size:13px; cursor:pointer; }
     .summary-row { display:flex; justify-content:space-between; font-size:14px; margin:6px 0; color:var(--muted); }
     .summary-row.total { font-weight:800; font-size:16px; color:var(--text); padding-top:8px; border-top:1px solid var(--line); }
@@ -153,7 +154,11 @@
       document.getElementById('cartCount').textContent = count;
       const bar = document.getElementById('fallbackBar'), btn = document.getElementById('fallbackBtn');
       const cartOpen = document.getElementById('cartOverlay').classList.contains('open');
-      if (!count) { bar.classList.remove('visible'); if (isTg) tg.MainButton.hide(); return; }
+      const productOpen = document.getElementById('productOverlay').classList.contains('open');
+      const promo = document.getElementById('copyPromo');
+      promo.textContent = promoApplied ? 'DROP10 ✓' : 'DROP10';
+      promo.setAttribute('aria-pressed', String(promoApplied));
+      if (!count || productOpen || (cartOpen && !isTg)) { bar.classList.remove('visible'); if (isTg) tg.MainButton.hide(); return; }
       const label = cartOpen ? `Підтвердити замовлення · ${fmt(total())}` : `Кошик (${count}) · ${fmt(total())}`;
       if (isTg) { tg.MainButton.setText(label); tg.MainButton.show(); tg.MainButton.offClick(onMain); tg.MainButton.onClick(onMain); }
       else { btn.textContent = label; bar.classList.add('visible'); }
@@ -173,6 +178,7 @@
     function openProduct(id) {
       haptic('light'); selectedProduct = PRODUCTS.find(p => p.id === id); selectedSize = 'EU 42'; renderProductSheet();
       document.getElementById('productOverlay').classList.add('open');
+      syncMainButton();
       if (isTg) { tg.BackButton.show(); tg.BackButton.onClick(closeModals); }
     }
     function renderProductSheet() {
@@ -194,9 +200,24 @@
     function renderCartSheet() {
       const el = document.getElementById('cartSheet');
       if (!cart.length) { el.innerHTML = `<div class="sheet-handle"></div><div class="sheet-head"><h2 class="sheet-title">Кошик</h2><button aria-label="Закрити" class="close-btn" onclick="closeModals()">✕</button></div><p style="color:var(--muted);text-align:center;padding:24px 0;">Кошик порожній — оберіть пару з каталогу.</p>`; return; }
-      el.innerHTML = `<div class="sheet-handle"></div><div class="sheet-head"><h2 class="sheet-title">Оформлення</h2><button aria-label="Закрити" class="close-btn" onclick="closeModals()">✕</button></div>${cart.map((i,idx)=>`<div class="cart-item"><div><div style="font-weight:700;font-size:14px;">${i.name}</div><div style="font-size:12px;color:var(--muted);">${i.size} · ${fmt(i.price)}</div></div><div class="qty-row"><button class="qty-btn" data-d="-1" data-i="${idx}">−</button><span style="font-family:'JetBrains Mono',monospace;font-size:13px;">${i.qty}</span><button class="qty-btn" data-d="1" data-i="${idx}">+</button></div></div>`).join('')}<div class="promo-row"><input class="field" id="promoInput" placeholder="Промокод (DROP10)" value="${promoApplied?'DROP10':''}"><button class="promo-apply" id="applyPromoBtn" type="button">${promoApplied?'✓ −10%':'Застосувати'}</button></div><div class="summary-row"><span>Товари</span><span>${fmt(subtotal())}</span></div>${promoApplied?`<div class="summary-row" style="color:var(--green);"><span>Промокод DROP10 (−10%)</span><span>−${fmt(subtotal()-total())}</span></div>`:''}<div class="summary-row total"><span>До сплати</span><span>${fmt(total())}</span></div><button class="btn-full" style="margin-top:14px;" onclick="submitOrder()">Оформити замовлення · ${fmt(total())}</button>`;
+      el.innerHTML = `<div class="sheet-handle"></div><div class="sheet-head"><h2 class="sheet-title">Оформлення</h2><button aria-label="Закрити" class="close-btn" onclick="closeModals()">✕</button></div>${cart.map((i,idx)=>`<div class="cart-item"><div><div style="font-weight:700;font-size:14px;">${i.name}</div><div style="font-size:12px;color:var(--muted);">${i.size} · ${fmt(i.price)}</div></div><div class="qty-row"><button class="qty-btn" data-d="-1" data-i="${idx}">−</button><span style="font-family:'JetBrains Mono',monospace;font-size:13px;">${i.qty}</span><button class="qty-btn" data-d="1" data-i="${idx}">+</button></div></div>`).join('')}<div class="promo-row"><input class="field" id="promoInput" aria-label="Промокод" aria-describedby="promo-error" placeholder="Промокод (DROP10)" value="${promoApplied?'DROP10':''}"><button class="promo-apply" id="applyPromoBtn" type="button">${promoApplied?'✓ −10%':'Застосувати'}</button></div><p class="promo-error" id="promo-error" role="status" hidden></p><div class="summary-row"><span>Товари</span><span>${fmt(subtotal())}</span></div>${promoApplied?`<div class="summary-row" style="color:var(--green);"><span>Промокод DROP10 (−10%)</span><span>−${fmt(subtotal()-total())}</span></div>`:''}<div class="summary-row total"><span>До сплати</span><span>${fmt(total())}</span></div><button class="btn-full" style="margin-top:14px;" onclick="submitOrder()">Оформити замовлення · ${fmt(total())}</button>`;
       el.querySelectorAll('.qty-btn').forEach(b => b.onclick = () => { haptic('light'); const idx = Number(b.dataset.i); cart[idx].qty += Number(b.dataset.d); if (cart[idx].qty <= 0) cart.splice(idx,1); renderCartSheet(); syncMainButton(); });
-      document.getElementById('applyPromoBtn').onclick = () => { if (document.getElementById('promoInput').value.trim().toUpperCase()==='DROP10') { promoApplied=true; haptic('medium'); renderCartSheet(); syncMainButton(); } };
+      const input = document.getElementById('promoInput');
+      const error = document.getElementById('promo-error');
+      input.oninput = () => { error.hidden = true; };
+      function applyPromo() {
+        if (input.value.trim().toUpperCase() !== 'DROP10') {
+          error.textContent = 'Промокод не знайдено. Спробуйте DROP10.';
+          error.hidden = false;
+          return;
+        }
+        promoApplied = true;
+        haptic('medium');
+        renderCartSheet();
+        syncMainButton();
+      }
+      document.getElementById('applyPromoBtn').onclick = applyPromo;
+      input.onkeydown = event => { if (event.key === 'Enter') applyPromo(); };
     }
     function submitOrder() {
       if (!cart.length) return;
@@ -214,7 +235,7 @@
     document.getElementById('openCartBtn').onclick = openCart;
     document.getElementById('productOverlay').onclick = e => { if (e.target.id==='productOverlay') closeModals(); };
     document.getElementById('cartOverlay').onclick = e => { if (e.target.id==='cartOverlay') closeModals(); };
-    document.getElementById('copyPromo').onclick = () => { promoApplied=true; haptic('light'); document.getElementById('copyPromo').textContent='DROP10 ✓'; syncMainButton(); };
+    document.getElementById('copyPromo').onclick = () => { promoApplied=true; haptic('light'); syncMainButton(); };
     document.addEventListener('keydown', event => { if (event.key === 'Escape') closeModals(); });
     renderFilters(); renderGrid(); syncMainButton();
   </script>

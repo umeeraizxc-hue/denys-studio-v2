@@ -9,7 +9,7 @@ const MAIN_MENU = {
 };
 
 export async function handleSupportUpdate(update, token) {
-  if (update.callback_query) {
+  if (update.callback_query?.message) {
     const cq = update.callback_query;
     const chatId = cq.message.chat.id;
     const msgId = cq.message.message_id;
@@ -53,18 +53,18 @@ export async function handleSupportUpdate(update, token) {
       const topic = data.replace('sup:topic:', '');
       const ticketId = '#' + Math.floor(1000 + Math.random() * 9000);
       await editMessageText(token, chatId, msgId,
-        `✅ <b>Звернення ${ticketId} створено!</b>\nТема: ${topic}\n\nМенеджер уже бачить заявку і зв’яжеться з вами протягом 10 хвилин. Можете дописати деталі або номер замовлення просто сюди.`,
+        `✅ <b>Звернення ${ticketId} створено!</b>\nТема: ${topic}\n\nМенеджер отримав тему звернення й напише вам для уточнення.`,
         { reply_markup: { inline_keyboard: [[{ text: '← Головне меню', callback_data: 'sup:home' }]] } }
       );
       await notifyAdmin(token,
-        `🎫 <b>Новий тікет ${ticketId}</b>\n👤 ${userLabel(cq.from)}\n📌 Тема: ${topic}`,
+        `🎫 <b>Звернення ${ticketId} · Support</b>\n👤 ${userLabel(cq.from)}\n📌 Тема: ${topic}`,
         { reply_markup: { inline_keyboard: [[{ text: `✅ Взяти ${ticketId} в роботу`, callback_data: `sup:take:${ticketId}` }]] } }
       );
       return;
     }
     if (data.startsWith('sup:take:')) {
-      const ticketId = data.replace('sup:take:', '');
-      return editMessageText(token, chatId, msgId, `${cq.message.text}\n\n🟢 <b>Взято в роботу</b> (${userLabel(cq.from)})`);
+      if (String(chatId) !== process.env.ADMIN_CHAT_ID) return;
+      return editMessageText(token, chatId, msgId, `${escapeHtml(cq.message.text)}\n\n🟢 <b>Взято в роботу</b> (${userLabel(cq.from)})`);
     }
   }
 
@@ -83,7 +83,7 @@ export async function handleSupportUpdate(update, token) {
   const ticketId = '#' + Math.floor(1000 + Math.random() * 9000);
   await sendMessage(token, chatId, `✅ Звернення <b>${ticketId}</b> передано менеджеру. Відповімо найближчим часом!`, { reply_markup: MAIN_MENU });
   await notifyAdmin(token,
-    `🎫 <b>Нове звернення ${ticketId}</b>\n👤 ${userLabel(msg.from)}\n📝 ${escapeHtml(msg.text)}`,
+    `🎫 <b>Звернення ${ticketId} · Support</b>\n👤 ${userLabel(msg.from)}\n📝 ${escapeHtml(msg.text)}`,
     { reply_markup: { inline_keyboard: [[{ text: `✅ Взяти ${ticketId} в роботу`, callback_data: `sup:take:${ticketId}` }]] } }
   );
 }

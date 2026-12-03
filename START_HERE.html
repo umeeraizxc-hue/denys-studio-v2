@@ -1990,6 +1990,8 @@
     .stack-hint { color: #e2d4e1; }
     .section-title { font-size: clamp(33px, 4.4vw, 64px); letter-spacing: -.045em; max-width: 19ch; }
     .site-card { box-shadow: none; }
+    .bot-chat-avatar { margin-bottom: 3px; }
+    .bot-chat-avatar img { width: 32px; height: 32px; border-radius: 50%; }
     .mini-cover { width: 100%; height: 86px; object-fit: cover; object-position: center; border-radius: 5px; margin-bottom: 7px; }
     .cta-panel { background: var(--plum); }
     @media (max-width: 850px) {
@@ -2662,9 +2664,10 @@
         <!-- TAB PANEL 3: 3 STANDALONE TELEGRAM BOTS -->
         <div class="tab-panel" id="panel-bots" role="tabpanel" aria-labelledby="tab-bots">
           <div class="tri-grid">
-            <!-- Bot 1: Quiz Lead Bot -->
+            <!-- Bot 1 -->
             <article class="product-card">
-              <div class="bot-chat-stage" aria-label="Прев’ю діалогу Quiz Lead Bot">
+              <div class="bot-chat-stage" aria-label="Прев’ю діалогу Quiz">
+                <div class="bot-chat-avatar" aria-hidden="true"><img src="BOTS/avatars/quiz.webp" alt="" width="32" height="32" loading="lazy"></div>
                 <div class="chat-bubble chat-bubble--bot">
                   Крок 3/4 · Коли плануєте запуск проєкту?
                 </div>
@@ -2672,7 +2675,7 @@
                   Протягом цього тижня ⚡️
                 </div>
                 <div class="chat-bubble chat-bubble--bot">
-                  Готово! Орієнтовна вилка: <strong>7 500 – 9 000 грн</strong> (3–4 дні). Залиште контакт, щоб зафіксувати кошторис:
+                  Готово! Орієнтовна вилка: <strong>5 500 – 7 500 грн</strong>. Залиште контакт, щоб зафіксувати кошторис:
                 </div>
                 <div class="chat-inline-grid" aria-hidden="true">
                   <span class="chat-inline-btn chat-inline-btn--wide">📱 Поділитися номером у 1 дотик</span>
@@ -2681,7 +2684,7 @@
               <div class="product-body">
                 <div>
                   <span class="card-mono-num">01 / 03 · Таргет та лідогенерація</span>
-                  <h3 class="product-title">Quiz Lead Bot — Квіз-калькулятор заявок</h3>
+                  <h3 class="product-title">Quiz — Квіз-калькулятор заявок</h3>
                   <p class="product-desc">
                     Конвертує холодний трафік із реклами Instagram/TikTok у прогріті ліди за 30 секунд: 4 питання з кнопками, миттєвий прорахунок вилки бюджету та передача контакту в чат власника.
                   </p>
@@ -2697,14 +2700,15 @@
               </div>
             </article>
 
-            <!-- Bot 2: Support & CRM Bot -->
+            <!-- Bot 2 -->
             <article class="product-card">
-              <div class="bot-chat-stage" aria-label="Прев’ю діалогу Support & CRM Bot">
+              <div class="bot-chat-stage" aria-label="Прев’ю діалогу Support">
+                <div class="bot-chat-avatar" aria-hidden="true"><img src="BOTS/avatars/support.webp" alt="" width="32" height="32" loading="lazy"></div>
                 <div class="chat-bubble chat-bubble--user">
                   📦 Залишити звернення щодо замовлення
                 </div>
                 <div class="chat-bubble chat-bubble--bot">
-                  Звернення <strong>#1042</strong> створено. Менеджер уже бачить деталі й відповість протягом 10 хвилин.
+                  Звернення <strong>#1042</strong> створено. Менеджер отримав звернення.
                 </div>
                 <div class="chat-inline-grid" aria-hidden="true">
                   <span class="chat-inline-btn">❓ Часті питання</span>
@@ -2715,7 +2719,7 @@
               <div class="product-body">
                 <div>
                   <span class="card-mono-num">02 / 03 · Сервіс та інтернет-магазини</span>
-                  <h3 class="product-title">Support &amp; CRM Bot — Підтримка й тікети</h3>
+                  <h3 class="product-title">Support — Підтримка й тікети</h3>
                   <p class="product-desc">
                     Знімає рутину з першої лінії підтримки: видає миттєві відповіді на FAQ, приймає структуровані заявки з номером тікета клієнту й надсилає картку в робочий чат команди.
                   </p>
@@ -2731,32 +2735,33 @@
               </div>
             </article>
 
-            <!-- Bot 3: Funnel & Booking Bot -->
+            <!-- Bot 3 -->
             <article class="product-card">
-              <div class="bot-chat-stage" aria-label="Прев’ю діалогу Funnel & Booking Bot">
+              <div class="bot-chat-stage" aria-label="Прев’ю діалогу Booking">
+                <div class="bot-chat-avatar" aria-hidden="true"><img src="BOTS/avatars/booking.webp" alt="" width="32" height="32" loading="lazy"></div>
                 <div class="chat-bubble chat-bubble--bot">
                   📘 Ваш чек-лист готовий! Бажаєте розібрати його на безкоштовній 20-хв консультації? Оберіть зручний час:
                 </div>
                 <div class="chat-inline-grid" aria-hidden="true">
                   <span class="chat-inline-btn">Завтра · 12:00</span>
                   <span class="chat-inline-btn">Завтра · 16:30</span>
-                  <span class="chat-inline-btn">Четвер · 11:00</span>
-                  <span class="chat-inline-btn">Четвер · 15:00</span>
+                  <span class="chat-inline-btn">Післязавтра · 11:00</span>
+                  <span class="chat-inline-btn">Післязавтра · 15:00</span>
                 </div>
                 <div class="chat-bubble chat-bubble--user">
-                  Четвер · 15:00 ✓
+                  Післязавтра · 15:00 ✓
                 </div>
               </div>
               <div class="product-body">
                 <div>
                   <span class="card-mono-num">03 / 03 · Експерти та онлайн-школи</span>
-                  <h3 class="product-title">Funnel &amp; Booking Bot — Воронка та запис</h3>
+                  <h3 class="product-title">Booking — Воронка та запис</h3>
                   <p class="product-desc">
-                    Автоматизує шлях від підписки з Reels до запису на дзвінок: видає лід-магніт прямо в чаті, ставить 2 кваліфікаційні питання й бронює слот консультації у 2 кліки.
+                    Автоматизує шлях від підписки з Reels до запису на дзвінок: видає лід-магніт прямо в чаті, уточнює ціль і передає запит на консультацію з обраним часом.
                   </p>
                   <ul class="feature-tags">
                     <li>Миттєва видача гайду / чек-листа після /start</li>
-                    <li>М’яка кваліфікація клієнта з 2 питань</li>
+                    <li>Уточнення мети розмови</li>
                     <li>Вибір дня та часу консультації через inline-кнопки</li>
                   </ul>
                 </div>

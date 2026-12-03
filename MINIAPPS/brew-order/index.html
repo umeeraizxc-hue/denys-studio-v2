@@ -135,7 +135,7 @@
     const total = () => cart.reduce((s,i) => s + i.price, 0);
     function syncBar() {
       const bar = document.getElementById('fallbackBar'), btn = document.getElementById('orderNowBtn');
-      if (!cart.length) { bar.classList.remove('visible'); if (isTg) tg.MainButton.hide(); return; }
+      if (!cart.length || document.getElementById('customOverlay').classList.contains('open')) { bar.classList.remove('visible'); if (isTg) tg.MainButton.hide(); return; }
       const txt = `Замовити без черги (${cart.length}) · ${total()} ₴`;
       if (isTg) { tg.MainButton.setText(txt); tg.MainButton.show(); tg.MainButton.offClick(placeOrder); tg.MainButton.onClick(placeOrder); }
       else { btn.textContent = txt; bar.classList.add('visible'); }
@@ -155,16 +155,16 @@
     function openItem(id) {
       haptic('light'); editing = MENU.find(m => m.id === id); pickSize = SIZES[0]; pickMilk = MILKS[0];
       if (!editing.drink) { cart.push({ name:editing.name, meta:'Стандарт', price:editing.price }); haptic('medium'); syncBar(); return; }
-      renderCustom(); document.getElementById('customOverlay').classList.add('open');
+      renderCustom(); document.getElementById('customOverlay').classList.add('open'); syncBar();
     }
     function renderCustom() {
       const p = editing.price + pickSize.add + pickMilk.add;
       document.getElementById('customSheet').innerHTML = `<div class="handle"></div><button class="sheet-close" type="button" aria-label="Закрити" onclick="closeSheet()">×</button><h2 style="margin:0 0 4px;font-size:18px;">${editing.name}</h2><p style="margin:0 0 12px;font-size:13px;color:var(--muted);">${editing.desc}</p><div class="opt-group"><div class="opt-label">Розмір</div><div class="opt-grid">${SIZES.map(s=>`<button class="opt-btn ${pickSize.name===s.name?'selected':''}" data-sz="${s.name}">${s.name}${s.add?` (+${s.add}₴)`:''}</button>`).join('')}</div></div><div class="opt-group"><div class="opt-label">Молоко</div><div class="opt-grid">${MILKS.map(m=>`<button class="opt-btn ${pickMilk.name===m.name?'selected':''}" data-mk="${m.name}">${m.name}${m.add?` (+${m.add}₴)`:''}</button>`).join('')}</div></div><button class="btn-full" id="addDrinkBtn" style="margin-top:8px;">Додати до замовлення · ${p} ₴</button>`;
       document.querySelectorAll('[data-sz]').forEach(b => b.onclick = () => { haptic('light'); pickSize = SIZES.find(x=>x.name===b.dataset.sz); renderCustom(); });
       document.querySelectorAll('[data-mk]').forEach(b => b.onclick = () => { haptic('light'); pickMilk = MILKS.find(x=>x.name===b.dataset.mk); renderCustom(); });
-      document.getElementById('addDrinkBtn').onclick = () => { haptic('medium'); cart.push({ name:editing.name, meta:`${pickSize.name}, ${pickMilk.name}`, price:p }); document.getElementById('customOverlay').classList.remove('open'); syncBar(); };
+      document.getElementById('addDrinkBtn').onclick = () => { haptic('medium'); cart.push({ name:editing.name, meta:`${pickSize.name}, ${pickMilk.name}`, price:p }); closeSheet(); };
     }
-    function closeSheet() { document.getElementById('customOverlay').classList.remove('open'); }
+    function closeSheet() { document.getElementById('customOverlay').classList.remove('open'); syncBar(); }
     function placeOrder() {
       if (!cart.length) return;
       haptic('medium'); const num = '#B-' + Math.floor(100 + Math.random()*900);
@@ -174,7 +174,7 @@
       document.getElementById('customOverlay').classList.add('open');
     }
     document.getElementById('orderNowBtn').onclick = placeOrder;
-    document.getElementById('customOverlay').onclick = e => { if (e.target.id==='customOverlay') document.getElementById('customOverlay').classList.remove('open'); };
+    document.getElementById('customOverlay').onclick = e => { if (e.target.id==='customOverlay') closeSheet(); };
     document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSheet(); });
     renderControls(); renderMenu(); syncBar();
   </script>

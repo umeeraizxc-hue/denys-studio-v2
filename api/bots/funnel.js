@@ -1,7 +1,35 @@
 import { webhookHandler, handleMiniAppMessage, sendMessage, editMessageText, answerCallbackQuery, notifyAdmin, userLabel } from '../../lib/telegram.js';
 
+const GOALS = {
+  sales: { title: 'Продажі з реклами', button: 'Запустити продажі з реклами' },
+  site: { title: 'Оновлення сайту', button: 'Оновити сайт або воронку' },
+  tg: { title: 'Автоматизація в Telegram', button: 'Автоматизувати заявки в Telegram', legacyTitle: 'Автоматизація в TG' },
+};
+const SLOTS = [['12:00', '16:30'], ['11:00', '15:00']];
+const kyivClock = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Europe/Kyiv', year: 'numeric', month: '2-digit', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+});
+const kyivDay = new Intl.DateTimeFormat('uk-UA', {
+  timeZone: 'Europe/Kyiv', day: 'numeric', month: 'long',
+});
+
+function kyivDateTime(now = new Date()) {
+  const parts = Object.fromEntries(kyivClock.formatToParts(now).map(({ type, value }) => [type, value]));
+  return { date: `${parts.year}-${parts.month}-${parts.day}`, time: `${parts.hour}:${parts.minute}` };
+}
+
+function consultationDays(today) {
+  const first = new Date(`${today}T12:00:00Z`);
+  return SLOTS.map((times, day) => {
+    const date = new Date(first);
+    date.setUTCDate(date.getUTCDate() + day + 1);
+    return { key: date.toISOString().slice(0, 10), label: kyivDay.format(date), times };
+  });
+}
+
 export async function handleFunnelUpdate(update, token) {
-  if (update.callback_query) {
+  if (update.callback_query?.message) {
     const cq = update.callback_query;
     const chatId = cq.message.chat.id;
     const msgId = cq.message.message_id;
@@ -37,40 +65,50 @@ export async function handleFunnelUpdate(update, token) {
         `<b>Коротке питання перед записом:</b>\nЯка головна ціль на найближчий місяць?`,
         {
           reply_markup: {
-            inline_keyboard: [
-              [{ text: '🚀 Запустити продажі з реклами', callback_data: 'fn:slot:Продажі з реклами' }],
-              [{ text: '🔄 Оновити старий сайт / воронку', callback_data: 'fn:slot:Оновлення сайту' }],
-              [{ text: '🤖 Автоматизувати заявки в Telegram', callback_data: 'fn:slot:Автоматизація в TG' }],
-            ],
+            inline_keyboard: Object.entries(GOALS).map(([key, goal]) => [{
+              text: goal.button, callback_data: `fn:slot:${key}`,
+            }]),
           },
         }
       );
     }
 
     if (data.startsWith('fn:slot:')) {
-      const goal = data.replace('fn:slot:', '');
+      const requested = data.slice('fn:slot:'.length);
+      const goal = Object.entries(GOALS).find(([key, value]) =>
+        [key, value.title, value.legacyTitle].includes(requested));
+      if (!goal) return;
+      const [key, { title }] = goal;
+      const days = consultationDays(kyivDateTime().date);
       return editMessageText(token, chatId, msgId,
-        `<b>Оберіть зручний слот для 20-хв розбору:</b>\nЦіль: ${goal}`,
+        `<b>Оберіть час для 20-хвилинної консультації.</b>\nЦіль: ${title}\nЧас за Києвом.`,
         {
           reply_markup: {
-            inline_keyboard: [
-              [{ text: 'Завтра · 12:00', callback_data: `fn:book:${goal}|Завтра 12:00` }, { text: 'Завтра · 16:30', callback_data: `fn:book:${goal}|Завтра 16:30` }],
-              [{ text: 'Післязавтра · 11:00', callback_data: `fn:book:${goal}|Післязавтра 11:00` }, { text: 'Післязавтра · 15:00', callback_data: `fn:book:${goal}|Післязавтра 15:00` }],
-            ],
+            inline_keyboard: days.map(day => day.times.map(time => ({
+              text: `${day.label} · ${time}`,
+              callback_data: `fn:book:${key}:${day.key}:${time}`,
+            }))),
           },
         }
       );
     }
 
     if (data.startsWith('fn:book:')) {
-      const [goal, slot] = data.replace('fn:book:', '').split('|');
-      await editMessageText(token, chatId, msgId,
-        `✅ <b>Консультацію заброньовано!</b>\n\n• Час: <b>${slot}</b>\n• Тема: ${goal}\n\nНадішлю нагадування та посилання за 15 хвилин до зустрічі.`
-      );
+      const selection = /^fn:book:(sales|site|tg):(\d{4}-\d{2}-\d{2}):(\d{2}:\d{2})$/.exec(data);
+      const now = kyivDateTime();
+      if (!selection || !SLOTS.flat().includes(selection[3]) || `${selection[2]}T${selection[3]}` <= `${now.date}T${now.time}`) {
+        return sendMessage(token, chatId, 'Оберіть свіжий час через /start. Цей слот уже недоступний.');
+      }
+
+      const [, key, date, time] = selection;
+      const slot = `${kyivDay.format(new Date(`${date}T12:00:00Z`))} о ${time} за Києвом`;
+      const topic = GOALS[key].title;
       await notifyAdmin(token,
-        `📅 <b>Новий запис на консультацію (Funnel Bot)</b>\n👤 ${userLabel(cq.from)}\n🎯 Ціль: ${goal}\n🕒 Слот: ${slot}`
+        `📅 <b>Запит на консультацію · Booking</b>\n👤 ${userLabel(cq.from)}\nЦіль: ${topic}\nЧас: ${slot}`
       );
-      return;
+      return editMessageText(token, chatId, msgId,
+        `✅ <b>Запит на консультацію надіслано.</b>\n\nЧас: <b>${slot}</b>\nТема: ${topic}\n\nЧас узгодимо в чаті.`
+      );
     }
   }
 
