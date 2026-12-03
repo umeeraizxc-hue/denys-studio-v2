@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>KORA — Нео-бістро відкритого вогню та реміснича пекарня на Подолі</title>
+  <meta name="description" content="KORA — авторське нео-бістро відкритого вогню та пекарня 36-годинної ферментації у Києві на Подолі (вул. Межигірська, 24). Інтерактивний вибір столу та гаряче передзамовлення.">
+  <meta name="theme-color" content="#0E221B">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти до основного вмісту</a>
+
+  <!-- 1. Верхня панель телеметрії дров’яної печі -->
+  <div class="telemetry-bar" role="region" aria-label="Живий статус дров’яної печі">
+    <div class="container telemetry-bar__inner">
+      <a href="#bakery-schedule" class="telemetry-bar__link" id="telemetry-scroll-link">
+        <span class="telemetry-dot" aria-hidden="true"></span>
+        <span class="telemetry-bar__text" id="telemetry-live-text">
+          ДРОВ’ЯНА ПІЧ 290 °C · НАСТУПНА ПАРТІЯ ТАРТИНУ О 16:00 (ЗАЛИШИЛОСЬ 5 ХЛІБИН)
+        </span>
+        <span class="telemetry-bar__cta" aria-hidden="true">Графік випічки ↓</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Матова sticky-шапка -->
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <a href="#hero" class="brand" aria-label="KORA — на початок сторінки">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <rect x="1" y="1" width="34" height="34" rx="9" fill="#0E221B" stroke="#A3B392" stroke-width="1.5"/>
+            <path d="M9 28V17a9 9 0 0 1 18 0v11H9Z" stroke="#A3B392" stroke-width="1.8"/>
+            <path d="M13.5 28v-8.5a4.5 4.5 0 0 1 9 0V28h-9Z" fill="#C85229"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">KORA</span>
+          <span class="brand__loc">Поділ · Київ</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Основна навігація">
+        <a href="#floorplan" class="desktop-nav__link">План зали</a>
+        <a href="#menu" class="desktop-nav__link">Піч і вогонь</a>
+        <a href="#bakery-schedule" class="desktop-nav__link">Графік печі</a>
+        <a href="#craft" class="desktop-nav__link">Ремесло</a>
+        <a href="#faq" class="desktop-nav__link">Питання</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="drawer-trigger" id="open-drawer-btn" aria-haspopup="dialog" aria-controls="preorder-drawer" aria-expanded="false">
+          <span class="drawer-trigger__dot" id="drawer-trigger-dot" hidden></span>
+          <span class="drawer-trigger__label" id="drawer-trigger-label">Передзамовлення · 0</span>
+        </button>
+
+        <a href="#booking" class="btn btn--primary header-book-btn">Забронювати стіл ↗</a>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Відкрити меню навігації" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="mobile-menu-btn__bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Мобільна навігаційна панель -->
+  <div class="overlay-backdrop" id="mobile-menu-backdrop" hidden></div>
+  <aside class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Мобільна навігація" hidden>
+    <div class="mobile-menu__head">
+      <div class="mobile-menu__brand">
+        <span class="mono-tag">KORA · МЕЖИГІРСЬКА, 24</span>
+        <strong>Навігація закладом</strong>
+      </div>
+      <button type="button" class="icon-close-btn" id="close-mobile-menu-btn" aria-label="Закрити меню">✕</button>
+    </div>
+
+    <nav class="mobile-menu__nav" aria-label="Мобільні розділи">
+      <a href="#floorplan" class="mobile-menu__link" data-mobile-nav>
+        <span>01</span>
+        <span>План зали та вибір столу</span>
+      </a>
+      <a href="#menu" class="mobile-menu__link" data-mobile-nav>
+        <span>02</span>
+        <span>Меню «Піч і Вогонь»</span>
+      </a>
+      <a href="#bakery-schedule" class="mobile-menu__link" data-mobile-nav>
+        <span>03</span>
+        <span>Графік виймання хліба</span>
+      </a>
+      <a href="#craft" class="mobile-menu__link" data-mobile-nav>
+        <span>04</span>
+        <span>Закваска 36 год та ремесло</span>
+      </a>
+      <a href="#faq" class="mobile-menu__link" data-mobile-nav>
+        <span>05</span>
+        <span>Часті запитання гостей</span>
+      </a>
+      <a href="#booking" class="mobile-menu__link" data-mobile-nav>
+        <span>06</span>
+        <span>Контакти й бронювання</span>
+      </a>
+    </nav>
+
+    <div class="mobile-menu__foot">
+      <div class="mobile-menu__hours">
+        <span>Пекарня: 08:00–16:00</span>
+        <span>Вечірній вогонь: 17:00–23:00</span>
+      </div>
+      <button type="button" class="btn btn--outline-emerald btn--full" id="mobile-open-drawer-btn">
+        Відкрити передзамовлення (<span id="mobile-drawer-count">0</span>)
+      </button>
+      <a href="#booking" class="btn btn--primary btn--full" data-mobile-nav>Забронювати стіл ↗</a>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <!-- 2. HERO: Редакційна двоколонкова композиція з архітектурною вітриною печі -->
+    <section class="hero" id="hero" data-hero-mode="morning" aria-labelledby="hero-title">
+      <div class="container hero__container">
+        <div class="hero__split">
+          <!-- Ліва колонка (52% на десктопі): перемикач режимів, живий заголовок, опис і 2 кнопки -->
+          <div class="hero__content reveal-step reveal-step--1">
+            <div class="hero__coords">
+              <span class="mono-pill">KYIV · PODIL · МЕЖИГІРСЬКА, 24</span>
+              <span class="hero__coords-sub" id="hero-eyebrow">ДИКА ЗАКВАСКА 36 ГОДИН · БОРОШНО ЖОРНОВОГО ПОМЕЛУ · СПЕШІАЛТІ-КАВА</span>
+            </div>
+
+            <div class="atmosphere-switch" role="group" aria-label="Перемикач атмосфери закладу">
+              <button type="button" class="atmosphere-switch__btn is-active" data-mode-btn="morning" aria-pressed="true">
+                <span class="atmosphere-switch__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="8" cy="8" r="3.1"/>
+                    <path d="M8 1.5v1.7M8 12.8v1.7M1.5 8h1.7M12.8 8h1.7M3.4 3.4l1.2 1.2M11.4 11.4l1.2 1.2M12.6 3.4l-1.2 1.2M4.6 11.4l-1.2 1.2"/>
+                  </svg>
+                </span>
+                <span>Ранкова пекарня · 08:00–16:00</span>
+              </button>
+              <button type="button" class="atmosphere-switch__btn" data-mode-btn="evening" aria-pressed="false">
+                <span class="atmosphere-switch__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8.3 1.7c.3 2.1-1.4 3.3-1.4 5.1 0 1 .7 1.7 1.6 1.7.9 0 1.4-.7 1.5-1.6 1.6 1.1 2.5 2.7 2.5 4.4A4.5 4.5 0 0 1 8 15.7a4.5 4.5 0 0 1-4.5-4.4c0-2.6 2-4.6 4.8-9.6Z"/>
+                  </svg>
+                </span>
+                <span>Вечірній вогонь · 17:00–23:00</span>
+              </button>
+            </div>
+
+            <h1 class="hero__title" id="hero-title">ХЛІБ ЖИВОГО ЖАРУ ТА РАНКОВЕ СВІТЛО ПОДОЛУ</h1>
+
+            <p class="hero__lead" id="hero-lead">
+              О 05:30 розпалюємо кам’яну подову піч грабом і яблунею. Випікаємо хрусткий пшеничний тартин, плетемо кардамонові вузлики на фермерському маслі й подаємо повільні сніданки біля високих арочних вікон.
+            </p>
+
+            <div class="hero__cta-row">
+              <a href="#floorplan" class="btn btn--primary" id="hero-primary-cta">Обрати стіл на ранок (09:30) →</a>
+              <a href="#menu" class="btn btn--secondary" id="hero-secondary-cta">Гарячий хліб у передзамовлення</a>
+            </div>
+          </div>
+
+          <!-- Права колонка (48% на десктопі): вертикально-пропорційна скруглена архітектурна вітрина -->
+          <div class="hero__showcase reveal-step reveal-step--2">
+            <div class="hero__showcase-shell">
+              <div class="hero__visual-frame">
+                <img
+                  src="assets/hero-morning.webp"
+                  alt="Ранкове світло крізь арочні вікна пекарні KORA на Подолі, кам’яна стійка та свіжий хліб на заквасці"
+                  class="hero__img is-visible"
+                  id="hero-img"
+                  width="1920"
+                  height="1080"
+                  fetchpriority="high"
+                >
+                <div class="hero__temp-badge">
+                  <span class="telemetry-dot" aria-hidden="true"></span>
+                  <span id="hero-caption-temp">ПОДОВА ПІЧ 285 °C · ВОЛОГІСТЬ ТІСТА 82%</span>
+                </div>
+                <div class="hero__mode-caption">
+                  <span id="hero-caption-code">РЕЖИМ 01 // СВІТЛО ТА ЗАКВАСКА · ПОДАЧА 08:00–16:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Архітектурна смуга ключових параметрів -->
+        <div class="hero__specs-card reveal-step reveal-step--3" aria-label="Ключові параметри простору KORA">
+          <div class="hero__spec">
+            <span class="hero__spec-num">01</span>
+            <strong class="hero__spec-title">Закваска 36 год</strong>
+            <span class="hero__spec-desc">Холодна ферментація при +4 °C без промислових дріжджів</span>
+          </div>
+          <div class="hero__spec">
+            <span class="hero__spec-num">02</span>
+            <strong class="hero__spec-title">Граб та фруктові дрова</strong>
+            <span class="hero__spec-desc">Живий жар 290 °C без газових пальників і конвекції</span>
+          </div>
+          <div class="hero__spec">
+            <span class="hero__spec-num">03</span>
+            <strong class="hero__spec-title">8 камерних столів</strong>
+            <span class="hero__spec-desc">Точний вибір місця на інтерактивному плані зали</span>
+          </div>
+          <div class="hero__spec">
+            <span class="hero__spec-num">04</span>
+            <strong class="hero__spec-title">Вул. Межигірська, 24</strong>
+            <span class="hero__spec-desc">Старий Поділ · 4 хв пішки від Контрактової площі</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ВАУ-ФІШКА №1: Інтерактивний архітектурний план зали та внутрішнього дворика -->
+    <section class="section section--emerald" id="floorplan" aria-labelledby="floorplan-title">
+      <div class="container">
+        <div class="section-head section-head--emerald">
+          <div class="section-head__meta">
+            <span class="mono-kicker">АРХІТЕКТУРНА КАРТА ПОСАДКИ · НАЖИВО</span>
+            <h2 class="section-title" id="floorplan-title">Оберіть свій стіл біля вікна, вогню або під платанами</h2>
+          </div>
+          <p class="section-lead">
+            Замість сліпого «столика на двох» — реальна геометрія залу KORA. Перемкніть час і кількість гостей, торкніться будь-якого вільного столу та перегляньте деталі посадки перед резервом.
+          </p>
+        </div>
+
+        <!-- Панель керування планом зали (3 групи перемикачів) -->
+        <div class="floorplan-controls" aria-label="Параметри підбору столу">
+          <div class="fp-control-group">
+            <span class="fp-control-label">1. Сценарій часу</span>
+            <div class="chip-row" id="fp-time-buttons" role="group" aria-label="Сценарій часу"></div>
+          </div>
+
+          <div class="fp-control-group">
+            <span class="fp-control-label">2. Кількість гостей</span>
+            <div class="chip-row" id="fp-party-buttons" role="group" aria-label="Кількість гостей"></div>
+          </div>
+
+          <div class="fp-control-group fp-control-group--wide">
+            <span class="fp-control-label">3. Підсвітка зони простору</span>
+            <div class="chip-row" id="fp-zone-buttons" role="group" aria-label="Підсвітка зони"></div>
+          </div>
+        </div>
+
+        <!-- Основна двоколонкова сцена: ліворуч креслення SVG, праворуч Паспорт столу -->
+        <div class="floorplan-workspace">
+          <div class="floorplan-blueprint-card">
+            <div class="blueprint-topbar">
+              <div class="blueprint-legend" aria-label="Умовні позначення столів">
+                <span class="legend-item"><i class="legend-swatch legend-swatch--free"></i> Вільний</span>
+                <span class="legend-item"><i class="legend-swatch legend-swatch--selected"></i> Обрано</span>
+                <span class="legend-item"><i class="legend-swatch legend-swatch--small"></i> Мала місткість</span>
+                <span class="legend-item"><i class="legend-swatch legend-swatch--booked"></i> Зайнято</span>
+              </div>
+              <div class="blueprint-zoom-controls">
+                <button type="button" class="zoom-toggle-btn" id="fp-zoom-toggle" aria-haspopup="dialog" aria-controls="fp-zoom-modal">
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="7" cy="7" r="4.8"/>
+                    <path d="M10.6 10.6L14.2 14.2M7 4.8v4.4M4.8 7h4.4"/>
+                  </svg>
+                  <span>Збільшити план +</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Контейнер із безпечним горизонтальним скролом на вузьких екранах -->
+            <div class="blueprint-scroll" id="blueprint-scroll">
+              <svg
+                class="blueprint-svg"
+                id="floorplan-svg"
+                viewBox="0 0 820 560"
+                role="group"
+                aria-label="Архітектурний план простору KORA з вісьмома столами T-01 — T-08"
+              >
+                <defs>
+                  <radialGradient id="hearthGlow" cx="50%" cy="50%" r="55%">
+                    <stop offset="0%" stop-color="#DF653B" stop-opacity="0.52"/>
+                    <stop offset="55%" stop-color="#C85229" stop-opacity="0.18"/>
+                    <stop offset="100%" stop-color="#0E221B" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="windowLight" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#EDF1EB" stop-opacity="0.14"/>
+                    <stop offset="100%" stop-color="#EDF1EB" stop-opacity="0"/>
+                  </linearGradient>
+                  <pattern id="gridMinor" width="28" height="28" patternUnits="userSpaceOnUse">
+                    <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#A3B392" stroke-opacity="0.07" stroke-width="1"/>
+                  </pattern>
+                  <pattern id="courtyardStone" width="22" height="22" patternUnits="userSpaceOnUse">
+                    <rect width="22" height="22" fill="none" stroke="#A3B392" stroke-opacity="0.1" stroke-width="0.8"/>
+                    <circle cx="11" cy="11" r="1" fill="#A3B392" fill-opacity="0.18"/>
+                  </pattern>
+                </defs>
+
+                <!-- Тло креслення -->
+                <rect x="8" y="8" width="804" height="544" rx="20" fill="#112820" stroke="#284A3E" stroke-width="1.5"/>
+                <rect x="20" y="20" width="564" height="520" rx="14" fill="url(#gridMinor)"/>
+
+                <!-- Підсвітка зон (динамічна через data-zone-box) -->
+                <rect class="fp-zone-region" data-zone-region="windows" x="34" y="54" width="528" height="148" rx="14"/>
+                <rect class="fp-zone-region" data-zone-region="hearth" x="34" y="212" width="332" height="308" rx="14"/>
+                <rect class="fp-zone-region" data-zone-region="wine" x="378" y="212" width="194" height="316" rx="14"/>
+                <rect class="fp-zone-region" data-zone-region="courtyard" x="590" y="42" width="206" height="486" rx="16" fill="url(#courtyardStone)"/>
+
+                <!-- Зовнішня стіна фасаду на вул. Межигірську та 3 арочні вікна -->
+                <text x="50" y="39" class="svg-arch-label">ФАСАД · ВУЛ. МЕЖИГІРСЬКА, 24 · СТАРИЙ ПОДІЛ</text>
+                <line x1="34" y1="54" x2="566" y2="54" stroke="#A3B392" stroke-width="4" stroke-opacity="0.55"/>
+
+                <!-- Арка 1 -->
+                <rect x="98" y="48" width="114" height="12" rx="4" fill="#EDF1EB" fill-opacity="0.72"/>
+                <polygon points="98,60 212,60 232,190 78,190" fill="url(#windowLight)"/>
+                <text x="155" y="76" text-anchor="middle" class="svg-micro-label">АРКА №1</text>
+
+                <!-- Арка 2 -->
+                <rect x="288" y="48" width="114" height="12" rx="4" fill="#EDF1EB" fill-opacity="0.72"/>
+                <polygon points="288,60 402,60 422,190 268,190" fill="url(#windowLight)"/>
+                <text x="345" y="76" text-anchor="middle" class="svg-micro-label">АРКА №2</text>
+
+                <!-- Вхідний тамбур -->
+                <path d="M 468 54 L 542 54 L 542 102 L 468 102 Z" fill="#153027" stroke="#A3B392" stroke-dasharray="4 3" stroke-width="1.4"/>
+                <path d="M 480 54 A 34 34 0 0 0 514 88" fill="none" stroke="#A3B392" stroke-width="1.3"/>
+                <text x="505" y="120" text-anchor="middle" class="svg-micro-label">ВХІД ІЗ ВУЛИЦІ</text>
+
+                <!-- Дров’яна піч 290°C, дровітня та шеф-стійка -->
+                <circle cx="122" cy="296" r="90" fill="url(#hearthGlow)"/>
+                <g class="svg-hearth-unit">
+                  <path d="M 50 232 L 166 232 A 44 44 0 0 1 166 356 L 50 356 Z" fill="#18362B" stroke="#A3B392" stroke-width="2"/>
+                  <circle cx="124" cy="294" r="32" fill="#2A1C17" stroke="#C85229" stroke-width="2.5"/>
+                  <circle cx="124" cy="294" r="16" fill="#C85229" class="svg-ember-core"/>
+                  <text x="122" y="252" text-anchor="middle" class="svg-micro-label svg-micro-label--accent">ПІЧ 290 °C · ГРИЛЬ</text>
+                  <text x="122" y="346" text-anchor="middle" class="svg-micro-label">ГРАБ ТА ЯБЛУНЯ</text>
+                  <!-- Шеф-стійка -->
+                  <path d="M 220 246 L 235 246 L 235 356 L 220 356 Z" fill="#26473B" stroke="#A3B392" stroke-width="1.2"/>
+                  <text x="228" y="236" text-anchor="middle" class="svg-micro-label">ШЕФ-БАР</text>
+                </g>
+
+                <!-- Стелаж натурального вина -->
+                <g>
+                  <rect x="546" y="220" width="16" height="202" rx="4" fill="#1D3D31" stroke="#A3B392" stroke-width="1.3"/>
+                  <line x1="546" y1="260" x2="562" y2="260" stroke="#A3B392" stroke-width="1"/>
+                  <line x1="546" y1="300" x2="562" y2="300" stroke="#A3B392" stroke-width="1"/>
+                  <line x1="546" y1="340" x2="562" y2="340" stroke="#A3B392" stroke-width="1"/>
+                  <line x1="546" y1="380" x2="562" y2="380" stroke="#A3B392" stroke-width="1"/>
+                  <text x="468" y="204" text-anchor="middle" class="svg-arch-label">ВИННА ЗАЛА · ДИКІ ВИНА</text>
+                </g>
+
+                <!-- Перехід у внутрішній дворик під платанами -->
+                <line x1="584" y1="42" x2="584" y2="188" stroke="#A3B392" stroke-width="2.5" stroke-opacity="0.45"/>
+                <line x1="584" y1="262" x2="584" y2="528" stroke="#A3B392" stroke-width="2.5" stroke-opacity="0.45"/>
+                <path d="M 578 190 L 592 190 M 578 260 L 592 260" stroke="#EDF1EB" stroke-width="2"/>
+                <rect x="554" y="213" width="60" height="22" rx="6" fill="#0E221B" stroke="#A3B392" stroke-opacity="0.45"/>
+                <text x="584" y="228" text-anchor="middle" class="svg-micro-label">У ДВОРИК</text>
+
+                <!-- Крони платанів у дворику -->
+                <text x="693" y="68" text-anchor="middle" class="svg-arch-label">ДВОРИК ПІД ПЛАТАНАМИ</text>
+                <g opacity="0.75">
+                  <circle cx="694" cy="142" r="46" fill="#18382C" stroke="#A3B392" stroke-dasharray="5 4" stroke-width="1.4"/>
+                  <circle cx="694" cy="142" r="6" fill="#A3B392"/>
+                  <text x="694" y="165" text-anchor="middle" class="svg-micro-label">ПЛАТАН</text>
+
+                  <circle cx="694" cy="444" r="42" fill="#18382C" stroke="#A3B392" stroke-dasharray="5 4" stroke-width="1.4"/>
+                  <circle cx="694" cy="444" r="5" fill="#A3B392"/>
+                  <text x="694" y="465" text-anchor="middle" class="svg-micro-label">ІЧ-ТЕПЛО</text>
+                </g>
+
+                <!-- Інтерактивний шар столів генерується у app.js у #fp-tables-layer -->
+                <g id="fp-tables-layer"></g>
+              </svg>
+            </div>
+
+            <!-- Швидка стрічка столів для миттєвого натискання великим пальцем на смартфоні -->
+            <div class="fp-quick-strip" id="fp-quick-strip" aria-label="Швидкий вибір столу за кодом"></div>
+
+            <!-- Живе повідомлення про статус кліку (зайнятий або замалий стіл) -->
+            <div class="fp-feedback-banner" id="fp-feedback-banner" role="status" aria-live="polite" hidden></div>
+          </div>
+
+          <!-- Паспорт обраного столу -->
+          <aside class="table-passport" id="table-passport" aria-live="polite">
+            <div class="table-passport__top">
+              <div>
+                <span class="mono-kicker" id="passport-kicker">ПАСПОРТ ОБРАНОГО СТОЛУ</span>
+                <div class="table-passport__title-row">
+                  <span class="table-code-badge" id="passport-code">T-02</span>
+                  <h3 class="table-passport__name" id="passport-name">Сонячний еркер</h3>
+                </div>
+              </div>
+              <span class="passport-status-pill" id="passport-status">Вільний на 09:30</span>
+            </div>
+
+            <div class="table-passport__media">
+              <img
+                src="assets/window-table.webp"
+                alt="Прев’ю атмосфери обраного столу KORA"
+                class="table-passport__img"
+                id="passport-img"
+                width="600"
+                height="448"
+                decoding="sync"
+              >
+              <div class="table-passport__chips">
+                <span class="passport-meta-chip" id="passport-zone">Арочні вікна</span>
+                <span class="passport-meta-chip" id="passport-capacity">1–2 гості</span>
+              </div>
+            </div>
+
+            <p class="table-passport__desc" id="passport-desc">
+              Панорама старого Подолу крізь центральну арку, круглий стіл із мореного дуба, затишна дистанція від сусідніх місць для розмови тет-а-тет.
+            </p>
+
+            <ul class="table-passport__features" id="passport-features" aria-label="Особливості посадки"></ul>
+
+            <div class="table-passport__terms" id="passport-terms">
+              Депозит 0 ₴ · Тримаємо бронь 20 хвилин
+            </div>
+
+            <button type="button" class="btn btn--primary btn--full" id="passport-book-btn">
+              Забронювати стіл T-02 на 09:30 →
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ВАУ-ФІШКА №2: Живе меню «Піч і Вогонь» + Передзамовлення -->
+    <section class="section section--stone" id="menu" aria-labelledby="menu-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__meta">
+            <span class="mono-kicker">ГАСТРОНОМІЯ ЖИВОГО ЖАРУ · ПЕРЕДЗАМОВЛЕННЯ</span>
+            <h2 class="section-title" id="menu-title">Піч і Вогонь: від ранкового тартину до вечірнього гриля</h2>
+          </div>
+          <p class="section-lead">
+            Додайте теплий хліб або страви з вогню у передзамовлення: ми подамо їх гарячими точно до вашого заброньованого столу або спакуємо з собою без черги за 20 хвилин.
+          </p>
+        </div>
+
+        <!-- Категорії меню + дієтичні чіпи + лічильник і скидання -->
+        <div class="menu-toolbar">
+          <div class="menu-tabs" id="menu-category-tabs" role="tablist" aria-label="Розділи меню"></div>
+
+          <div class="menu-filters-bar">
+            <div class="diet-chips" id="menu-diet-chips" role="group" aria-label="Дієтичні та смакові фільтри"></div>
+
+            <div class="menu-counter-wrap">
+              <span class="menu-count" id="menu-items-count" aria-live="polite">Показано: 12 позицій</span>
+              <button type="button" class="reset-filters-btn" id="reset-filters-btn" hidden>
+                Скинути фільтри ×
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Сітка карток меню -->
+        <div class="menu-grid" id="menu-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 5. Інтерактивний графік партій із печі (#bakery-schedule) -->
+    <section class="section section--stone-alt" id="bakery-schedule" aria-labelledby="schedule-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__meta">
+            <span class="mono-kicker">ЩОДЕННА ТЕЛЕМЕТРІЯ ВИПІЧКИ · 4 ПАРТІЇ</span>
+            <h2 class="section-title" id="schedule-title">Графік виймання гарячого хліба та розпалу гриля</h2>
+          </div>
+          <p class="section-lead">
+            Кожна партія виходить із печі у фіксований час обмеженим накладом. Відкладіть хлібину зі свіжої партії одним дотиком — вона чекатиме на вас у дихаючому льоні.
+          </p>
+        </div>
+
+        <div class="schedule-timeline" id="schedule-timeline"></div>
+      </div>
+    </section>
+
+    <!-- Ремесло та 36 годин ферментації (#craft) — асиметрична редакційна верстка -->
+    <section class="section section--stone" id="craft" aria-labelledby="craft-title">
+      <div class="container">
+        <div class="craft-editorial">
+          <div class="craft-editorial__visuals">
+            <div class="craft-sticky-box">
+              <span class="mono-kicker">АРХІТЕКТУРА СМАКУ · БЕЗ ПРИСКОРЮВАЧІВ</span>
+              <h2 class="section-title" id="craft-title">36 годин тиші, жорнове борошно та живий грабовий жар</h2>
+
+              <figure class="craft-photo-main">
+                <img
+                  src="assets/chef-embers.webp"
+                  alt="Руки пекаря біля розжареного грабового вугілля у кам’яній печі KORA зі смарагдовою плиткою"
+                  width="1200"
+                  height="896"
+                  decoding="sync"
+                >
+                <figcaption class="craft-photo-caption">
+                  <span>КАМ’ЯНИЙ ПОД // 290–340 °C</span>
+                  <span>РУЧНА РОБОТА З ЖАРОМ</span>
+                </figcaption>
+              </figure>
+
+              <figure class="craft-photo-inset">
+                <img
+                  src="assets/menu-podil-tartine.webp"
+                  alt="Розрізаний подільський пшеничний тартин на заквасці зі збитим ферментованим маслом"
+                  width="1200"
+                  height="900"
+                  decoding="sync"
+                >
+                <figcaption>Волога відкрита м’якушка 82% гідратації та збите кисловершкове масло</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="craft-editorial__chapters" id="craft-chapters"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Часті запитання (#faq) -->
+    <section class="section section--stone-alt" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-layout">
+        <div class="faq-layout__intro">
+          <span class="mono-kicker">ДЕТАЛІ ВІЗИТУ ТА ХЛІБА</span>
+          <h2 class="section-title" id="faq-title">Часті запитання гостей KORA</h2>
+          <p class="section-lead">
+            Зібрали відповіді про посадку без резерву, зберігання ремісничого хліба вдома, візити з чотирилапими друзями та алергени.
+          </p>
+          <div class="faq-note-box">
+            <span class="mono-tag">ПЕТ-ФРЕНДЛІ · ПОЛІТИКА ГОСТИННОСТІ</span>
+            <p>Ми приймаємо гостей із вихованими собаками у всіх зонах закладу та не беремо депозитів за камерні резерви до 6 осіб.</p>
+          </div>
+        </div>
+
+        <div class="faq-accordion" id="faq-accordion"></div>
+      </div>
+    </section>
+
+    <!-- Єдина розумна форма бронювання столу та передзамовлення (#booking) -->
+    <section class="section section--emerald booking-section" id="booking" aria-labelledby="booking-title">
+      <div class="container booking-grid">
+        <!-- Ліва колонка: локація концепту, розклад та контакти -->
+        <div class="booking-info">
+          <span class="mono-kicker">ЛОКАЦІЯ ТА РЕЗЕРВ · ПОДІЛ</span>
+          <h2 class="section-title" id="booking-title">Чекаємо на Межигірській біля теплої печі</h2>
+          <p class="section-lead">
+            Ваш обраний на схемі стіл і позиції з передзамовлення вже підтягнуті у форму праворуч. Залиште контакти — ми миттєво сформуємо картку візиту.
+          </p>
+
+          <div class="location-card">
+            <div class="location-card__row">
+              <span class="location-card__label">Адреса простору</span>
+              <strong class="location-card__value">м. Київ, Поділ, вул. Межигірська, 24</strong>
+              <span class="location-card__sub">Вхід крізь вапнякову арку біля платана · 4 хв від ст. м. «Контрактова площа»</span>
+            </div>
+
+            <div class="location-card__row">
+              <span class="location-card__label">Графік роботи</span>
+              <div class="hours-list">
+                <div class="hours-list__item">
+                  <span>Ранкова пекарня та сніданки</span>
+                  <strong>Щодня 08:00–16:00</strong>
+                </div>
+                <div class="hours-list__item">
+                  <span>Підготовка вугілля та фокача</span>
+                  <strong>16:00–17:00</strong>
+                </div>
+                <div class="hours-list__item">
+                  <span>Вечірнє бістро відкритого вогню</span>
+                  <strong>Щодня 17:00–23:00</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="location-card__row location-card__contacts">
+              <div>
+                <span class="location-card__label">Прямий зв’язок із хостес</span>
+                <a href="tel:+380442984219" class="contact-phone-link">+380 (44) 298-42-19</a>
+              </div>
+              <div class="location-badges">
+                <span class="emerald-badge">Депозит 0 ₴</span>
+                <span class="emerald-badge">Pet-friendly</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Права колонка: розумна реактивна форма -->
+        <div class="booking-form-card">
+          <!-- Плашка «ВАШ ОБРАНИЙ СЦЕНАРІЙ» -->
+          <div class="scenario-summary" id="scenario-summary" aria-live="polite">
+            <div class="scenario-summary__head">
+              <span class="mono-kicker">ВАШ ОБРАНИЙ СЦЕНАРІЙ</span>
+              <button type="button" class="scenario-clear-btn" id="clear-scenario-btn">
+                Очистити ×
+              </button>
+            </div>
+
+            <div class="scenario-summary__body" id="scenario-summary-body"></div>
+          </div>
+
+          <form id="booking-form" class="booking-form" novalidate>
+            <div class="form-row form-row--two">
+              <div class="form-field">
+                <label for="guest-name" class="form-label">Ваше ім’я *</label>
+                <input
+                  type="text"
+                  id="guest-name"
+                  name="guestName"
+                  class="form-input"
+                  autocomplete="name"
+                  placeholder="Олена Ковальчук"
+                  required
+                >
+                <span class="field-error" id="error-guest-name" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="guest-phone" class="form-label">Телефон (Україна) *</label>
+                <input
+                  type="tel"
+                  id="guest-phone"
+                  name="guestPhone"
+                  class="form-input"
+                  inputmode="tel"
+                  autocomplete="tel"
+                  placeholder="+380 67 123 45 67"
+                  required
+                >
+                <span class="field-error" id="error-guest-phone" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <div class="form-label-row">
+                <label for="visit-date" class="form-label">Дата візиту *</label>
+                <div class="quick-date-pills" id="quick-date-pills" aria-label="Швидкий вибір дати"></div>
+              </div>
+              <select id="visit-date" name="visitDate" class="form-select" required></select>
+              <span class="field-error" id="error-visit-date" role="alert"></span>
+            </div>
+
+            <div class="form-row form-row--two">
+              <div class="form-field">
+                <label for="visit-time" class="form-label">Час посадки / видачі *</label>
+                <select id="visit-time" name="visitTime" class="form-select" required></select>
+                <span class="field-error" id="error-visit-time" role="alert"></span>
+              </div>
+
+              <div class="form-field" id="guests-field-wrap">
+                <label for="visit-guests" class="form-label">Кількість гостей *</label>
+                <select id="visit-guests" name="visitGuests" class="form-select" required>
+                  <option value="1">1 гість</option>
+                  <option value="2" selected>2 гості</option>
+                  <option value="3">3 гості</option>
+                  <option value="4">4 гості</option>
+                  <option value="5">5 гостей</option>
+                  <option value="6">6 гостей</option>
+                </select>
+                <span class="field-error" id="error-visit-guests" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="visit-notes" class="form-label">Побажання до візиту або замовлення (необов’язково)</label>
+              <textarea
+                id="visit-notes"
+                name="visitNotes"
+                class="form-textarea"
+                rows="2"
+                placeholder="Наприклад: будемо з коргі, потрібне дитяче крісло або алергія на лісовий горіх"
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--full form-submit-btn" id="booking-submit-btn">
+              Підтвердити бронювання
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Підвал із чесною студійною приміткою портфоліо -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__top">
+        <div class="site-footer__brand">
+          <strong class="site-footer__logo">KORA · ПОДІЛ</strong>
+          <p>Авторське нео-бістро відкритого вогню та реміснича пекарня 36-годинної ферментації. Київ, вул. Межигірська, 24.</p>
+        </div>
+
+        <nav class="site-footer__nav" aria-label="Нижня навігація">
+          <a href="#hero">Атмосфера</a>
+          <a href="#floorplan">План зали</a>
+          <a href="#menu">Меню і хліб</a>
+          <a href="#bakery-schedule">Графік печі</a>
+          <a href="#faq">Часті запитання</a>
+        </nav>
+      </div>
+
+      <div class="site-footer__disclaimer">
+        <p>
+          <strong>Студійна примітка портфоліо:</strong> KORA — авторський концепт-проєкт для демонстрації дизайну, інтерактивного планування залу та гастрономічного e-commerce. Усі дії виконуються виключно локально у вашому браузері; персональні дані та номери телефонів нікуди не передаються.
+        </p>
+        <span class="mono-tag">© 2026 KORA KYIV CONCEPT</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Висувна шторка (Drawer) «Передзамовлення KORA» -->
+  <div class="overlay-backdrop" id="drawer-backdrop" hidden></div>
+  <aside
+    class="preorder-drawer"
+    id="preorder-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+    hidden
+  >
+    <div class="preorder-drawer__head">
+      <div>
+        <span class="mono-kicker">ПІЧ І ВОГОНЬ · ВАШ КОШИК</span>
+        <h2 class="preorder-drawer__title" id="drawer-title">Передзамовлення KORA</h2>
+      </div>
+      <button type="button" class="icon-close-btn" id="close-drawer-btn" aria-label="Закрити передзамовлення">✕</button>
+    </div>
+
+    <!-- Перемикач сценарію у шторці -->
+    <div class="drawer-mode-box">
+      <span class="drawer-mode-box__label">Як підготувати замовлення:</span>
+      <div class="drawer-mode-switch" role="group" aria-label="Спосіб отримання передзамовлення">
+        <button type="button" class="drawer-mode-btn is-active" data-fulfillment-btn="table" aria-pressed="true">
+          Подати гарячим до заброньованого столу
+        </button>
+        <button type="button" class="drawer-mode-btn" data-fulfillment-btn="takeaway" aria-pressed="false">
+          Забрати з собою без черги (через 20 хв)
+        </button>
+      </div>
+      <p class="drawer-mode-note" id="drawer-table-sync-note">
+        Прив’язано до столу T-02 · Сонячний еркер (09:30)
+      </p>
+    </div>
+
+    <div class="preorder-drawer__items" id="drawer-items-list"></div>
+
+    <div class="preorder-drawer__foot" id="drawer-footer">
+      <div class="drawer-total-row">
+        <span>Разом до замовлення</span>
+        <strong id="drawer-total-price">0 ₴</strong>
+      </div>
+      <button type="button" class="btn btn--primary btn--full" id="drawer-transfer-btn">
+        Перенести у форму бронювання →
+      </button>
+    </div>
+  </aside>
+
+  <!-- Модальне вікно детального масштабування плану зали -->
+  <div class="overlay-backdrop" id="fp-zoom-backdrop" hidden></div>
+  <div
+    class="fp-zoom-modal"
+    id="fp-zoom-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="fp-zoom-title"
+    hidden
+  >
+    <div class="fp-zoom-modal__card">
+      <div class="fp-zoom-modal__head">
+        <div>
+          <span class="mono-kicker">АРХІТЕКТУРНА СХЕМА · МАСШТАБУВАННЯ</span>
+          <h2 class="fp-zoom-modal__title" id="fp-zoom-title">План зали та дворика KORA</h2>
+        </div>
+        <div class="fp-zoom-modal__toolbar">
+          <div class="fp-zoom-scale-group" role="group" aria-label="Масштаб плану">
+            <button type="button" class="fp-scale-btn" data-zoom-scale="1">100%</button>
+            <button type="button" class="fp-scale-btn is-active" data-zoom-scale="1.45">145%</button>
+            <button type="button" class="fp-scale-btn" data-zoom-scale="1.9">190%</button>
+          </div>
+          <button type="button" class="icon-close-btn" id="close-fp-zoom-btn" aria-label="Закрити збільшений план">✕</button>
+        </div>
+      </div>
+
+      <div class="fp-zoom-modal__viewport" id="fp-zoom-viewport">
+        <div class="fp-zoom-modal__stage" id="fp-zoom-stage"></div>
+      </div>
+
+      <div class="fp-zoom-modal__foot">
+        <span class="fp-zoom-modal__status" id="fp-zoom-status">Торкніться будь-якого вільного столу для вибору</span>
+        <button type="button" class="btn btn--primary" id="fp-zoom-apply-btn">Підтвердити вибір столу</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальне вікно підтвердження «Картка бронювання KORA» -->
+  <div class="overlay-backdrop" id="modal-backdrop" hidden></div>
+  <div
+    class="booking-modal"
+    id="booking-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div class="booking-modal__card">
+      <div class="booking-modal__head">
+        <div>
+          <span class="mono-kicker">РЕЗЕРВ СФОРМОВАНО</span>
+          <h2 class="booking-modal__title" id="modal-title">Картка бронювання KORA</h2>
+        </div>
+        <button type="button" class="icon-close-btn" id="close-modal-btn" aria-label="Закрити вікно підтвердження">✕</button>
+      </div>
+
+      <div class="booking-modal__ticket" id="modal-ticket-body"></div>
+
+      <p class="booking-modal__portfolio-note">
+        Це демонстраційний концепт портфоліо: бронювання та передзамовлення змодельовано у вашому браузері, жодні персональні дані нікуди не відправляються.
+      </p>
+
+      <button type="button" class="btn btn--primary btn--full" id="modal-done-btn">
+        Чудово, повернутись на сайт
+      </button>
+    </div>
+  </div>
+
+  <!-- Ненав’язливий живий тост зворотного зв’язку при додаванні страви -->
+  <div class="live-toast" id="live-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

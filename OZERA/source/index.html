@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OZERA · Thermal &amp; Forest Resort — Заміський термальний SPA-готель та панорамні вілли під Києвом</title>
+  <meta name="description" content="OZERA · Thermal &amp; Forest Resort — шість панорамних вілл біля лісового озера та відкритий термальний інфініті-басейн +35 °C цілий рік за 35 хвилин від Києва.">
+  <meta name="theme-color" content="#071322">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Onest:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ==================== STICKY GLASS HEADER ==================== -->
+  <header class="header" id="site-header">
+    <div class="header__inner">
+      <a href="#top" class="brand" aria-label="OZERA · Thermal &amp; Forest Resort — на початок сторінки">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect x="1" y="1" width="34" height="34" rx="10" fill="#0B1D34" stroke="#38BDF8" stroke-opacity="0.38"/>
+            <circle cx="18" cy="13.5" r="5" stroke="#E0F2FE" stroke-width="1.8"/>
+            <path d="M7.5 22C10.8 19.6 14.2 19.6 17.5 22C20.8 24.4 24.2 24.4 27.5 22" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round"/>
+            <path d="M9.5 26.5C12.5 24.6 15.5 24.6 18.5 26.5C21.5 28.4 24.5 28.4 27.5 26.5" stroke="#38BDF8" stroke-opacity="0.85" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">OZERA</span>
+          <span class="brand__sub">Thermal &amp; Forest</span>
+        </span>
+      </a>
+
+      <nav class="header__nav" aria-label="Основна навігація">
+        <a href="#map" class="header__link">Вілли на мапі</a>
+        <a href="#spa" class="header__link">Термальний SPA</a>
+        <a href="#villas" class="header__link">Вілли та ціни</a>
+        <a href="#calculator" class="header__link">Конструктор вікенду</a>
+        <a href="#faq" class="header__link">Питання</a>
+      </nav>
+
+      <div class="header__actions">
+        <div class="header__temp" aria-live="polite">
+          <span class="header__temp-dot" aria-hidden="true"></span>
+          <span class="header__temp-text">Інфініті-басейн зараз: <strong>+35 °C</strong></span>
+        </div>
+        <a href="#booking" class="btn btn--header">Забронювати віллу</a>
+        <button type="button" class="burger" id="burger-btn" aria-label="Відкрити меню навігації" aria-expanded="false" aria-controls="mobile-drawer">
+          <span class="burger__bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="mobile-drawer__inner">
+        <div class="mobile-drawer__temp">
+          <span class="header__temp-dot" aria-hidden="true"></span>
+          <span>Інфініті-басейн зараз: <strong>+35 °C</strong> · Працюємо безперебійно</span>
+        </div>
+        <nav class="mobile-drawer__nav" aria-label="Мобільна навігація">
+          <a href="#map" class="mobile-drawer__link">Вілли на мапі курорту</a>
+          <a href="#spa" class="mobile-drawer__link">Термальний SPA (+8…+85 °C)</a>
+          <a href="#villas" class="mobile-drawer__link">Вілли та ціни</a>
+          <a href="#calculator" class="mobile-drawer__link">Конструктор вікенду</a>
+          <a href="#faq" class="mobile-drawer__link">Часті питання</a>
+        </nav>
+        <a href="#booking" class="btn btn--primary mobile-drawer__cta">Забронювати віллу</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== 1. ARCHITECTURAL CAPSULE HERO ==================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__capsule" data-mode="evening" id="hero-capsule">
+        <!-- Layered Photorealistic Backdrops -->
+        <div class="hero__media" aria-hidden="true">
+          <img
+            src="assets/hero-evening.webp"
+            alt="Вечірній відкритий термальний інфініті-басейн +35 °C з бірюзовою підсвіткою біля лісового озера"
+            class="hero__img is-active"
+            id="hero-img-evening"
+            width="1520"
+            height="855"
+            fetchpriority="high"
+          >
+          <img
+            src="assets/hero-morning.webp"
+            alt="Ранковий сріблястий туман над лісовим озером і дерев’яним пірсом серед сосен"
+            class="hero__img"
+            id="hero-img-morning"
+            width="1520"
+            height="855"
+          >
+          <div class="hero__scrim"></div>
+        </div>
+
+        <!-- Multi-layered Hero Stage Content -->
+        <div class="hero__stage">
+          <div class="hero__grid">
+            <!-- Left-Center Editorial Sanctuary Copy -->
+            <div class="hero__copy">
+              <div class="hero__eyebrow">
+                <span class="mono-tag" id="hero-coords">50°34′18″N · 30°21′44″E · Лісове озеро</span>
+                <span class="hero__eyebrow-sep" aria-hidden="true"></span>
+                <span class="hero__eyebrow-status" id="hero-time-badge">Сутінковий режим · 18:00–23:00</span>
+              </div>
+
+              <h1 class="hero__title" id="hero-title">
+                Тиша соснового лісу та відкритий термальний басейн +35&nbsp;°C за 35&nbsp;хвилин від Києва
+              </h1>
+
+              <p class="hero__subtitle">
+                Шість приватних панорамних вілл на березі лісового озера з власними теплими купелями, сауною над водою та повною енергонезалежністю.
+              </p>
+
+              <ul class="hero__chips" aria-label="Ключові переваги комплексу">
+                <li class="glass-chip">
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 13.5C5.5 11.5 8 11.5 10.5 13.5C13 15.5 15.5 15.5 18 13.5M5 8.5C6.2 6.8 6.2 5.2 5 3.5M10 8.5C11.2 6.8 11.2 5.2 10 3.5M15 8.5C16.2 6.8 16.2 5.2 15 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                  <span>Приватні вілли з власною купіллю</span>
+                </li>
+                <li class="glass-chip">
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 12.5H17.5M7 4V16" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <span>Панорамна сауна над водою</span>
+                </li>
+                <li class="glass-chip">
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.2" stroke="currentColor" stroke-width="1.6"/><path d="M7 10.2L9.1 12.3L13.4 8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Безлімітний доступ до SPA-зони</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Top-Right Tactile Atmosphere Switcher & Live Telemetry -->
+            <aside class="hero__atmo" aria-label="Перемикач атмосфери курорту">
+              <div class="atmo-card">
+                <div class="atmo-card__label">Атмосфера курорту наживо</div>
+                <div class="atmo-switch" role="group" aria-label="Режим освітлення та часу доби">
+                  <button type="button" class="atmo-switch__btn is-active" data-hero-mode="evening" aria-pressed="true">
+                    <span class="atmo-switch__dot atmo-switch__dot--evening" aria-hidden="true"></span>
+                    <span>Вечірні терми · Басейн +35 °C</span>
+                  </button>
+                  <button type="button" class="atmo-switch__btn" data-hero-mode="morning" aria-pressed="false">
+                    <span class="atmo-switch__dot atmo-switch__dot--morning" aria-hidden="true"></span>
+                    <span>Ранковий туман над озером · Тиша</span>
+                  </button>
+                </div>
+
+                <div class="atmo-telemetry">
+                  <div class="atmo-telemetry__item">
+                    <span class="atmo-telemetry__k">Вода у чаші</span>
+                    <strong class="atmo-telemetry__v" id="atmo-water">+35 °C</strong>
+                  </div>
+                  <div class="atmo-telemetry__item">
+                    <span class="atmo-telemetry__k">Повітря лісу</span>
+                    <strong class="atmo-telemetry__v" id="atmo-air">+4 °C</strong>
+                  </div>
+                  <div class="atmo-telemetry__item">
+                    <span class="atmo-telemetry__k">Вологість</span>
+                    <strong class="atmo-telemetry__v" id="atmo-humidity">74 %</strong>
+                  </div>
+                </div>
+
+                <div class="atmo-ritual">
+                  <div class="atmo-ritual__tag">Рекомендований ритуал</div>
+                  <div class="atmo-ritual__title" id="atmo-ritual-title">Вечірнє термальне занурення та хвойна пара</div>
+                  <p class="atmo-ritual__desc" id="atmo-ritual-text">Підводна бірюзова ілюмінація, теплий гідромасаж просто неба та тиша соснового берега без міського шуму.</p>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Bottom Floating Glass Booking Bar (5 Cells) -->
+          <form class="booking-bar" id="hero-booking-bar" aria-label="Панель швидкого підбору вілли">
+            <div class="booking-bar__cell">
+              <label for="hb-checkin" class="booking-bar__label">Дата заїзду</label>
+              <input type="date" id="hb-checkin" class="booking-bar__input" required>
+            </div>
+
+            <div class="booking-bar__cell">
+              <div class="booking-bar__label-row">
+                <label for="hb-checkout" class="booking-bar__label">Дата виїзду</label>
+                <span class="booking-bar__nights" id="hb-nights-badge">2 ночі</span>
+              </div>
+              <input type="date" id="hb-checkout" class="booking-bar__input" required>
+            </div>
+
+            <div class="booking-bar__cell">
+              <span class="booking-bar__label" id="hb-guests-lbl">Гості</span>
+              <div class="stepper" role="group" aria-labelledby="hb-guests-lbl">
+                <button type="button" class="stepper__btn" id="hb-guests-minus" aria-label="Зменшити кількість гостей">−</button>
+                <output class="stepper__value" id="hb-guests-value" for="hb-guests-minus hb-guests-plus">2 гості</output>
+                <button type="button" class="stepper__btn" id="hb-guests-plus" aria-label="Збільшити кількість гостей">+</button>
+              </div>
+            </div>
+
+            <div class="booking-bar__cell">
+              <label for="hb-format" class="booking-bar__label">Формат відпочинку</label>
+              <div class="select-wrap">
+                <select id="hb-format" class="booking-bar__select">
+                  <option value="all">Усі панорамні вілли</option>
+                  <option value="lakefront">Вілла на першій лінії озера</option>
+                  <option value="forest_tub">Лісова вілла з приватною купіллю</option>
+                  <option value="day_spa">Денний SPA-візит без ночівлі</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="booking-bar__action">
+              <button type="submit" class="btn btn--accent booking-bar__submit" id="hb-submit">
+                <span>Знайти вільні вілли</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. INTERACTIVE SVG RESORT MASTERPLAN (#map) ==================== -->
+    <section class="section section--light" id="map" aria-labelledby="map-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow eyebrow--light">Інтерактивний генплан курорту · 8,4 га соснового берега</span>
+            <h2 class="section-title" id="map-heading">Архітектурна мапа вілл та термальної зони біля озера</h2>
+          </div>
+          <p class="section-lead">
+            Оберіть будь-яку з 6 відокремлених ділянок на березі або у хвойному масиві, щоб перевірити відстань до води, приватне оснащення та статус доступності.
+          </p>
+        </div>
+
+        <div class="map-layout">
+          <!-- Left 60%: Vector Architectural SVG Map + Accessible Quick Selector -->
+          <div class="map-board">
+            <div class="map-board__top">
+              <div class="map-legend" aria-label="Умовні позначення статусу вілл">
+                <span class="map-legend__item"><i class="status-dot status-dot--free"></i> Вільно</span>
+                <span class="map-legend__item"><i class="status-dot status-dot--last"></i> Залишилась 1 дата</span>
+                <span class="map-legend__item"><i class="status-dot status-dot--busy"></i> Зайнято сьогодні</span>
+              </div>
+              <span class="map-coords-tag">Масштаб генплану · Дистанція між віллами ≥ 45 м</span>
+            </div>
+
+            <div class="map-svg-wrap">
+              <svg class="resort-svg" viewBox="0 0 800 470" role="img" aria-label="Інтерактивна схема розташування вілл V-01 — V-06 біля лісового озера та SPA-комплексу">
+                <defs>
+                  <linearGradient id="lakeGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#0A2239"/>
+                    <stop offset="55%" stop-color="#081A2E"/>
+                    <stop offset="100%" stop-color="#051120"/>
+                  </linearGradient>
+                  <linearGradient id="shoreLand" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#DCE8F2"/>
+                    <stop offset="100%" stop-color="#CFE0EE"/>
+                  </linearGradient>
+                  <linearGradient id="poolGlow" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#2DD4BF"/>
+                    <stop offset="100%" stop-color="#0EA5E9"/>
+                  </linearGradient>
+                  <pattern id="gridSubtle" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94A3B8" stroke-opacity="0.14" stroke-width="1"/>
+                  </pattern>
+                </defs>
+
+                <!-- Land Base & Subtle Architectural Grid -->
+                <rect width="800" height="470" rx="18" fill="url(#shoreLand)"/>
+                <rect width="800" height="470" rx="18" fill="url(#gridSubtle)"/>
+
+                <!-- Pine Forest Topographic Contours -->
+                <path d="M0 0 H800 V215 C740 198 698 190 650 205 C590 225 560 262 490 258 C420 254 392 204 335 216 C272 228 232 252 162 246 C96 240 48 262 0 278 Z" fill="#D3E2EF"/>
+                <path d="M0 0 H800 V142 C700 132 620 154 530 140 C445 126 378 96 285 118 C192 140 104 128 0 156 Z" fill="#C7DAE9" fill-opacity="0.72"/>
+
+                <!-- Lake Water Body (Lower Half + Eastern Bay) -->
+                <path d="M0 282 C62 266 118 248 184 254 C252 260 286 232 346 224 C404 216 436 262 504 266 C572 270 612 226 668 208 C716 192 758 202 800 224 V470 H0 Z" fill="url(#lakeGrad)"/>
+
+                <!-- Bathymetric Lake Depth Contours -->
+                <path d="M0 322 C82 304 148 292 222 296 C292 300 336 272 396 268 C456 264 494 304 568 304 C638 304 696 262 800 272" fill="none" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="6 6"/>
+                <path d="M0 374 C110 356 212 344 316 346 C420 348 512 372 628 352 C704 338 756 330 800 338" fill="none" stroke="#2DD4BF" stroke-opacity="0.18" stroke-width="1.2"/>
+                <path d="M0 422 C154 404 310 398 468 412 C602 424 712 406 800 402" fill="none" stroke="#38BDF8" stroke-opacity="0.14" stroke-width="1"/>
+
+                <!-- Architectural Footpaths (Slate Walkways) -->
+                <g fill="none" stroke="#647B96" stroke-width="2" stroke-dasharray="4 4" stroke-opacity="0.65">
+                  <path d="M74 62 C122 86 152 104 182 122"/>
+                  <path d="M182 122 C232 146 254 182 278 218"/>
+                  <path d="M182 122 C248 106 302 96 356 92"/>
+                  <path d="M356 92 C388 124 406 144 424 168"/>
+                  <path d="M424 168 C474 196 512 220 548 244"/>
+                  <path d="M424 168 C522 158 604 166 676 186"/>
+                  <path d="M278 218 C320 226 352 232 376 238"/>
+                </g>
+
+                <!-- Stylized Pine Tree Clusters -->
+                <g fill="#5E858C" fill-opacity="0.34" stroke="#3E636C" stroke-opacity="0.45" stroke-width="1">
+                  <circle cx="96" cy="118" r="14"/><circle cx="114" cy="108" r="11"/><circle cx="126" cy="128" r="9"/>
+                  <circle cx="242" cy="74" r="13"/><circle cx="262" cy="82" r="10"/><circle cx="228" cy="92" r="9"/>
+                  <circle cx="468" cy="78" r="15"/><circle cx="490" cy="88" r="11"/><circle cx="452" cy="96" r="10"/>
+                  <circle cx="602" cy="106" r="14"/><circle cx="624" cy="96" r="12"/><circle cx="638" cy="116" r="10"/>
+                  <circle cx="732" cy="118" r="15"/><circle cx="752" cy="134" r="11"/>
+                  <circle cx="84" cy="204" r="13"/><circle cx="106" cy="214" r="10"/>
+                </g>
+
+                <!-- EV Parking & Arrival Gate Badge -->
+                <g transform="translate(32, 34)">
+                  <rect width="128" height="32" rx="8" fill="#FFFFFF" fill-opacity="0.88" stroke="#94B0C7"/>
+                  <text x="12" y="20" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#0B192C">В’їзд · EV-паркінг</text>
+                </g>
+
+                <!-- Main Thermal Infinity Pool +35°C Landmark -->
+                <g transform="translate(346, 224)">
+                  <rect x="-26" y="-8" width="96" height="34" rx="8" fill="#071322" stroke="#38BDF8" stroke-width="1.4"/>
+                  <rect x="-20" y="-2" width="62" height="22" rx="5" fill="url(#poolGlow)"/>
+                  <text x="22" y="42" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#E0F2FE">Інфініті-басейн +35 °C</text>
+                </g>
+
+                <!-- Wooden Pier & Overwater Cedar Sauna Landmark -->
+                <g transform="translate(154, 248)">
+                  <rect x="0" y="0" width="12" height="66" rx="3" fill="#94A3B8" stroke="#CBD5E1"/>
+                  <rect x="-14" y="54" width="40" height="24" rx="5" fill="#0F2942" stroke="#2DD4BF" stroke-width="1.4"/>
+                  <text x="6" y="94" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#BAE6FD">Сауна на пірсі +85 °C</text>
+                </g>
+
+                <!-- Private Pier at V-04 -->
+                <rect x="542" y="252" width="10" height="42" rx="2" fill="#94A3B8" stroke="#CBD5E1"/>
+
+                <!-- Lake Title & Compass Rose -->
+                <g transform="translate(490, 410)">
+                  <text x="0" y="0" font-family="Onest, sans-serif" font-size="15" font-weight="700" letter-spacing="1.5" fill="#BAE6FD" fill-opacity="0.85">ЛІСОВЕ ОЗЕРО OZERA</text>
+                  <text x="0" y="20" font-family="JetBrains Mono, monospace" font-size="11" fill="#7DD3FC" fill-opacity="0.72">50°34′N · Глибина до 9.5 м · Джерельна вода</text>
+                </g>
+
+                <g transform="translate(752, 48)">
+                  <circle cx="0" cy="0" r="20" fill="#FFFFFF" fill-opacity="0.85" stroke="#94B0C7"/>
+                  <path d="M0 -12 L4 2 L0 -1 L-4 2 Z" fill="#0D9488"/>
+                  <text x="0" y="13" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#0B192C">Пн</text>
+                </g>
+
+                <!-- 6 Interactive Villa Pins Rendered/Managed Dynamically & Statically Present for Instant Paint -->
+                <g id="map-pins-layer">
+                  <!-- V-01 -->
+                  <g class="map-pin is-selected" data-villa-id="v01" role="button" tabindex="0" aria-label="Вілла V-01 Озерна резиденція Світанок — Вільно" transform="translate(278, 218)">
+                    <circle class="map-pin__pulse" cx="0" cy="0" r="26"/>
+                    <rect class="map-pin__box" x="-34" y="-20" width="68" height="36" rx="10"/>
+                    <circle class="map-pin__dot map-pin__dot--free" cx="-18" cy="-2" r="4.5"/>
+                    <text class="map-pin__code" x="5" y="3" text-anchor="middle">V-01</text>
+                  </g>
+
+                  <!-- V-02 -->
+                  <g class="map-pin" data-villa-id="v02" role="button" tabindex="0" aria-label="Вілла V-02 Лісове шале Мох — Вільно" transform="translate(182, 122)">
+                    <circle class="map-pin__pulse" cx="0" cy="0" r="26"/>
+                    <rect class="map-pin__box" x="-34" y="-20" width="68" height="36" rx="10"/>
+                    <circle class="map-pin__dot map-pin__dot--free" cx="-18" cy="-2" r="4.5"/>
+                    <text class="map-pin__code" x="5" y="3" text-anchor="middle">V-02</text>
+                  </g>
+
+                  <!-- V-03 -->
+                  <g class="map-pin" data-villa-id="v03" role="button" tabindex="0" aria-label="Вілла V-03 Панорамний куб Тиша — Залишилась 1 дата" transform="translate(424, 168)">
+                    <circle class="map-pin__pulse" cx="0" cy="0" r="26"/>
+                    <rect class="map-pin__box" x="-34" y="-20" width="68" height="36" rx="10"/>
+                    <circle class="map-pin__dot map-pin__dot--last" cx="-18" cy="-2" r="4.5"/>
+                    <text class="map-pin__code" x="5" y="3" text-anchor="middle">V-03</text>
+                  </g>
+
+                  <!-- V-04 -->
+                  <g class="map-pin" data-villa-id="v04" role="button" tabindex="0" aria-label="Вілла V-04 Сімейна вілла Причал — Вільно" transform="translate(548, 244)">
+                    <circle class="map-pin__pulse" cx="0" cy="0" r="26"/>
+                    <rect class="map-pin__box" x="-34" y="-20" width="68" height="36" rx="10"/>
+                    <circle class="map-pin__dot map-pin__dot--free" cx="-18" cy="-2" r="4.5"/>
+                    <text class="map-pin__code" x="5" y="3" text-anchor="middle">V-04</text>
+                  </g>
+
+                  <!-- V-05 -->
+                  <g class="map-pin" data-villa-id="v05" role="button" tabindex="0" aria-label="Вілла V-05 Камерний лофт Хвоя — Зайнято сьогодні" transform="translate(356, 92)">
+                    <circle class="map-pin__pulse" cx="0" cy="0" r="26"/>
+                    <rect class="map-pin__box" x="-34" y="-20" width="68" height="36" rx="10"/>
+                    <circle class="map-pin__dot map-pin__dot--busy" cx="-18" cy="-2" r="4.5"/>
+                    <text class="map-pin__code" x="5" y="3" text-anchor="middle">V-05</text>
+                  </g>
+
+                  <!-- V-06 -->
+                  <g class="map-pin" data-villa-id="v06" role="button" tabindex="0" aria-label="Вілла V-06 Флагманська вілла Обрій — Залишилась 1 дата" transform="translate(676, 186)">
+                    <circle class="map-pin__pulse" cx="0" cy="0" r="26"/>
+                    <rect class="map-pin__box" x="-34" y="-20" width="68" height="36" rx="10"/>
+                    <circle class="map-pin__dot map-pin__dot--last" cx="-18" cy="-2" r="4.5"/>
+                    <text class="map-pin__code" x="5" y="3" text-anchor="middle">V-06</text>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Tactile Villa Code Bar Below Map -->
+            <div class="map-quick-bar" role="group" aria-label="Швидкий вибір ділянки на мапі">
+              <button type="button" class="map-quick-btn is-active" data-map-select="v01">V-01 · Світанок</button>
+              <button type="button" class="map-quick-btn" data-map-select="v02">V-02 · Мох</button>
+              <button type="button" class="map-quick-btn" data-map-select="v03">V-03 · Тиша</button>
+              <button type="button" class="map-quick-btn" data-map-select="v04">V-04 · Причал</button>
+              <button type="button" class="map-quick-btn" data-map-select="v05">V-05 · Хвоя</button>
+              <button type="button" class="map-quick-btn" data-map-select="v06">V-06 · Обрій</button>
+            </div>
+          </div>
+
+          <!-- Right 40%: Dynamic Selected Villa Location Card -->
+          <article class="map-detail" id="map-detail-card" aria-live="polite">
+            <div class="map-detail__media">
+              <img
+                src="assets/map-v01.webp"
+                alt="Вид з озера на бухту ділянки V-01 та дерев’яну терасу біля води"
+                class="map-detail__img"
+                id="map-detail-img"
+                width="880"
+                height="495"
+              >
+              <span class="status-pill status-pill--free" id="map-detail-status">Вільно на обрані дати</span>
+              <span class="map-detail__code" id="map-detail-code">V-01</span>
+            </div>
+
+            <div class="map-detail__body">
+              <h3 class="map-detail__title" id="map-detail-title">Озерна резиденція «Світанок»</h3>
+              <p class="map-detail__desc" id="map-detail-desc">
+                Консольна тераса просто над дзеркалом озера, власна тепла купіль +38 °C і панорамний дров’яний камін.
+              </p>
+
+              <div class="map-metrics">
+                <div class="map-metrics__cell">
+                  <span class="map-metrics__k">Площа</span>
+                  <strong class="map-metrics__v" id="map-detail-area">86 м²</strong>
+                </div>
+                <div class="map-metrics__cell">
+                  <span class="map-metrics__k">Місткість</span>
+                  <strong class="map-metrics__v" id="map-detail-guests">до 4 гостей</strong>
+                </div>
+                <div class="map-metrics__cell">
+                  <span class="map-metrics__k">До води</span>
+                  <strong class="map-metrics__v" id="map-detail-water">8 м</strong>
+                </div>
+              </div>
+
+              <ul class="map-amenities" id="map-detail-amenities">
+                <li>Гаряча купіль +38 °C на терасі</li>
+                <li>Дров’яний камін із запасом граба</li>
+                <li>Перша лінія — 8 м до води</li>
+                <li>Безлімітний доступ до SPA</li>
+              </ul>
+
+              <div class="map-detail__footer">
+                <div class="map-detail__price-wrap">
+                  <span class="map-detail__price-label" id="map-detail-nights-lbl">Вартість за 1 ніч</span>
+                  <strong class="map-detail__price" id="map-detail-price">11 800 ₴</strong>
+                </div>
+                <button type="button" class="btn btn--primary" id="map-choose-btn" data-villa-id="v01">
+                  Обрати цю віллу для розрахунку
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. THERMAL SPA TEMPERATURE GUIDE (#spa) ==================== -->
+    <section class="section section--dark" id="spa" aria-labelledby="spa-heading">
+      <div class="container">
+        <div class="section-head section-head--dark">
+          <div>
+            <span class="eyebrow eyebrow--dark">Термальний маршрут · Безлімітно для гостей вілл</span>
+            <h2 class="section-title section-title--dark" id="spa-heading">Водні ритуали та температурний гід від +8&nbsp;°C до +85&nbsp;°C</h2>
+          </div>
+          <p class="section-lead section-lead--dark">
+            Чотири кліматичні зони на березі озера спроєктовані для послідовного прогрівання, м’якого контрасту та глибокої регенерації сну.
+          </p>
+        </div>
+
+        <!-- Interactive Thermal Scale +8°C .. +85°C -->
+        <div class="thermo-scale" aria-hidden="true">
+          <div class="thermo-scale__labels">
+            <span>+8 °C · Джерельна купіль</span>
+            <span>+24 °C · Соляна оранжерея</span>
+            <span>+35 °C · Інфініті-басейн</span>
+            <span>+85 °C · Кедрова сауна</span>
+          </div>
+          <div class="thermo-scale__track">
+            <div class="thermo-scale__fill" id="spa-scale-fill" style="width: 35%;"></div>
+            <div class="thermo-scale__thumb" id="spa-scale-thumb" style="left: 35%;">
+              <span id="spa-scale-badge">+35 °C</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Interactive Zone Tabs -->
+        <div class="spa-tabs" role="tablist" aria-label="Зони термального комплексу">
+          <button type="button" class="spa-tab is-active" role="tab" aria-selected="true" aria-controls="spa-panel" id="spa-tab-infinity" data-spa-zone="infinity">
+            <span class="spa-tab__temp">+35 °C</span>
+            <span class="spa-tab__name">Відкритий інфініті-басейн</span>
+          </button>
+          <button type="button" class="spa-tab" role="tab" aria-selected="false" aria-controls="spa-panel" id="spa-tab-sauna" data-spa-zone="sauna">
+            <span class="spa-tab__temp">+85 °C</span>
+            <span class="spa-tab__name">Кедрова сауна над озером</span>
+          </button>
+          <button type="button" class="spa-tab" role="tab" aria-selected="false" aria-controls="spa-panel" id="spa-tab-plunge" data-spa-zone="plunge">
+            <span class="spa-tab__temp">+8 °C</span>
+            <span class="spa-tab__name">Крижана купіль і душ</span>
+          </button>
+          <button type="button" class="spa-tab" role="tab" aria-selected="false" aria-controls="spa-panel" id="spa-tab-orangery" data-spa-zone="orangery">
+            <span class="spa-tab__temp">+24 °C</span>
+            <span class="spa-tab__name">Тиха лаунж-оранжерея</span>
+          </button>
+        </div>
+
+        <!-- Active SPA Zone Showcase -->
+        <div class="spa-stage" id="spa-panel" role="tabpanel" aria-labelledby="spa-tab-infinity" aria-live="polite">
+          <div class="spa-stage__media">
+            <img src="assets/spa-01-infinity.webp" alt="Відкритий термальний інфініті-басейн з бірюзовою водою та парою біля озера" class="spa-stage__img is-active" data-spa-img="infinity" width="1120" height="630">
+            <img src="assets/spa-02-sauna.webp" alt="Панорамна сауна зі світлого дерева з видом на туманне лісове озеро крізь скло у підлогу" class="spa-stage__img" data-spa-img="sauna" width="1120" height="630">
+            <img src="assets/spa-03-plunge.webp" alt="Крижана купіль із темного сланцю з прозорою водою та душем вражень біля сосен" class="spa-stage__img" data-spa-img="plunge" width="1120" height="630">
+            <img src="assets/spa-04-orangery.webp" alt="Тиха скляна лаунж-оранжерея із підсвіченою соляною стіною, лежаками та трав’яним чаєм" class="spa-stage__img" data-spa-img="orangery" width="1120" height="630">
+            <div class="spa-stage__badge">
+              <span class="spa-stage__order" id="spa-order">Зона 01 / 04</span>
+              <strong class="spa-stage__temp-overlay" id="spa-temp-big">+35 °C</strong>
+            </div>
+          </div>
+
+          <div class="spa-stage__info">
+            <div class="spa-telemetry">
+              <div class="spa-telemetry__box">
+                <span class="spa-telemetry__label">Температура</span>
+                <strong class="spa-telemetry__val" id="spa-stat-temp">+35 °C</strong>
+              </div>
+              <div class="spa-telemetry__box">
+                <span class="spa-telemetry__label">Вологість</span>
+                <strong class="spa-telemetry__val" id="spa-stat-humidity">65 %</strong>
+              </div>
+              <div class="spa-telemetry__box spa-telemetry__box--wide">
+                <span class="spa-telemetry__label">Параметри зони</span>
+                <strong class="spa-telemetry__val" id="spa-stat-spec">Глибина 1.45 м · Довжина 24 м</strong>
+              </div>
+            </div>
+
+            <h3 class="spa-stage__title" id="spa-title">Відкритий інфініті-басейн з мінералізацією</h3>
+            <p class="spa-stage__summary" id="spa-summary">
+              Панорамна чаша врівень з озерним горизонтом, де стабільні +35 °C підтримуються тепловими насосами навіть у морозні вечори.
+            </p>
+
+            <ul class="spa-highlights" id="spa-highlights">
+              <li>Анатомічні гідромасажні шезлонги з нержавіючої сталі у воді</li>
+              <li>Безхлорна система очищення активним киснем та ультрафіолетом</li>
+              <li>Теплий критий вихід із роздягальні просто у воду без холодного переходу</li>
+            </ul>
+
+            <div class="spa-schedule">
+              <span class="spa-schedule__label">Розклад та режим</span>
+              <strong class="spa-schedule__time" id="spa-schedule">Відкритий щодня 07:30–23:00 · Цілий рік</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. VILLA COLLECTION & MULTI-NIGHT TARIFFS (#villas) ==================== -->
+    <section class="section section--light" id="villas" aria-labelledby="villas-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow eyebrow--light">Колекція панорамних резиденцій · Прямий тариф без комісій</span>
+            <h2 class="section-title" id="villas-heading">Вілли на березі озера та у сосновому лісі</h2>
+          </div>
+          <div class="villas-live-pill" id="villas-live-summary" aria-live="polite">
+            Розрахунок на <strong>2 ночі</strong> · <strong>2 гості</strong>
+          </div>
+        </div>
+
+        <!-- Category Filter Bar -->
+        <div class="villas-toolbar">
+          <div class="filter-pills" role="group" aria-label="Фільтр формату вілл">
+            <button type="button" class="filter-pill is-active" data-villa-filter="all">Усі панорамні вілли</button>
+            <button type="button" class="filter-pill" data-villa-filter="lakefront">Перша лінія озера</button>
+            <button type="button" class="filter-pill" data-villa-filter="forest_tub">Лісові вілли з купіллю</button>
+            <button type="button" class="filter-pill" data-villa-filter="day_spa">Денний SPA без ночівлі</button>
+          </div>
+          <button type="button" class="filter-reset" id="villas-reset-btn" hidden>
+            Скинути фільтр гостей та формату
+          </button>
+        </div>
+
+        <!-- Day SPA Highlight Banner (Shown prominently when Day SPA format is selected) -->
+        <div class="day-spa-card" id="day-spa-banner" hidden>
+          <div class="day-spa-card__content">
+            <span class="mono-tag mono-tag--teal">Формат без ночівлі · 09:00–22:00</span>
+            <h3 class="day-spa-card__title">Денний SPA-візит OZERA Thermal Day Pass</h3>
+            <p class="day-spa-card__desc">
+              Безлімітне користування відкритим інфініті-басейном +35 °C, панорамною сауною над озером, крижаною купіллю +8 °C, соляною оранжереєю з чаєм, пухнастий халат та рушники.
+            </p>
+          </div>
+          <div class="day-spa-card__side">
+            <div class="day-spa-card__price-box">
+              <span class="day-spa-card__rate">2 600 ₴ / гість</span>
+              <strong class="day-spa-card__total" id="day-spa-total">5 200 ₴ за 2 гостей</strong>
+            </div>
+            <button type="button" class="btn btn--primary" id="day-spa-book-btn">Забронювати SPA-візит</button>
+          </div>
+        </div>
+
+        <!-- Filter Notice if Strict Guest Count Adjusts Results -->
+        <p class="villas-filter-note" id="villas-filter-note" hidden></p>
+
+        <!-- 6 Villa Cards Grid (Rendered initially in HTML for instant SEO/LCP & hydrated dynamically) -->
+        <div class="villas-grid" id="villas-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. LIVE WEEKEND CONSTRUCTOR (#calculator) ==================== -->
+    <section class="section section--mist" id="calculator" aria-labelledby="calc-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow eyebrow--light">Прозорий кошторис у реальному часі · Знижка −10% від 3 ночей</span>
+            <h2 class="section-title" id="calc-heading">Конструктор ідеального вікенду під ключ</h2>
+          </div>
+          <p class="section-lead">
+            Сформуйте персональний сценарій відпочинку: оберіть віллу, тривалість проживання та приватні SPA-враження — підсумковий чек миттєво перенесеться у заявку.
+          </p>
+        </div>
+
+        <div class="calc-layout">
+          <!-- Left Controls Panel -->
+          <div class="calc-controls">
+            <div class="calc-group">
+              <label for="calc-villa-select" class="calc-label">1. Оберіть панорамну віллу</label>
+              <div class="select-wrap select-wrap--light">
+                <select id="calc-villa-select" class="calc-select"></select>
+              </div>
+              <p class="calc-villa-meta" id="calc-villa-meta">Площа 86 м² · до 4 гостей · 8 м до озера · Гаряча купіль на терасі</p>
+            </div>
+
+            <div class="calc-row-split">
+              <div class="calc-group">
+                <span class="calc-label" id="calc-nights-lbl">2. Кількість ночей (1–7)</span>
+                <div class="stepper stepper--light" role="group" aria-labelledby="calc-nights-lbl">
+                  <button type="button" class="stepper__btn" id="calc-nights-minus" aria-label="Менше ночей">−</button>
+                  <output class="stepper__value" id="calc-nights-val">2 ночі</output>
+                  <button type="button" class="stepper__btn" id="calc-nights-plus" aria-label="Більше ночей">+</button>
+                </div>
+                <span class="calc-hint" id="calc-discount-hint">Від 3 ночей діє автоматична знижка −10% на проживання</span>
+              </div>
+
+              <div class="calc-group">
+                <span class="calc-label" id="calc-guests-lbl">3. Кількість гостей</span>
+                <div class="stepper stepper--light" role="group" aria-labelledby="calc-guests-lbl">
+                  <button type="button" class="stepper__btn" id="calc-guests-minus" aria-label="Менше гостей">−</button>
+                  <output class="stepper__value" id="calc-guests-val">2 гості</output>
+                  <button type="button" class="stepper__btn" id="calc-guests-plus" aria-label="Більше гостей">+</button>
+                </div>
+                <span class="calc-hint" id="calc-capacity-hint">Комфортне розміщення у вибраній віллі: до 4 гостей</span>
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <span class="calc-label">4. Додаткові враження та сервіс у віллу</span>
+              <div class="exp-grid" id="calc-experiences"></div>
+            </div>
+          </div>
+
+          <!-- Right Live Sapphire Receipt -->
+          <aside class="receipt" aria-label="Попередній чек бронювання" aria-live="polite">
+            <div class="receipt__head">
+              <div>
+                <span class="receipt__eyebrow">Персональний розрахунок OZERA</span>
+                <h3 class="receipt__villa" id="receipt-villa-name">Озерна резиденція «Світанок»</h3>
+              </div>
+              <span class="receipt__code" id="receipt-villa-code">V-01</span>
+            </div>
+
+            <div class="receipt__dates" id="receipt-dates-line">
+              2 ночі · 2 гості · Заїзд 15:00 / Виїзд 12:00
+            </div>
+
+            <ul class="receipt__lines" id="receipt-lines"></ul>
+
+            <div class="receipt__spa-included">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.6"/><path d="M6.8 10.2L9 12.4L13.5 7.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Безлімітний термальний SPA (+35 °C) та кедрова сауна — <strong>0 ₴ (включено)</strong></span>
+            </div>
+
+            <div class="receipt__discount" id="receipt-discount-row" hidden>
+              <span>Знижка −10% за бронювання від 3 ночей</span>
+              <strong id="receipt-discount-val">−3 540 ₴</strong>
+            </div>
+
+            <div class="receipt__total-row">
+              <span class="receipt__total-label">Разом до сплати</span>
+              <strong class="receipt__total-val" id="receipt-total">23 600 ₴</strong>
+            </div>
+
+            <button type="button" class="btn btn--accent receipt__btn" id="calc-lock-btn">
+              Зафіксувати бронювання
+            </button>
+            <p class="receipt__note">
+              Без миттєвого списання з картки — адміністратор підтвердить віллу у зручному для вас месенджері протягом 10 хвилин.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. FAQ & DIRECT BOOKING FORM (#faq / #booking) ==================== -->
+    <section class="section section--light" id="faq" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="faq-booking-grid">
+          <!-- Left: FAQ Accordion -->
+          <div class="faq-col">
+            <span class="eyebrow eyebrow--light">Важливі деталі візиту · Енергонезалежність 24/7</span>
+            <h2 class="section-title" id="faq-heading">Часті питання гостей</h2>
+            <p class="section-lead faq-col__lead">
+              Продумали кожну дрібницю — від генераторів і резервного Starlink до теплого прийому з домашніми улюбленцями.
+            </p>
+
+            <div class="faq-list" id="faq-list"></div>
+          </div>
+
+          <!-- Right: Direct Booking Request Form -->
+          <div class="booking-col" id="booking">
+            <div class="booking-card">
+              <span class="eyebrow eyebrow--light">Пряме бронювання комплексу</span>
+              <h2 class="booking-card__title">Зафіксувати дати та віллу</h2>
+
+              <div class="booking-summary-box" id="booking-summary-box">
+                <div class="booking-summary-box__top">
+                  <span class="booking-summary-box__tag">Обрана конфігурація</span>
+                  <strong class="booking-summary-box__sum" id="form-summary-total">23 600 ₴</strong>
+                </div>
+                <p class="booking-summary-box__text" id="form-summary-text">
+                  V-01 Озерна резиденція «Світанок» · 2 ночі · 2 гості · Безлімітний SPA включено
+                </p>
+              </div>
+
+              <form class="booking-form" id="booking-form" novalidate>
+                <div class="form-field">
+                  <label for="bf-name" class="form-label">Ваше ім’я та прізвище</label>
+                  <input type="text" id="bf-name" name="guestName" class="form-input" placeholder="Олена Ковальчук" autocomplete="name" required>
+                  <span class="form-error" id="bf-name-err" hidden>Будь ласка, вкажіть ваше ім’я (мінімум 2 символи).</span>
+                </div>
+
+                <div class="form-field">
+                  <label for="bf-phone" class="form-label">Номер телефону</label>
+                  <input type="tel" id="bf-phone" name="guestPhone" class="form-input form-input--mono" placeholder="+380 (67) 000-00-00" value="+380 " inputmode="tel" autocomplete="tel" required>
+                  <span class="form-error" id="bf-phone-err" hidden>Введіть коректний український номер у форматі +380 (XX) XXX-XX-XX.</span>
+                </div>
+
+                <div class="form-field">
+                  <span class="form-label" id="bf-channel-lbl">Де зручніше отримати підтвердження?</span>
+                  <div class="channel-group" role="radiogroup" aria-labelledby="bf-channel-lbl">
+                    <button type="button" class="channel-btn is-active" role="radio" aria-checked="true" data-channel="Telegram">Telegram</button>
+                    <button type="button" class="channel-btn" role="radio" aria-checked="false" data-channel="WhatsApp">WhatsApp</button>
+                    <button type="button" class="channel-btn" role="radio" aria-checked="false" data-channel="Дзвінок">Дзвінок</button>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="bf-notes" class="form-label">Побажання до заїзду (необов’язково)</label>
+                  <textarea id="bf-notes" name="guestNotes" class="form-textarea" rows="2" placeholder="Наприклад: приїдемо з невеликим коргі, підготуйте дитяче ліжечко або святкову подачу сніданку"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn--primary booking-form__submit" id="bf-submit">
+                  Підтвердити запит на бронювання
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== SAPPHIRE FOOTER ==================== -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand-col">
+          <a href="#top" class="brand brand--footer">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none">
+                <rect x="1" y="1" width="34" height="34" rx="10" fill="#0B1D34" stroke="#38BDF8" stroke-opacity="0.38"/>
+                <circle cx="18" cy="13.5" r="5" stroke="#E0F2FE" stroke-width="1.8"/>
+                <path d="M7.5 22C10.8 19.6 14.2 19.6 17.5 22C20.8 24.4 24.2 24.4 27.5 22" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round"/>
+                <path d="M9.5 26.5C12.5 24.6 15.5 24.6 18.5 26.5C21.5 28.4 24.5 28.4 27.5 26.5" stroke="#38BDF8" stroke-opacity="0.85" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand__text">
+              <span class="brand__name">OZERA</span>
+              <span class="brand__sub">Thermal &amp; Forest Resort</span>
+            </span>
+          </a>
+
+          <p class="footer__desc">
+            Заміський термальний SPA-готель та шість панорамних вілл серед соснового бору біля лісового озера під Києвом.
+          </p>
+
+          <div class="footer__contacts">
+            <a href="tel:+380674403535" class="footer__phone">+380 (67) 440-35-35</a>
+            <span class="footer__address">Київська обл., Вишгородський напрямок, лісове озеро біля с. Лебедівка</span>
+            <span class="footer__coords">50°34′18″N · 30°21′44″E · Зарядні станції EV 22 кВт</span>
+          </div>
+        </div>
+
+        <div class="footer__nav-col">
+          <h3 class="footer__heading">Розділи комплексу</h3>
+          <ul class="footer__links">
+            <li><a href="#map">Архітектурна мапа вілл</a></li>
+            <li><a href="#spa">Термальний комплекс +35 °C</a></li>
+            <li><a href="#villas">Колекція вілл та ціни</a></li>
+            <li><a href="#calculator">Конструктор вікенду</a></li>
+            <li><a href="#faq">Питання та правила заїзду</a></li>
+          </ul>
+        </div>
+
+        <!-- Architectural Route Schematic from Kyiv -->
+        <div class="footer__route-col">
+          <h3 class="footer__heading">Маршрут із Києва — 35 хвилин асфальтованою дорогою</h3>
+          <div class="route-card">
+            <svg viewBox="0 0 420 128" class="route-svg" role="img" aria-label="Схема проїзду від Києва через Вишгород та соснову дамбу до комплексу OZERA за 35 хвилин">
+              <rect width="420" height="128" rx="12" fill="#0B1B30" stroke="#1E3A5F"/>
+              <path d="M36 86 C110 86 142 46 218 46 C288 46 322 72 382 54" fill="none" stroke="#38BDF8" stroke-width="2.6" stroke-dasharray="6 4"/>
+              <circle cx="36" cy="86" r="6" fill="#E0F2FE"/>
+              <circle cx="176" cy="52" r="5" fill="#38BDF8"/>
+              <circle cx="294" cy="60" r="5" fill="#38BDF8"/>
+              <circle cx="382" cy="54" r="7" fill="#2DD4BF" stroke="#071322" stroke-width="2"/>
+              <text x="36" y="110" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#E2E8F0">Київ (Оболонь)</text>
+              <text x="142" y="32" font-family="Inter, sans-serif" font-size="10.5" fill="#94A3B8">Вишгород · ГЕС</text>
+              <text x="252" y="84" font-family="Inter, sans-serif" font-size="10.5" fill="#94A3B8">Сосновий бір</text>
+              <text x="382" y="34" text-anchor="end" font-family="Onest, sans-serif" font-size="12" font-weight="700" fill="#2DD4BF">OZERA · 35 хв</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2026 OZERA · Thermal &amp; Forest Resort. Усі права захищено.</span>
+        <span class="footer__concept-note">Концепт-проєкт комплексу OZERA, створений для демонстрації веб-портфоліо</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== VILLA FLOORPLAN MODAL ==================== -->
+  <div class="modal-backdrop" id="villa-modal" role="dialog" aria-modal="true" aria-labelledby="vm-title" hidden>
+    <div class="modal-dialog modal-dialog--wide">
+      <button type="button" class="modal-close" id="vm-close" aria-label="Закрити вікно планування">✕</button>
+
+      <div class="vm-grid">
+        <div class="vm-left">
+          <div class="vm-photo-wrap" id="vm-photo-wrap">
+            <span class="vm-code-badge" id="vm-code">V-01</span>
+          </div>
+          <div class="vm-plan-box">
+            <div class="vm-plan-box__head">
+              <span>Архітектурна схема планування та тераси</span>
+              <span class="vm-plan-box__orient" id="vm-orient">Схід — прямий світанок над озером</span>
+            </div>
+            <div class="vm-svg-holder" id="vm-svg-holder"></div>
+          </div>
+        </div>
+
+        <div class="vm-right">
+          <span class="status-pill status-pill--free" id="vm-status">Вільно на обрані дати</span>
+          <h3 class="vm-title" id="vm-title">Озерна резиденція «Світанок»</h3>
+          <p class="vm-desc" id="vm-desc"></p>
+
+          <div class="vm-specs">
+            <div class="vm-specs__item">
+              <span>Загальна площа</span>
+              <strong id="vm-area">86 м²</strong>
+            </div>
+            <div class="vm-specs__item">
+              <span>Гостей</span>
+              <strong id="vm-guests">до 4 гостей</strong>
+            </div>
+            <div class="vm-specs__item">
+              <span>До озера</span>
+              <strong id="vm-water">8 м</strong>
+            </div>
+            <div class="vm-specs__item">
+              <span>Формат спалень</span>
+              <strong id="vm-bedrooms">1 майстер-спальня</strong>
+            </div>
+          </div>
+
+          <h4 class="vm-subhead">Оснащення вілли</h4>
+          <ul class="vm-amenities" id="vm-amenities"></ul>
+
+          <div class="vm-rules" id="vm-rules">
+            Заїзд з 15:00 · Виїзд до 12:00 · Pet-friendly (до 15 кг) · Безлімітний SPA включено
+          </div>
+
+          <div class="vm-footer">
+            <div>
+              <span class="vm-price-sub" id="vm-nights-label">Сума за 2 ночі</span>
+              <strong class="vm-price-main" id="vm-total-price">23 600 ₴</strong>
+            </div>
+            <button type="button" class="btn btn--primary" id="vm-select-btn">
+              Обрати у конструкторі вікенду
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BOOKING CONFIRMATION MODAL ==================== -->
+  <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="cm-title" hidden>
+    <div class="modal-dialog modal-dialog--confirm">
+      <button type="button" class="modal-close" id="cm-close" aria-label="Закрити підтвердження">✕</button>
+
+      <div class="confirm-icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="14" stroke="#2DD4BF" stroke-width="2"/>
+          <path d="M10.5 16.5L14.2 20.2L21.8 12.6" stroke="#2DD4BF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <span class="mono-tag mono-tag--cyan" id="cm-ref">Запит № OZ-4821 зафіксовано</span>
+      <h3 class="confirm-title" id="cm-title">Дякуємо! Вашу віллу попередньо зарезервовано</h3>
+      <p class="confirm-text" id="cm-text">
+        Служба турботи OZERA надішле персональне підтвердження та деталі заїзду у вибраний канал зв’язку протягом 10 хвилин.
+      </p>
+
+      <div class="confirm-details" id="cm-details"></div>
+
+      <button type="button" class="btn btn--accent confirm-done-btn" id="cm-done">Зрозуміло, повернутися на сайт</button>
+
+      <p class="confirm-concept-note">
+        Концепт-проєкт комплексу OZERA, створений для демонстрації веб-портфоліо
+      </p>
+    </div>
+  </div>
+
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

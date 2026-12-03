@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#141617">
+  <title>REFINE Detailing — студія детейлінгу та захисту кузова в Києві</title>
+  <meta name="description" content="REFINE Detailing у Києві: полірування кузова, керамічне покриття та антигравійна плівка PPF. Інтерактивний розрахунок зон захисту автомобіля та порівняння процедур.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">До основного вмісту</a>
+<header class="header">
+  <div class="header-inner wrap">
+    <a href="#top" class="brand" aria-label="REFINE Detailing — на початок"><span class="brand-mark" aria-hidden="true">╱</span><span>REFINE<small>DETAILING</small></span></a>
+    <nav id="navigation" class="navigation" aria-label="Головна навігація"><a href="#services">Послуги</a><a href="#protection">Захист авто</a><a href="#compare">Порівняння</a><a href="#gallery">Галерея</a></nav>
+    <a class="header-book" href="#booking">Записатися на візит <span class="arrow" aria-hidden="true"></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Відкрити меню"><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-top mono hero-stagger-1">
+      <span class="studio-tag"><i class="orange-dot"></i> ДЕТЕЙЛІНГ-СТУДІЯ · КИЇВ</span>
+      <span class="studio-meta">ПЕЧЕРСЬК · ПН–СБ 09:00–19:00</span>
+    </div>
+    <div class="hero-layout">
+      <div class="hero-copy">
+        <h1 id="hero-title" class="hero-stagger-1">ДЕТАЛІ<br> МАЮТЬ<br> <em>ЗНАЧЕННЯ.</em></h1>
+        <p class="hero-service-lead hero-stagger-2">Інструментальне полірування, керамічні системи та антигравійна плівка PPF у Києві — з фіксацією кожного етапу під контрольною лампою.</p>
+        <div class="hero-actions hero-stagger-3">
+          <a class="button primary hero-main-cta" href="#protection">Розрахувати захист авто <span class="arrow" aria-hidden="true"></span></a>
+          <a class="button outline hero-secondary-link" href="#services">Послуги й ціни</a>
+        </div>
+        <p class="hero-specs hero-stagger-4"><span class="spec-item">Товщиномір до 1 мкм</span> <span class="spec-dot" aria-hidden="true">·</span> <span class="spec-item">Плівка PPF 190–210 мкм</span> <span class="spec-dot" aria-hidden="true">·</span> <span class="spec-item">Бокс із контрольованим світлом</span></p>
+      </div>
+      <div class="hero-stage">
+        <div class="inspector-card" id="surface-inspector" aria-label="Інтерактивний модуль Лампа контролю ЛФП — наживо">
+          <div class="inspector-topbar">
+            <span class="inspector-title"><i class="inspector-live-dot" aria-hidden="true"></i> Лампа контролю ЛФП — наживо</span>
+            <span class="inspector-spectrum" id="inspector-spectrum">5000K · CRI 98</span>
+          </div>
+          <div class="inspector-viewport" id="inspector-viewport">
+            <img class="inspector-frame" data-inspector-img="before" src="assets/inspector-01-before.webp" width="1400" height="1000" decoding="async" alt="Чорний лак кузова до корекції під променем інспекційної лампи з дрібною павутинкою мийних подряпин і тьмяним відблиском">
+            <img class="inspector-frame" data-inspector-img="polish" src="assets/inspector-02-polish.webp" width="1400" height="1000" decoding="async" alt="Бездоганний глибокий чорний дзеркальний глянець деталі кузова після полірування під лінійним студійним світлом">
+            <img class="inspector-frame is-active" data-inspector-img="ppf" src="assets/inspector-03-ppf.webp" width="1400" height="1000" fetchpriority="high" alt="Ідеальний глибокий чорний глянець під бронеплівкою PPF 210 мкм і керамікою з пружними круглими краплями води під теплим відблиском студійного світла">
+            <span class="inspector-scan" id="inspector-scan" aria-hidden="true"></span>
+            <span class="inspector-state-badge" id="inspector-state-badge">Бронеплівка PPF 210 мкм + SiO₂</span>
+          </div>
+          <div class="inspector-tabs" role="group" aria-label="Режими світлового інспектора поверхні">
+            <button type="button" class="inspector-tab" data-inspector-mode="before" aria-pressed="false">01 · Стан до візиту</button>
+            <button type="button" class="inspector-tab" data-inspector-mode="polish" aria-pressed="false">02 · Після корекції лаку</button>
+            <button type="button" class="inspector-tab is-active" data-inspector-mode="ppf" aria-pressed="true">03 · PPF + Кераміка</button>
+          </div>
+          <div class="inspector-telemetry" aria-live="polite" aria-atomic="true">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">РІВЕНЬ БЛИСКУ</span>
+              <strong class="telemetry-val" id="metric-gloss">99.2 GU</strong>
+              <span class="telemetry-bar" aria-hidden="true"><i id="metric-gloss-bar" style="width:99.2%"></i></span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">ТОВЩИНА ЗАХИСТУ</span>
+              <strong class="telemetry-val" id="metric-shield">210 мкм PPF</strong>
+              <span class="telemetry-sub" id="metric-shield-sub">Поліуретан + кераміка</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">ГІДРОФОБНИЙ КУТ</span>
+              <strong class="telemetry-val" id="metric-hydro">115°</strong>
+              <span class="telemetry-sub" id="metric-hydro-sub">Пружна крапля води</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section wrap services reveal-section" aria-labelledby="services-title">
+    <div class="section-heading"><span class="eyebrow">01 / ДОГЛЯД БЕЗ ЗАЙВОГО</span><h2 id="services-title">Кожна процедура.<br> <span class="muted">Своя задача.</span></h2><p>Починаємо зі стану автомобіля та замірів товщиноміром, а не з найдорожчого пакета. Базові орієнтири наведено для компактного авто.</p></div>
+    <div id="service-list" class="service-list"></div>
+  </section>
+
+  <section id="protection" class="section protection reveal-section" aria-labelledby="protection-title">
+    <div class="wrap">
+      <div class="section-title-row"><div><span class="eyebrow">02 / КОНСТРУКТОР ЗАХИСТУ</span><h2 id="protection-title">Ваш маршрут.<br> Ваш рівень захисту.</h2></div><p>Оберіть зони на CAD-схемі або в списку.<br> Поліуретанова плівка бере на себе ударне навантаження —<br> ви одразу бачите точний розрахунок.</p></div>
+      <div class="config-toolbar"><label for="car-class"><span class="mono">КЛАС АВТОМОБІЛЯ</span><select id="car-class"><option value="compact">Компактний · ×1,00</option><option value="sedan">Седан / універсал · ×1,15</option><option value="suv">Кросовер / позашляховик · ×1,30</option></select></label><p id="class-note">Базова вартість ×1,00. Ціна кожної зони вказана за весь комплект деталей.</p></div>
+      <div class="packages" aria-label="Готові набори захисту"><button type="button" data-package="risk"><span class="mono">01</span><strong>Зони ризику</strong><small>Бампер, дзеркала, пороги</small></button><button type="button" data-package="front"><span class="mono">02</span><strong>Передня частина</strong><small>Бампер, капот, дзеркала, передні крила</small></button><button type="button" data-package="full"><span class="mono">03</span><strong>Повний кузов</strong><small>Усі 10 зовнішніх зон зі списку</small></button></div>
+      <div class="config-layout">
+        <div class="diagram-panel">
+          <div class="panel-meta mono">
+            <span>CAD-СКАНЕР КУЗОВА / ВИГЛЯД ЗВЕРХУ</span>
+            <div class="diagram-meta-actions">
+              <span class="legend-selected"><i class="selected-dot"></i> PPF ОБРАНО</span>
+              <button type="button" class="diagram-expand-btn" id="open-diagram-modal" aria-haspopup="dialog" aria-controls="diagram-dialog">Збільшити схему <span aria-hidden="true">⤢</span></button>
+            </div>
+          </div>
+          <svg id="car-diagram" viewBox="0 0 820 360" xmlns="http://www.w3.org/2000/svg" role="group" aria-labelledby="diagram-title diagram-desc">
+            <title id="diagram-title">Інтерактивна CAD-схема зон захисту автомобіля</title><desc id="diagram-desc">Передня частина зліва. Натисніть на зону кузова або використайте список нижче. Цифри відповідають номерам зон.</desc>
+            <defs>
+              <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#262b2e" stroke-width=".65"/></pattern>
+              <linearGradient id="ppf-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff6a35" stop-opacity=".46"/>
+                <stop offset="52%" stop-color="#ff936b" stop-opacity=".22"/>
+                <stop offset="100%" stop-color="#ff5d24" stop-opacity=".52"/>
+              </linearGradient>
+              <linearGradient id="ppf-grad-hover" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff7a49" stop-opacity=".58"/>
+                <stop offset="50%" stop-color="#ffb091" stop-opacity=".30"/>
+                <stop offset="100%" stop-color="#ff6a35" stop-opacity=".64"/>
+              </linearGradient>
+              <linearGradient id="glass-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0d1215"/>
+                <stop offset="55%" stop-color="#151c21"/>
+                <stop offset="100%" stop-color="#0a0e11"/>
+              </linearGradient>
+              <filter id="ppf-glow" x="-15%" y="-15%" width="130%" height="130%">
+                <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#ff6a35" flood-opacity=".52"/>
+              </filter>
+            </defs>
+            <rect width="820" height="360" fill="#131618"/>
+            <rect width="820" height="360" fill="url(#grid)"/>
+            <!-- CAD Scanner Guides & Corner Reticles -->
+            <g fill="none" stroke="#363d41" stroke-width="1" stroke-dasharray="3 5">
+              <path d="M46 180H776"/>
+              <path d="M242 36V324M596 36V324"/>
+              <path d="M98 44H724M98 316H724"/>
+            </g>
+            <g fill="none" stroke="#ff6a35" stroke-opacity=".42" stroke-width="1.3">
+              <path d="M64 46V32H78M756 46V32H742M64 314V328H78M756 314V328H742"/>
+            </g>
+            <!-- Recessed Forged Wheels inside Sculpted Wheel Wells -->
+            <g fill="#0c0e10" stroke="#596369" stroke-width="1.6">
+              <rect x="198" y="64" width="88" height="32" rx="10"/>
+              <rect x="198" y="264" width="88" height="32" rx="10"/>
+              <rect x="550" y="58" width="92" height="36" rx="11"/>
+              <rect x="550" y="266" width="92" height="36" rx="11"/>
+            </g>
+            <g stroke="#394146" stroke-width="1.1" fill="none">
+              <path d="M214 72H270M214 80H270M214 280H270M214 288H270"/>
+              <path d="M566 67H626M566 76H626M566 284H626M566 293H626"/>
+            </g>
+            <!-- Streamlined GT Coupe Outer Body Silhouette -->
+            <path d="M99 180C103 130 121 97 150 88C184 72 213 66 244 66C280 66 312 74 342 83C406 86 474 86 538 78C564 65 591 59 618 62C652 65 679 78 696 98C714 118 722 146 724 180C722 214 714 242 696 262C679 282 652 295 618 298C591 301 564 295 538 282C474 274 406 274 342 277C312 286 280 294 244 294C213 294 184 288 150 272C121 263 103 230 99 180Z" fill="#1d2326" stroke="#8e9aa1" stroke-width="1.8"/>
+            <!-- Wheel Arch Inner Lip Shadow Lines -->
+            <g fill="none" stroke="#101315" stroke-width="2.4">
+              <path d="M194 70C222 64 264 64 292 71"/>
+              <path d="M194 290C222 296 264 296 292 289"/>
+              <path d="M546 65C578 57 618 58 648 67"/>
+              <path d="M546 295C578 303 618 302 648 293"/>
+            </g>
+            <!-- 01: Front Bumper & Aero Splitter -->
+            <g class="zone" data-zone="bumper" role="button" tabindex="0" aria-pressed="false" aria-label="Передній бампер">
+              <path d="M148 90C121 99 104 130 100 180C104 230 121 261 148 270L155 246C140 231 133 207 133 180C133 153 140 129 155 114Z"/>
+              <path class="cad-detail" d="M111 142C107 166 107 194 111 218"/>
+              <text x="118" y="181">01</text>
+            </g>
+            <!-- 02: Sculpted Clamshell Hood -->
+            <g class="zone" data-zone="hood" role="button" tabindex="0" aria-pressed="false" aria-label="Капот">
+              <path d="M158 116C209 106 274 108 325 122C313 147 309 163 309 180C309 197 313 213 325 238C274 252 209 254 158 244C143 227 138 205 138 180C138 155 143 133 158 116Z"/>
+              <path class="cad-detail" d="M168 144C216 140 268 143 306 151M168 216C216 220 268 217 306 209"/>
+              <text x="232" y="181">02</text>
+            </g>
+            <!-- 04: Flared Front Fenders -->
+            <g class="zone" data-zone="fenders" role="button" tabindex="0" aria-pressed="false" aria-label="Передні крила — пара">
+              <path d="M152 89C186 73 214 67 244 67C278 67 311 75 339 85L329 118C276 104 209 102 160 112Z"/>
+              <path d="M152 271C186 287 214 293 244 293C278 293 311 285 339 275L329 242C276 256 209 258 160 248Z"/>
+              <text x="245" y="88">04</text>
+              <text x="245" y="274">04</text>
+            </g>
+            <!-- 03: Proportional Aerodynamic Mirrors -->
+            <g class="zone" data-zone="mirrors" role="button" tabindex="0" aria-pressed="false" aria-label="Дзеркала — пара">
+              <path d="M344 85L337 66C335 55 346 49 361 54C370 57 373 65 366 73L357 85Z"/>
+              <path d="M344 275L337 294C335 305 346 311 361 306C370 303 373 295 366 287L357 275Z"/>
+              <text x="353" y="66">03</text>
+              <text x="353" y="295">03</text>
+            </g>
+            <!-- 05: Side Rocker Sills -->
+            <g class="zone" data-zone="sills" role="button" tabindex="0" aria-pressed="false" aria-label="Пороги — пара">
+              <path d="M342 82C406 85 474 85 538 78L534 94L346 96Z"/>
+              <path d="M342 278C406 275 474 275 538 282L534 266L346 264Z"/>
+              <text x="442" y="89">05</text>
+              <text x="442" y="273">05</text>
+            </g>
+            <!-- 06: Coupe/GT Doors -->
+            <g class="zone" data-zone="doors" role="button" tabindex="0" aria-pressed="false" aria-label="Двері — всі">
+              <path d="M346 99L444 99V123L376 123Z"/>
+              <path d="M448 99L535 97L523 123H448Z"/>
+              <path d="M346 261L444 261V237L376 237Z"/>
+              <path d="M448 261L535 263L523 237H448Z"/>
+              <text x="404" y="112">06</text>
+              <text x="489" y="112">06</text>
+              <text x="404" y="250">06</text>
+              <text x="489" y="250">06</text>
+            </g>
+            <!-- Sweeping Wrap-Around Glasshouse -->
+            <g class="glass" fill="url(#glass-grad)" stroke="#626e75" stroke-width="1.4" pointer-events="none">
+              <path d="M314 180C314 161 318 143 329 121L352 104L385 129V231L352 256L329 239C318 217 314 199 314 180Z"/>
+              <path d="M527 130L562 112L604 122C611 142 613 161 613 180C613 199 611 218 604 238L562 248L527 230Z"/>
+              <path d="M385 127L527 128M385 233L527 232" stroke="#7d8b93" stroke-width="1"/>
+              <path d="M334 142Q352 135 374 136M544 140Q572 138 594 144" stroke="#ffffff" stroke-opacity=".14" stroke-width="1.4" fill="none"/>
+            </g>
+            <!-- 07: Roof Panel -->
+            <g class="zone" data-zone="roof" role="button" tabindex="0" aria-pressed="false" aria-label="Дах">
+              <path d="M389 130C434 127 479 127 523 131V229C479 233 434 233 389 230Z"/>
+              <text x="456" y="181">07</text>
+            </g>
+            <!-- 08: Muscular Rear Quarter Wings -->
+            <g class="zone" data-zone="rearWings" role="button" tabindex="0" aria-pressed="false" aria-label="Задні крила — пара">
+              <path d="M542 77C566 65 592 60 618 63C650 66 676 78 692 96L674 118C646 114 614 114 586 116L540 95Z"/>
+              <path d="M542 283C566 295 592 300 618 297C650 294 676 282 692 264L674 242C646 246 614 246 586 244L540 265Z"/>
+              <text x="615" y="88">08</text>
+              <text x="615" y="274">08</text>
+            </g>
+            <!-- 09: Sculpted Rear Decklid / Trunk -->
+            <g class="zone" data-zone="trunk" role="button" tabindex="0" aria-pressed="false" aria-label="Кришка багажника">
+              <path d="M608 122C636 120 660 121 680 126C686 144 688 162 688 180C688 198 686 216 680 234C660 239 636 240 608 238C614 218 616 199 616 180C616 161 614 142 608 122Z"/>
+              <path class="cad-detail" d="M668 134C673 152 673 208 668 226"/>
+              <text x="650" y="181">09</text>
+            </g>
+            <!-- 10: Aerodynamic Rear Bumper & Diffuser -->
+            <g class="zone" data-zone="rearBumper" role="button" tabindex="0" aria-pressed="false" aria-label="Задній бампер">
+              <path d="M694 99C712 118 721 146 723 180C721 214 712 242 694 261L678 242C690 224 694 202 694 180C694 158 690 136 678 118Z"/>
+              <text x="708" y="181">10</text>
+            </g>
+            <!-- CAD Headlight Blades & Taillight Signature -->
+            <g fill="#dde4e8" opacity=".88" pointer-events="none">
+              <path d="M149 95C162 93 176 96 186 102L179 110C168 106 157 105 147 106Z"/>
+              <path d="M149 265C162 267 176 264 186 258L179 250C168 254 157 255 147 254Z"/>
+            </g>
+            <g fill="none" stroke="#ff6a35" stroke-opacity=".72" stroke-width="2" stroke-linecap="round" pointer-events="none">
+              <path d="M687 112C694 134 696 156 696 180C696 204 694 226 687 248"/>
+            </g>
+            <g class="svg-caption" pointer-events="none">
+              <text x="34" y="183">←</text>
+              <text x="104" y="340">ПЕРЕДНЯ ВІСЬ</text>
+              <text x="372" y="26">WB 2 850 MM · PPF CAD</text>
+              <text x="582" y="340">ЗАДНЯ ВІСЬ</text>
+            </g>
+          </svg>
+          <div class="diagram-helper-row">
+            <p class="diagram-hint">Наведіть курсор або натисніть на деталь, щоб додати чи прибрати її. На смартфоні зручно відкрити збільшену схему.</p>
+          </div>
+          <div class="zone-list" id="zone-list" aria-label="Список зон захисту"></div>
+          <div class="config-sticky-bar" id="config-sticky-bar" role="region" aria-label="Швидкий підсумок конструктора">
+            <div class="sticky-bar-info" aria-live="polite" aria-atomic="true">
+              <span class="sticky-bar-count" id="compact-count">Обрано 3 з 10 зон</span>
+              <strong class="sticky-bar-total" id="compact-total">11 300 ₴</strong>
+            </div>
+            <button type="button" class="button primary sticky-continue-btn" id="sticky-book-config">Продовжити <span class="arrow" aria-hidden="true"></span></button>
+          </div>
+        </div>
+        <aside class="selection-panel" aria-labelledby="selection-title"><div class="panel-meta mono"><span>ВАША КОНФІГУРАЦІЯ</span><button type="button" class="text-button" id="reset-zones">Скинути</button></div><h3 id="selection-title">Зони ризику</h3><div class="selected-list" id="selected-list"></div><div class="price-block" id="main-price-block" aria-live="polite" aria-atomic="true"><span class="mono">ОРІЄНТОВНА ВАРТІСТЬ</span><strong id="total-price">11 300 ₴</strong><span id="zone-count">Обрано 3 з 10 зон</span></div><button type="button" class="button primary" id="book-config">Розрахувати та записатися <span class="arrow" aria-hidden="true"></span></button><p class="fineprint">У розрахунок закладено поліуретанову плівку та роботу майстра без подвійного нарахування. Остаточний кошторис фіксуємо після огляду ЛФП.</p></aside>
+      </div>
+      <p class="config-footnote">«Повний кузов» охоплює всі 10 зон: обидва бампери, капот, дзеркала, передні й задні крила, пороги, усі двері, дах та кришку багажника. Скло, оптика й колеса прораховуються окремо за запитом. Вибір набору замінює попередню конфігурацію.</p>
+    </div>
+  </section>
+
+  <section id="compare" class="section wrap compare reveal-section" aria-labelledby="compare-title">
+    <div class="section-title-row"><div><span class="eyebrow">03 / ОБРАТИ СВІДОМО</span><h2 id="compare-title">Блиск чи захист?<br> <span class="muted">Залежить від задачі.</span></h2></div><p>Три процедури — різні інженерні задачі.<br> Оберіть те, що турбує, та порівняйте результат.</p></div>
+    <div class="problem-buttons" aria-label="Проблема автомобіля" id="problems"></div>
+    <p class="comparison-summary" id="comparison-summary" aria-live="polite"></p>
+    <div id="comparison-table" class="comparison-table" role="table" aria-label="Порівняння процедур"></div>
+    <div class="compare-bottom"><p>Товщина заводського лаку, попередні фарбування та трасовий пробіг визначають безпечну глибину корекції й вибір захисту.</p><button type="button" class="button outline" id="book-procedure">Записатися на огляд <span class="arrow" aria-hidden="true"></span></button></div>
+
+    <!-- Interactive Before / After Paint Correction Slider -->
+    <div class="ba-showcase" aria-labelledby="ba-title">
+      <div class="ba-header">
+        <div>
+          <span class="eyebrow">ІНСПЕКЦІЙНА ЛАМПА · РЕАЛЬНИЙ РЕФЛЕКС ЛАКУ</span>
+          <h3 id="ba-title">До та після полірування з керамікою.</h3>
+        </div>
+        <p class="ba-lead">Потягніть повзунок вліво або вправо (пальцем, мишею чи стрілками клавіатури), щоб побачити, як двоступенева корекція прибирає мийну павутинку навколо точкового світла.</p>
+      </div>
+      <div class="ba-viewport" id="ba-viewport" style="--ba-pos:47%">
+        <img class="ba-img ba-img-after" src="assets/polish-after.webp" width="1200" height="750" decoding="async" alt="Глибокий дзеркальний глянець лаку після двоступеневого полірування та нанесення кераміки під інспекційною лампою">
+        <div class="ba-before-clip" id="ba-before-clip">
+          <img class="ba-img ba-img-before" src="assets/polish-before.webp" width="1200" height="750" decoding="async" alt="Матовий лак із круговою павутинкою подряпин до корекції під інспекційною лампою">
+        </div>
+        <span class="ba-badge ba-badge-before" id="ba-badge-before">До корекції: павутинка та тьмяний рефлекс</span>
+        <span class="ba-badge ba-badge-after" id="ba-badge-after">Після корекції: чистий дзеркальний блік</span>
+        <div class="ba-divider" id="ba-divider" role="slider" tabindex="0" aria-label="Порівняння стану лаку до та після полірування" aria-valuemin="0" aria-valuemax="100" aria-valuenow="47" aria-valuetext="47 відсотків">
+          <span class="ba-line" aria-hidden="true"></span>
+          <span class="ba-handle" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 7L4 12L9 17M15 7L20 12L15 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="section gallery-section reveal-section" aria-labelledby="gallery-title"><div class="wrap"><div class="section-title-row"><div><span class="eyebrow">04 / У ФОКУСІ</span><h2 id="gallery-title">Робота з деталями.</h2></div><p>Геометрія студійного бліку, делікатна хімчистка шкіри та інсталяція антигравійного поліуретану у робочих деталях.</p></div><div class="gallery-filters" id="gallery-filters" aria-label="Фільтри галереї"></div><div class="gallery-grid" id="gallery-grid"></div></div></section>
+
+  <section class="section wrap process reveal-section" aria-labelledby="process-title"><div class="section-heading"><span class="eyebrow">05 / ПРОЦЕС</span><h2 id="process-title">Від першого огляду<br> до останнього штриха.</h2></div><ol class="steps"><li><span class="mono">01 — ОГЛЯД</span><h3>Розуміємо стан</h3><p>Миємо авто, вимірюємо товщину ЛФП із кроком до 1 мкм і фіксуємо всі наявні дефекти під лампою.</p></li><li><span class="mono">02 — ПОГОДЖЕННЯ</span><h3>Фіксуємо кошторис</h3><p>Узгоджуємо обсяг робіт, плівку чи кераміку, точну вартість і час видачі до початку процедури.</p></li><li><span class="mono">03 — ВИКОНАННЯ</span><h3>Працюємо поетапно</h3><p>Маскуємо чутливі ребра, готуємо поверхні та наносимо захист у безпиловому боксі.</p></li><li><span class="mono">04 — ВИДАЧА</span><h3>Перевіряємо разом</h3><p>Оглядаємо автомобіль із вами при контрольному освітленні та передаємо регламент догляду.</p></li></ol></section>
+
+  <section class="section wrap faq reveal-section" aria-labelledby="faq-title"><div><span class="eyebrow">06 / ПИТАННЯ ПО СУТІ</span><h2 id="faq-title">Варто знати<br> до візиту.</h2></div><div class="faq-list"><details><summary>Чи захищає кераміка від камінців?</summary><p>Керамічне покриття дає потужний гідрофоб, полегшує миття та підсилює глибину кольору, але не є механічним бар’єром проти гравію. Для захисту від сколів застосовується поліуретанова плівка PPF.</p></details><details><summary>Чи можна прибрати всі подряпини поліруванням?</summary><p>Ні. Полірування безпечно усуває павутинку та дефекти у верхньому шарі прозорого лаку. Глибокі подряпини до бази або сколи потребують локального підфарбування. Безпечний резерв лаку визначаємо товщиноміром.</p></details><details><summary>Чи потрібна підготовка нового автомобіля з салону?</summary><p>Так. Навіть нове авто має сліди транспортування та консервантів, тому проходить делікатне очищення, деконтамінацію й знежирення, а при наявності дилерських голограм — легкий фінішний прохід.</p></details><details><summary>Як доглядати за автомобілем після нанесення захисту?</summary><p>Протягом перших 7–10 днів уникайте агресивної лужної хімії та миття під високим тиском поблизу країв плівки. Надалі рекомендуємо двофазну або трифазну мийку м’якою рукавицею.</p></details><details><summary>Від чого залежить остаточна вартість процедури?</summary><p>Базовий розрахунок у конструкторі враховує клас кузова та площу обраних деталей без прихованих доплат. Остаточний кошторис уточнюється після огляду стану лаку чи наявності старої плівки під демонтаж.</p></details><details><summary>Як відбувається запис та первинний огляд авто?</summary><p>Залиште бажану дату та модель авто у формі нижче. На візиті майстер за 20 хвилин проведе діагностику ЛФП під студійним світлом і узгодить з вами персональний план робіт.</p></details></div></section>
+
+  <section id="booking" class="section booking-section reveal-section" aria-labelledby="booking-title"><div class="wrap booking-layout"><div class="booking-copy"><span class="eyebrow">07 / НАСТУПНИЙ КРОК</span><h2 id="booking-title">Почнемо<br> з вашого авто.</h2><p>Оберіть бажану дату візиту та залиште контакти — підготуємо бокс для діагностики покриття та точного розрахунку.</p><div class="contact-block"><span class="mono">КОНТАКТИ СТУДІЇ · КИЇВ</span><p class="contact-address">м. Київ, Печерський р-н, вул. Лабораторна, 12<br> <a href="tel:+380443375290" class="contact-phone">+380 (44) 337-52-90</a></p><span class="contact-email">studio@refine-detailing.ua</span><p class="hours">Пн — Сб / 09:00 — 19:00<br> Неділя / за попереднім записом</p></div></div>
+      <form id="booking-form" novalidate autocomplete="off"><div id="booking-choice" class="booking-choice" hidden><span class="mono">ВАШ ВИБІР</span><p id="choice-text"></p><button type="button" id="clear-choice" class="text-button">Прибрати вибір ×</button></div><div class="form-grid"><div class="field"><label for="name">Ім’я <span>*</span></label><input id="name" name="name" type="text" maxlength="60" required placeholder="Як до вас звертатися"><small class="error" id="name-error"></small></div><div class="field"><label for="phone">Телефон <span>*</span></label><input id="phone" name="phone" type="tel" inputmode="tel" maxlength="24" required placeholder="+380 (__) ___ __ __"><small class="error" id="phone-error"></small></div><div class="field"><label for="car">Автомобіль <span>*</span></label><input id="car" name="car" maxlength="90" required placeholder="Марка, модель, рік"><small class="error" id="car-error"></small></div><div class="field"><label for="service">Послуга <span>*</span></label><select id="service" name="service" required><option value="">Оберіть послугу</option><option value="wash">Детейлінг-мийка</option><option value="polish">Полірування</option><option value="ceramic">Керамічне покриття</option><option value="interior">Хімчистка салону</option><option value="film">Захисна плівка</option><option value="consult">Консультація після огляду</option></select><small class="error" id="service-error"></small></div><div class="field full"><label for="date">Бажана дата <span>*</span></label><div class="date-input-shell"><input id="date" name="date" type="date" required><span id="date-visual" class="date-visual" aria-hidden="true">дд.мм.рррр</span><span class="date-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" stroke="currentColor" stroke-width="1.7"/><path d="M3 10H21M8 3V7M16 3V7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span></div><small class="error" id="date-error"></small></div><div class="field full"><label for="comment">Коментар <span class="muted">/ необов’язково</span></label><textarea id="comment" name="comment" rows="3" maxlength="600" placeholder="Побажання щодо часу візиту або особливостей стану авто"></textarea></div></div><p class="fineprint">* Обов’язкові поля. Розрахунок вартості фіксується після огляду автомобіля майстром.</p><button class="button primary submit-button" type="submit">Записатися на візит <span class="arrow" aria-hidden="true"></span></button></form>
+    </div></section>
+</main>
+<footer class="wrap footer">
+  <div class="footer-brand-col">
+    <a class="brand" href="#top" aria-label="REFINE Detailing — на початок"><span class="brand-mark" aria-hidden="true">╱</span><span>REFINE<small>DETAILING</small></span></a>
+    <p class="footer-copy">© 2026 REFINE Detailing · Київ</p>
+  </div>
+  <p class="footer-portfolio-note">Концепт-проєкт для портфоліо розробника. Бренд, ціни та розрахунки наведені для демонстрації можливостей розробки.</p>
+  <a href="#main" class="footer-top-link">На початок ↑</a>
+</footer>
+
+<dialog id="diagram-dialog" class="diagram-dialog" aria-labelledby="diagram-modal-title">
+  <div class="diagram-dialog-head">
+    <div>
+      <span class="mono diagram-dialog-eyebrow">ІНТЕРАКТИВНА CAD-СХЕМА КУЗОВА</span>
+      <h2 id="diagram-modal-title">Вибір зон захисту</h2>
+    </div>
+    <div class="diagram-zoom-controls" role="group" aria-label="Масштаб схеми">
+      <button type="button" class="zoom-btn" id="zoom-out" aria-label="Зменшити масштаб">−</button>
+      <button type="button" class="zoom-btn is-active" data-zoom="100" aria-pressed="true">100%</button>
+      <button type="button" class="zoom-btn" data-zoom="150" aria-pressed="false">150%</button>
+      <button type="button" class="zoom-btn" data-zoom="200" aria-pressed="false">200%</button>
+      <button type="button" class="zoom-btn" id="zoom-in" aria-label="Збільшити масштаб">+</button>
+    </div>
+    <button type="button" class="dialog-close" aria-label="Закрити збільшену схему">×</button>
+  </div>
+  <p class="diagram-dialog-hint">Натисніть на зону кузова. Для дрібних деталей увімкніть 150% або 200% і прокрутіть схему.</p>
+  <div class="diagram-zoom-viewport" id="diagram-zoom-viewport">
+    <div class="diagram-zoom-stage" id="diagram-zoom-stage" data-zoom-level="100">
+      <svg id="car-diagram-modal" viewBox="0 0 820 360" xmlns="http://www.w3.org/2000/svg" role="group" aria-labelledby="modal-diagram-title modal-diagram-desc">
+        <title id="modal-diagram-title">Збільшена інтерактивна CAD-схема зон захисту автомобіля</title>
+        <desc id="modal-diagram-desc">Передня частина зліва. Натисніть на зону, щоб обрати або скасувати її. Вибір одразу синхронізується з конструктором.</desc>
+        <defs>
+          <pattern id="grid-modal" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#262b2e" stroke-width=".65"/></pattern>
+          <linearGradient id="ppf-grad-modal" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff6a35" stop-opacity=".46"/>
+            <stop offset="52%" stop-color="#ff936b" stop-opacity=".22"/>
+            <stop offset="100%" stop-color="#ff5d24" stop-opacity=".52"/>
+          </linearGradient>
+          <linearGradient id="glass-grad-modal" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0d1215"/>
+            <stop offset="55%" stop-color="#151c21"/>
+            <stop offset="100%" stop-color="#0a0e11"/>
+          </linearGradient>
+        </defs>
+        <rect width="820" height="360" fill="#131618"/>
+        <rect width="820" height="360" fill="url(#grid-modal)"/>
+        <g fill="none" stroke="#363d41" stroke-width="1" stroke-dasharray="3 5">
+          <path d="M46 180H776"/>
+          <path d="M242 36V324M596 36V324"/>
+          <path d="M98 44H724M98 316H724"/>
+        </g>
+        <g fill="none" stroke="#ff6a35" stroke-opacity=".42" stroke-width="1.3">
+          <path d="M64 46V32H78M756 46V32H742M64 314V328H78M756 314V328H742"/>
+        </g>
+        <g fill="#0c0e10" stroke="#596369" stroke-width="1.6">
+          <rect x="198" y="64" width="88" height="32" rx="10"/>
+          <rect x="198" y="264" width="88" height="32" rx="10"/>
+          <rect x="550" y="58" width="92" height="36" rx="11"/>
+          <rect x="550" y="266" width="92" height="36" rx="11"/>
+        </g>
+        <g stroke="#394146" stroke-width="1.1" fill="none">
+          <path d="M214 72H270M214 80H270M214 280H270M214 288H270"/>
+          <path d="M566 67H626M566 76H626M566 284H626M566 293H626"/>
+        </g>
+        <path d="M99 180C103 130 121 97 150 88C184 72 213 66 244 66C280 66 312 74 342 83C406 86 474 86 538 78C564 65 591 59 618 62C652 65 679 78 696 98C714 118 722 146 724 180C722 214 714 242 696 262C679 282 652 295 618 298C591 301 564 295 538 282C474 274 406 274 342 277C312 286 280 294 244 294C213 294 184 288 150 272C121 263 103 230 99 180Z" fill="#1d2326" stroke="#8e9aa1" stroke-width="1.8"/>
+        <g fill="none" stroke="#101315" stroke-width="2.4">
+          <path d="M194 70C222 64 264 64 292 71"/>
+          <path d="M194 290C222 296 264 296 292 289"/>
+          <path d="M546 65C578 57 618 58 648 67"/>
+          <path d="M546 295C578 303 618 302 648 293"/>
+        </g>
+        <g class="zone modal-zone" data-modal-zone="bumper" role="button" tabindex="0" aria-pressed="false" aria-label="Передній бампер">
+          <path d="M148 90C121 99 104 130 100 180C104 230 121 261 148 270L155 246C140 231 133 207 133 180C133 153 140 129 155 114Z"/>
+          <path class="cad-detail" d="M111 142C107 166 107 194 111 218"/>
+          <text x="118" y="181">01</text>
+        </g>
+        <g class="zone modal-zone" data-modal-zone="hood" role="button" tabindex="0" aria-pressed="false" aria-label="Капот">
+          <path d="M158 116C209 106 274 108 325 122C313 147 309 163 309 180C309 197 313 213 325 238C274 252 209 254 158 244C143 227 138 205 138 180C138 155 143 133 158 116Z"/>
+          <path class="cad-detail" d="M168 144C216 140 268 143 306 151M168 216C216 220 268 217 306 209"/>
+          <text x="232" y="181">02</text>
+        </g>
+        <g class="zone modal-zone" data-modal-zone="fenders" role="button" tabindex="0" aria-pressed="false" aria-label="Передні крила — пара">
+          <path d="M152 89C186 73 214 67 244 67C278 67 311 75 339 85L329 118C276 104 209 102 160 112Z"/>
+          <path d="M152 271C186 287 214 293 244 293C278 293 311 285 339 275L329 242C276 256 209 258 160 248Z"/>
+          <text x="245" y="88">04</text>
+          <text x="245" y="274">04</text>
+        </g>
+        <g class="zone modal-zone" data-modal-zone="mirrors" role="button" tabindex="0" aria-pressed="false" aria-label="Дзеркала — пара">
+          <path d="M344 85L337 66C335 55 346 49 361 54C370 57 373 65 366 73L357 85Z"/>
+          <path d="M344 275L337 294C335 305 346 311 361 306C370 303 373 295 366 287L357 275Z"/>
+          <text x="353" y="66">03</text>
+          <text x="353" y="295">03</text>
+        </g>
+        <g class="zone modal-zone" data-modal-zone="sills" role="button" tabindex="0" aria-pressed="false" aria-label="Пороги — пара">
+          <path d="M342 82C406 85 474 85 538 78L534 94L346 96Z"/>
+          <path d="M342 278C406 275 474 275 538 282L534 266L346 264Z"/>
+          <text x="442" y="89">05</text>
+          <text x="442" y="273">05</text>
+        </g>
+        <g class="zone modal-zone" data-modal-zone="doors" role="button" tabindex="0" aria-pressed="false" aria-label="Двері — всі">
+          <path d="M346 99L444 99V123L376 123Z"/>
+          <path d="M448 99L535 97L523 123H448Z"/>
+          <path d="M346 261L444 261V237L376 237Z"/>
+          <path d="M448 261L535 263L523 237H448Z"/>
+          <text x="404" y="112">06</text>
+          <text x="489" y="112">06</text>
+          <text x="404" y="250">06</text>
+          <text x="489" y="250">06</text>
+        </g>
+        <g class="glass" fill="url(#glass-grad-modal)" stroke="#626e75" stroke-width="1.4" pointer-events="none">
+          <path d="M314 180C314 161 318 143 329 121L352 104L385 129V231L352 256L329 239C318 217 314 199 314 180Z"/>
+          <path d="M527 130L562 112L604 122C611 142 613 161 613 180C613 199 611 218 604 238L562 248L527 230Z"/>
+          <path d="M385 127L527 128M385 233L527 232" stroke="#7d8b93" stroke-width="1"/>
+          <path d="M334 142Q352 135 374 136M544 140Q572 138 594 144" stroke="#ffffff" stroke-opacity=".14" stroke-width="1.4" fill="none"/>
+        </g>
+        <g class="zone modal-zone" data-modal-zone="roof" role="button" tabindex="0" aria-pressed="false" aria-label="Дах">
+          <path d="M389 130C434 127 479 127 523 131V229C479 233 434 233 389 230Z"/>
+          <text x="456" y="181">07</text>
+        </g>
+        <g class="zone modal-zone" data-modal-zone="rearWings" role="button" tabindex="0" aria-pressed="false" aria-label="Задні крила — пара">
+          <path d="M542 77C566 65 592 60 618 63C650 66 676 78 692 96L674 118C646 114 614 114 586 116L540 95Z"/>
+          <path d="M542 283C566 295 592 300 618 297C650 294 676 282 692 264L674 242C646 246 614 246 586 244L540 265Z"/>
+          <text x="615" y="88">08</text>
+          <text x="615" y="274">08</text>
+        </g>
+        <g class="zone modal-zone" data-modal-zone="trunk" role="button" tabindex="0" aria-pressed="false" aria-label="Кришка багажника">
+          <path d="M608 122C636 120 660 121 680 126C686 144 688 162 688 180C688 198 686 216 680 234C660 239 636 240 608 238C614 218 616 199 616 180C616 161 614 142 608 122Z"/>
+          <path class="cad-detail" d="M668 134C673 152 673 208 668 226"/>
+          <text x="650" y="181">09</text>
+        </g>
+        <g class="zone modal-zone" data-modal-zone="rearBumper" role="button" tabindex="0" aria-pressed="false" aria-label="Задній бампер">
+          <path d="M694 99C712 118 721 146 723 180C721 214 712 242 694 261L678 242C690 224 694 202 694 180C694 158 690 136 678 118Z"/>
+          <text x="708" y="181">10</text>
+        </g>
+        <g fill="#dde4e8" opacity=".88" pointer-events="none">
+          <path d="M149 95C162 93 176 96 186 102L179 110C168 106 157 105 147 106Z"/>
+          <path d="M149 265C162 267 176 264 186 258L179 250C168 254 157 255 147 254Z"/>
+        </g>
+        <g fill="none" stroke="#ff6a35" stroke-opacity=".72" stroke-width="2" stroke-linecap="round" pointer-events="none">
+          <path d="M687 112C694 134 696 156 696 180C696 204 694 226 687 248"/>
+        </g>
+        <g class="svg-caption" pointer-events="none">
+          <text x="34" y="183">←</text>
+          <text x="104" y="340">ПЕРЕДНЯ ВІСЬ</text>
+          <text x="372" y="26">WB 2 850 MM · PPF CAD</text>
+          <text x="582" y="340">ЗАДНЯ ВІСЬ</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="diagram-dialog-footer">
+    <div class="diagram-dialog-summary" aria-live="polite" aria-atomic="true">
+      <span id="modal-zone-count">Обрано 3 з 10 зон</span>
+      <strong id="modal-total-price">11 300 ₴</strong>
+    </div>
+    <div class="diagram-dialog-actions">
+      <button type="button" class="text-button" id="modal-reset-zones">Скинути</button>
+      <button type="button" class="button outline" id="modal-done">Готово</button>
+      <button type="button" class="button primary" id="modal-book-config">Продовжити <span class="arrow" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="photo-dialog" class="photo-dialog" aria-labelledby="photo-caption">
+  <button type="button" class="dialog-close" aria-label="Закрити фотографію">×</button>
+  <img id="dialog-image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVQYV2NgAAIAAAUAAarVyFEAAAAASUVORK5CYII=" width="1200" height="800" alt="">
+  <div class="photo-dialog-meta">
+    <div class="photo-dialog-copy">
+      <span id="photo-category" class="mono photo-dialog-tag"></span>
+      <h3 id="photo-caption"></h3>
+      <p id="photo-description"></p>
+    </div>
+    <button type="button" id="photo-book-service" class="button primary photo-book-btn">Записатися на цю процедуру <span aria-hidden="true">↗</span></button>
+  </div>
+</dialog>
+
+<dialog id="success-dialog" class="success-dialog" aria-labelledby="success-title"><button type="button" class="dialog-close" aria-label="Закрити підтвердження">×</button><span class="success-symbol" aria-hidden="true">✓</span><h2 id="success-title">Тестову заявку сформовано. Дані нікуди не надіслано</h2><p id="success-summary"></p><p class="fineprint">Це тестове повідомлення концепт-проєкту: дані нікуди не передаються, а візит не бронюється. Після закриття контактні поля буде очищено.</p><button type="button" class="button primary dialog-done">Готово <span class="arrow" aria-hidden="true"></span></button></dialog>
+<noscript><p class="noscript">Для розрахунку зон захисту, порівняння процедур, інспекційного слайдера та онлайн-запису увімкніть JavaScript.</p></noscript>
+
+<script>
+(function(){
+  function unlockReveals(){
+    var vh = window.innerHeight || document.documentElement.clientHeight || 900;
+    var els = document.querySelectorAll('.reveal-section');
+    for (var i = 0; i < els.length; i++) {
+      var r = els[i].getBoundingClientRect();
+      if (r.top < vh * 1.12 && r.bottom > -100) {
+        els[i].classList.add('is-visible');
+      }
+    }
+  }
+  window.addEventListener('scroll', unlockReveals, {passive: true});
+  window.addEventListener('resize', unlockReveals, {passive: true});
+  window.addEventListener('load', unlockReveals);
+  document.addEventListener('DOMContentLoaded', function(){
+    unlockReveals();
+    setTimeout(unlockReveals, 250);
+    setTimeout(unlockReveals, 800);
+  });
+  unlockReveals();
+})();
+</script>
+
+</body>
+</html>

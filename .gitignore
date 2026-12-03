@@ -1,0 +1,8 @@
+*.zip
+node_modules/
+.vercel/
+.DS_Store
+dist/
+.env
+.env.*
+!.env.example

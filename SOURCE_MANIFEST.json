@@ -1,0 +1,18 @@
+{
+  "version": "2026-11-18-final-5-sites",
+  "sites": [
+    "AURELIA",
+    "BLOOM",
+    "REFINE",
+    "KORA",
+    "OZERA"
+  ],
+  "entrypoint": "index.html",
+  "standalone_bundles": [
+    "AURELIA/OPEN_AURELIA.html",
+    "BLOOM/OPEN_BLOOM.html",
+    "REFINE/OPEN_REFINE.html",
+    "KORA/OPEN_KORA.html",
+    "OZERA/OPEN_OZERA.html"
+  ]
+}

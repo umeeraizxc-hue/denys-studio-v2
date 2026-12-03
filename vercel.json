@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/aurelia", "destination": "/AURELIA/OPEN_AURELIA.html" },
+    { "source": "/bloom", "destination": "/BLOOM/OPEN_BLOOM.html" },
+    { "source": "/refine", "destination": "/REFINE/OPEN_REFINE.html" },
+    { "source": "/kora", "destination": "/KORA/OPEN_KORA.html" },
+    { "source": "/ozera", "destination": "/OZERA/OPEN_OZERA.html" },
+    { "source": "/miniapps/drop-store", "destination": "/MINIAPPS/drop-store/index.html" },
+    { "source": "/miniapps/barber-booking", "destination": "/MINIAPPS/barber-booking/index.html" },
+    { "source": "/miniapps/brew-order", "destination": "/MINIAPPS/brew-order/index.html" }
+  ]
+}
