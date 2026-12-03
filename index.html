@@ -2565,7 +2565,7 @@
                 </div>
                 <div class="product-actions">
                   <a class="btn btn-primary" data-clean-route="/miniapps/drop-store" href="/miniapps/drop-store" target="_blank" rel="noopener noreferrer">Відкрити демо ↗</a>
-                  <a class="btn btn-secondary" data-bot-link="dropStore" href="https://t.me/unorazer" target="_blank" rel="noopener noreferrer">Запитати про запуск у Telegram ↗</a>
+                  <a class="btn btn-secondary" data-bot-link="dropStore" href="https://t.me/denys_studio_quiz_bot?start=miniapp" target="_blank" rel="noopener noreferrer">Запустити в Telegram →</a>
                 </div>
               </div>
             </article>
@@ -2609,7 +2609,7 @@
                 </div>
                 <div class="product-actions">
                   <a class="btn btn-primary" data-clean-route="/miniapps/barber-booking" href="/miniapps/barber-booking" target="_blank" rel="noopener noreferrer">Відкрити демо ↗</a>
-                  <a class="btn btn-secondary" data-bot-link="barberBooking" href="https://t.me/unorazer" target="_blank" rel="noopener noreferrer">Запитати про запуск у Telegram ↗</a>
+                  <a class="btn btn-secondary" data-bot-link="barberBooking" href="https://t.me/denys_studio_support_bot?start=miniapp" target="_blank" rel="noopener noreferrer">Запустити в Telegram →</a>
                 </div>
               </div>
             </article>
@@ -2652,7 +2652,7 @@
                 </div>
                 <div class="product-actions">
                   <a class="btn btn-primary" data-clean-route="/miniapps/brew-order" href="/miniapps/brew-order" target="_blank" rel="noopener noreferrer">Відкрити демо ↗</a>
-                  <a class="btn btn-secondary" data-bot-link="brewOrder" href="https://t.me/unorazer" target="_blank" rel="noopener noreferrer">Запитати про запуск у Telegram ↗</a>
+                  <a class="btn btn-secondary" data-bot-link="brewOrder" href="https://t.me/denys_studio_booking_bot?start=miniapp" target="_blank" rel="noopener noreferrer">Запустити в Telegram →</a>
                 </div>
               </div>
             </article>
@@ -2692,7 +2692,7 @@
                   </ul>
                 </div>
                 <div class="product-actions">
-                  <a class="btn btn-primary" data-bot-link="quizBot" href="https://t.me/unorazer" target="_blank" rel="noopener noreferrer">Запитати про бота в Telegram ↗</a>
+                  <a class="btn btn-primary" data-bot-link="quizBot" href="https://t.me/denys_studio_quiz_bot" target="_blank" rel="noopener noreferrer">Відкрити бота в Telegram →</a>
                 </div>
               </div>
             </article>
@@ -2726,7 +2726,7 @@
                   </ul>
                 </div>
                 <div class="product-actions">
-                  <a class="btn btn-primary" data-bot-link="supportBot" href="https://t.me/unorazer" target="_blank" rel="noopener noreferrer">Запитати про бота в Telegram ↗</a>
+                  <a class="btn btn-primary" data-bot-link="supportBot" href="https://t.me/denys_studio_support_bot" target="_blank" rel="noopener noreferrer">Відкрити бота в Telegram →</a>
                 </div>
               </div>
             </article>
@@ -2761,7 +2761,7 @@
                   </ul>
                 </div>
                 <div class="product-actions">
-                  <a class="btn btn-primary" data-bot-link="funnelBot" href="https://t.me/unorazer" target="_blank" rel="noopener noreferrer">Запитати про бота в Telegram ↗</a>
+                  <a class="btn btn-primary" data-bot-link="funnelBot" href="https://t.me/denys_studio_booking_bot" target="_blank" rel="noopener noreferrer">Відкрити бота в Telegram →</a>
                 </div>
               </div>
             </article>
@@ -3039,16 +3039,14 @@
 
       // =========================================================================
       // ЄДИНИЙ КОНФІГ ПОСИЛАНЬ НА TELEGRAM MINI APPS ТА БОТІВ
-      // Після створення ботів у @BotFather просто підставте сюди їхні @username:
-      // наприклад: quizBot: 'https://t.me/denys_quiz_bot'
       // =========================================================================
       const BOT_LINKS = {
-        dropStore: 'https://t.me/unorazer?text=' + encodeURIComponent('Привіт, Денисе! Хочу протестувати у Telegram або замовити Mini App формату DROP Store.'),
-        barberBooking: 'https://t.me/unorazer?text=' + encodeURIComponent('Привіт, Денисе! Хочу протестувати у Telegram або замовити Mini App запису формату BLADE Barbershop.'),
-        brewOrder: 'https://t.me/unorazer?text=' + encodeURIComponent('Привіт, Денисе! Хочу протестувати у Telegram або замовити Mini App передзамовлення формату BREW Coffee.'),
-        quizBot: 'https://t.me/unorazer?text=' + encodeURIComponent('Привіт, Денисе! Хочу протестувати або замовити квіз-бота (Quiz Lead Bot).'),
-        supportBot: 'https://t.me/unorazer?text=' + encodeURIComponent('Привіт, Денисе! Хочу протестувати або замовити бота підтримки й тікетів (Support & CRM Bot).'),
-        funnelBot: 'https://t.me/unorazer?text=' + encodeURIComponent('Привіт, Денисе! Хочу протестувати або замовити бота-воронку із записом (Funnel & Booking Bot).'),
+        dropStore: 'https://t.me/denys_studio_quiz_bot?start=miniapp',
+        barberBooking: 'https://t.me/denys_studio_support_bot?start=miniapp',
+        brewOrder: 'https://t.me/denys_studio_booking_bot?start=miniapp',
+        quizBot: 'https://t.me/denys_studio_quiz_bot',
+        supportBot: 'https://t.me/denys_studio_support_bot',
+        funnelBot: 'https://t.me/denys_studio_booking_bot',
       };
 
       document.querySelectorAll('[data-bot-link]').forEach((el) => {
