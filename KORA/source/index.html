@@ -11,6 +11,61 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+<!-- studio-polish:start -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:url" content="https://denys-studio.vercel.app/kora">
+  <meta property="og:title" content="KORA — Нео-бістро відкритого вогню та реміснича пекарня на Подолі">
+  <meta property="og:description" content="Концепт сайту ресторану та пекарні з меню, інтерактивним планом залу, передзамовленням і бронюванням столу.">
+  <meta property="og:image" content="https://denys-studio.vercel.app/PREVIEWS/KORA_desktop_1440.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://denys-studio.vercel.app/PREVIEWS/KORA_desktop_1440.webp">
+<style id="studio-polish">
+/* Phase 2 — studio 60fps polish: overflow guard, sticky-header scroll offset, tactile controls, IntersectionObserver reveal */
+html, body { overflow-x: clip; }
+:where(section[id]) { scroll-margin-top: 88px; }
+:where(button, .btn, [class*="btn-"], [class$="-btn"], [role="tab"], [role="button"], summary) {
+  transition: transform .22s cubic-bezier(.16, 1, .3, 1), background-color .2s cubic-bezier(.22, 1, .36, 1), border-color .2s cubic-bezier(.22, 1, .36, 1), color .2s cubic-bezier(.22, 1, .36, 1), box-shadow .2s cubic-bezier(.22, 1, .36, 1), opacity .2s cubic-bezier(.22, 1, .36, 1);
+}
+:where(button, .btn, [class*="btn-"], [class$="-btn"], [role="tab"], [role="button"]):not(:disabled):active {
+  transform: scale(.98);
+}
+html.js-reveal .reveal-section {
+  transform: translate3d(0, 18px, 0);
+  transition: opacity .65s cubic-bezier(.22, 1, .36, 1), transform .65s cubic-bezier(.22, 1, .36, 1);
+}
+html.js-reveal .reveal-section.is-visible {
+  transform: translate3d(0, 0, 0);
+}
+html.sp-js .sp-rv {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity .62s cubic-bezier(.22, 1, .36, 1) var(--sp-d, 0ms), transform .62s cubic-bezier(.22, 1, .36, 1) var(--sp-d, 0ms);
+  will-change: opacity, transform;
+}
+html.sp-js .sp-rv.sp-in {
+  opacity: 1;
+  transform: none;
+}
+dialog[open] {
+  animation: spModalIn .26s cubic-bezier(.22, 1, .36, 1);
+}
+@keyframes spModalIn {
+  from { opacity: 0; transform: translate3d(0, 10px, 0) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  html.sp-js .sp-rv, html.js-reveal .reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  dialog[open] { animation: none !important; }
+  :where(button, .btn, [class*="btn-"], [class$="-btn"], [role="tab"], [role="button"]):not(:disabled):active { transform: none; }
+}
+</style>
+<!-- studio-polish:end -->
 </head>
 <body>
   <a class="skip-link" href="#main-content">Перейти до основного вмісту</a>
@@ -829,5 +884,59 @@
 
   <script src="data.js" defer></script>
   <script src="app.js" defer></script>
+<!-- studio-polish:start -->
+<script id="studio-polish-js">
+(function () {
+  'use strict';
+  if (!window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  var root = document.documentElement;
+  var done = false;
+
+  function init() {
+    if (done) return;
+    var secList = Array.prototype.slice.call(document.querySelectorAll('main > section:not(.reveal-section)'));
+    var cardList = Array.prototype.slice.call(
+      document.querySelectorAll('main section article, main section [class*="-card"]')
+    ).filter(function (el) {
+      if (el.closest('header, dialog, [role="dialog"], [hidden]')) return false;
+      if (el.parentElement && el.parentElement.closest('[class*="-card"], article')) return false;
+      return true;
+    });
+    var candidates = secList.concat(cardList);
+    if (!candidates.length) return;
+    done = true;
+
+    var vh = window.innerHeight || 800;
+    var target = null;
+    try { if (location.hash.length > 1) target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+
+    var items = candidates.filter(function (el) {
+      var r = el.getBoundingClientRect();
+      return r.height > 20 && r.top > vh * 0.94 && !(target && (el === target || el.contains(target)));
+    });
+    if (!items.length) return;
+
+    root.classList.add('sp-js');
+    items.forEach(function (el) { el.classList.add('sp-rv'); });
+
+    var io = new IntersectionObserver(function (entries) {
+      var n = 0;
+      entries.forEach(function (e) {
+        if (e.isIntersecting || e.boundingClientRect.bottom < 0) {
+          e.target.style.setProperty('--sp-d', Math.min(n++, 5) * 50 + 'ms');
+          e.target.classList.add('sp-in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -6% 0px' });
+
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  function run() { init(); if (!done) setTimeout(init, 350); }
+  if (document.readyState === 'complete') run(); else window.addEventListener('load', run);
+})();
+</script>
+<!-- studio-polish:end -->
 </body>
 </html>
