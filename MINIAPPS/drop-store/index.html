@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F8F8F7">
+  <title>DROP Store — Telegram Mini App</title>
+  <script>
+    if (location.pathname.toLowerCase() === '/miniapps/drop-store') {
+      const base = document.createElement('base');
+      base.href = '/MINIAPPS/drop-store/';
+      document.head.append(base);
+    }
+  </script>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#F8F8F7; --surface:#FFFFFF; --muted-bg:#EFEFED; --text:#111111; --muted:#666662; --line:rgba(17,17,17,.09); --red:#C81E1E; --green:#15803D; --ease:cubic-bezier(.22,1,.36,1); }
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    html,body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:'Manrope',-apple-system,sans-serif; overflow-x:clip; }
+    .app { max-width:480px; margin:0 auto; min-height:100vh; padding-bottom:96px; }
+    .topbar { position:sticky; top:0; z-index:30; display:flex; align-items:center; justify-content:space-between; padding:14px 16px; background:rgba(248,248,247,.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+    .logo { font-weight:800; font-size:17px; letter-spacing:.06em; display:flex; align-items:center; gap:8px; }
+    .logo-dot { width:8px; height:8px; border-radius:2px; background:var(--red); }
+    .cart-pill { display:inline-flex; align-items:center; gap:7px; padding:7px 12px; border-radius:99px; border:1px solid var(--line); background:var(--surface); font-weight:700; font-size:13px; cursor:pointer; }
+    .cart-count { min-width:20px; height:20px; padding:0 6px; border-radius:99px; background:var(--text); color:#fff; font-family:'JetBrains Mono',monospace; font-size:11px; display:grid; place-items:center; }
+    .promo-strip { margin:12px 16px 0; padding:10px 12px; border-radius:12px; background:var(--text); color:#fff; font-size:12.5px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .promo-code { font-family:'JetBrains Mono',monospace; font-weight:600; padding:4px 9px; border-radius:6px; background:rgba(255,255,255,.16); cursor:pointer; border:none; color:#fff; font-size:11.5px; }
+    .filters { display:flex; gap:8px; overflow-x:auto; padding:14px 16px 6px; scrollbar-width:none; }
+    .filters::-webkit-scrollbar { display:none; }
+    .chip { flex-shrink:0; padding:8px 14px; border-radius:99px; border:1px solid var(--line); background:var(--surface); font-size:13px; font-weight:600; color:var(--muted); cursor:pointer; transition:all .2s var(--ease); }
+    .chip.active { background:var(--text); color:#fff; border-color:var(--text); }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding:10px 16px 20px; }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:16px; overflow:hidden; cursor:pointer; display:flex; flex-direction:column; transition:transform .2s var(--ease); }
+    .card:active { transform:scale(.98); }
+    .card-visual { aspect-ratio:1/.88; background:var(--muted-bg); position:relative; display:grid; place-items:center; padding:14px; }
+    .badge { position:absolute; top:8px; left:8px; font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; padding:3px 7px; border-radius:6px; background:var(--surface); color:var(--text); border:1px solid var(--line); }
+    .badge.hot { background:var(--red); color:#fff; border-color:var(--red); }
+    .card-body { padding:11px 12px 13px; display:flex; flex-direction:column; gap:4px; flex:1; }
+    .brand-tag { font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--muted); text-transform:uppercase; }
+    .item-name { font-weight:700; font-size:13.5px; line-height:1.25; }
+    .item-price { margin-top:auto; padding-top:6px; font-family:'JetBrains Mono',monospace; font-weight:600; font-size:14px; }
+    .overlay { position:fixed; inset:0; z-index:50; background:rgba(17,17,17,.45); opacity:0; pointer-events:none; transition:opacity .25s var(--ease); display:flex; align-items:flex-end; justify-content:center; }
+    .overlay.open { opacity:1; pointer-events:auto; }
+    .sheet { width:100%; max-width:480px; max-height:88vh; overflow-y:auto; background:var(--surface); border-radius:22px 22px 0 0; padding:12px 18px 28px; transform:translateY(100%); transition:transform .32s var(--ease); }
+    .overlay.open .sheet { transform:translateY(0); }
+    .sheet-handle { width:38px; height:4px; border-radius:99px; background:#D4D4D0; margin:0 auto 14px; }
+    .sheet-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+    .sheet-title { font-weight:800; font-size:18px; margin:0; }
+    .close-btn { width:32px; height:32px; border-radius:99px; border:1px solid var(--line); background:var(--muted-bg); font-size:16px; cursor:pointer; display:grid; place-items:center; }
+    .sizes { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:12px 0 18px; }
+    .size-btn { padding:10px 4px; border-radius:10px; border:1px solid var(--line); background:var(--bg); font-family:'JetBrains Mono',monospace; font-size:12.5px; font-weight:600; cursor:pointer; }
+    .size-btn.selected { background:var(--text); color:#fff; border-color:var(--text); }
+    .btn-full { width:100%; padding:14px; border-radius:12px; border:none; background:var(--text); color:#fff; font-weight:700; font-size:15px; cursor:pointer; }
+    .cart-item { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 0; border-bottom:1px solid var(--line); }
+    .qty-row { display:flex; align-items:center; gap:8px; }
+    .qty-btn { width:28px; height:28px; border-radius:8px; border:1px solid var(--line); background:var(--bg); font-weight:700; cursor:pointer; }
+    .field { width:100%; padding:11px 13px; border-radius:10px; border:1px solid var(--line); background:var(--bg); font:inherit; font-size:14px; margin-bottom:10px; }
+    .promo-row { display:flex; gap:8px; margin:12px 0; }
+    .promo-row input { flex:1; margin:0; }
+    .promo-apply { padding:0 14px; border-radius:10px; border:1px solid var(--text); background:var(--surface); font-weight:700; font-size:13px; cursor:pointer; }
+    .summary-row { display:flex; justify-content:space-between; font-size:14px; margin:6px 0; color:var(--muted); }
+    .summary-row.total { font-weight:800; font-size:16px; color:var(--text); padding-top:8px; border-top:1px solid var(--line); }
+    .fallback-bar { position:fixed; left:50%; bottom:0; transform:translateX(-50%); width:100%; max-width:480px; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); background:rgba(248,248,247,.95); backdrop-filter:blur(12px); border-top:1px solid var(--line); z-index:40; display:none; }
+    .fallback-bar.visible { display:block; }
+    .success-box { text-align:center; padding:26px 10px 8px; }
+    .success-check { width:56px; height:56px; border-radius:50%; background:var(--green); color:#fff; font-size:26px; display:grid; place-items:center; margin:0 auto 14px; }
+
+    .app { min-height: 100dvh; }
+    .topbar { padding-top: max(14px, env(safe-area-inset-top)); -webkit-backdrop-filter: blur(12px); }
+    button { font-family: inherit; }
+    button:focus-visible, input:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    button:disabled { cursor: default; }
+    .field { min-width: 0; font-size: 16px; }
+    .app-intro h1 { margin: 0; font-size: clamp(2.15rem, 7vw, 4.8rem); line-height: .98; letter-spacing: -.065em; font-weight: 800; }
+    .app-intro p { margin: 12px 0 0; max-width: 35ch; font-size: .9rem; }
+    .app-footer { padding: 12px 16px; color: var(--muted); font-size: .78rem; }
+    .sheet { max-height: min(88dvh, 780px); overflow: auto; overscroll-behavior: contain; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+    .overlay { visibility: hidden; }
+    .overlay.open { visibility: visible; }
+    .photo { width: 100%; height: 100%; display: block; object-fit: cover; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+    }
+
+    :root { --bg: #edf0ec; --surface: #fafbf8; --muted-bg: #dce2df; --text: #222922; --red: #d7f56b; }
+    .app { max-width: 1120px; }
+    .topbar { background: #edf0ecf2; }
+    .drop-intro { margin: 14px 16px 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .98fr); align-items: stretch; background: #222922; color: #edf3e8; border-radius: 14px; overflow: hidden; }
+    .drop-intro div { padding: clamp(18px, 4vw, 52px) 14px clamp(18px, 4vw, 52px) clamp(14px, 4vw, 52px); align-self: center; }
+    .drop-intro h1 { color: #d7f56b; font-size: clamp(1.75rem, 5.7vw, 4.8rem); }
+    .drop-intro .photo { max-height: 350px; min-height: 100%; }
+    .promo-strip { background: #d7f56b; color: #222922; }
+    .promo-code { background: #222922; min-height: 34px; }
+    .card { color: var(--text); padding: 0; text-align: left; }
+    .card-visual { display: block; width: 100%; padding: 0; overflow: hidden; }
+    .card-visual .photo { position: absolute; inset: 0; }
+    .card-body { align-self: stretch; }
+    .chip, .cart-pill { min-height: 40px; }
+    .fallback-bar { background: #edf0ecf5; }
+    @media (min-width: 660px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .card-body { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="logo"><span class="logo-dot"></span>DROP · STORE</div>
+      <button class="cart-pill" id="openCartBtn" type="button"><span>Кошик</span><span class="cart-count" id="cartCount">0</span></button>
+    </header>
+    <section class="app-intro drop-intro" aria-labelledby="drop-heading">
+      <div><h1 id="drop-heading">Кросівки<br>на щодень.</h1><p>Бігові, міські та класичні пари.</p></div>
+      <img class="photo" data-src="assets/runner.webp" alt="Сріблясті бігові кросівки" width="480" height="480" fetchpriority="high">
+    </section>
+    <div class="promo-strip"><span>Знижка −10% на перший дроп у Telegram</span><button class="promo-code" id="copyPromo" type="button">DROP10</button></div>
+    <div class="filters" id="filters"></div>
+    <main class="grid" id="grid" aria-label="Каталог кросівок"></main>
+    <footer class="app-footer">Портфоліо-концепт магазину. Без оплати й доставки.</footer>
+  </div>
+  <div class="fallback-bar" id="fallbackBar"><button class="btn-full" id="fallbackBtn" type="button">Кошик</button></div>
+  <div class="overlay" id="productOverlay"><div class="sheet" id="productSheet"></div></div>
+  <div class="overlay" id="cartOverlay"><div class="sheet" id="cartSheet"></div></div>
+  <script>
+    const cover = document.querySelector('.app-intro img');
+    cover.src = cover.dataset.src;
+    const tg = window.Telegram && window.Telegram.WebApp;
+    const isTg = Boolean(tg && tg.platform && tg.platform !== 'unknown');
+    const canSend = isTg && new URLSearchParams(location.search).get('via') === 'keyboard';
+    if (isTg) {
+      tg.ready();
+      tg.expand();
+    }
+    const haptic = (t = 'light') => { try { tg?.HapticFeedback?.impactOccurred(t); } catch {} };
+    const PRODUCTS = [
+      { id:'runner', brand:'Бігові', name:'Runner 01 · Silver', price:6480, image:'runner', desc:'Сріблясті накладки, сітка та пружна підошва.' },
+      { id:'ridge', brand:'Міські', name:'Ridge 02 · Moss', price:7290, image:'ridge', desc:'Міцний верх і рельєфний протектор для мінливої погоди.' },
+      { id:'sand', brand:'Бігові', name:'Track 03 · Sand', price:5950, image:'sand', desc:'Дихаюча сітка та легка підошва теплого кремового відтінку.' },
+      { id:'silver', brand:'Бігові', name:'Tempo 04 · Steel', price:6150, image:'silver', desc:'Низький силует із темними та металевими вставками.' },
+      { id:'skate', brand:'Міські', name:'Frame 05 · Black', price:6890, image:'skate', desc:'Чорна замша, м’який комір і пласка гумова підошва.' },
+      { id:'court', brand:'Класичні', name:'Court 06 · Chalk', price:4650, image:'court', desc:'Високий силует із білої шкіри, натхненний баскетбольними моделями.' },
+    ];
+    const SIZES = ['EU 38','EU 39','EU 40','EU 41','EU 42','EU 43','EU 44','EU 45'];
+    let activeBrand = 'Усі', cart = [], promoApplied = false, selectedProduct = null, selectedSize = 'EU 42';
+    const fmt = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ') + ' ₴';
+    const subtotal = () => cart.reduce((s,i) => s + i.price * i.qty, 0);
+    const total = () => Math.round(subtotal() * (promoApplied ? 0.9 : 1));
+    function syncMainButton() {
+      const count = cart.reduce((s,i) => s + i.qty, 0);
+      document.getElementById('cartCount').textContent = count;
+      const bar = document.getElementById('fallbackBar'), btn = document.getElementById('fallbackBtn');
+      const cartOpen = document.getElementById('cartOverlay').classList.contains('open');
+      if (!count) { bar.classList.remove('visible'); if (isTg) tg.MainButton.hide(); return; }
+      const label = cartOpen ? `Підтвердити замовлення · ${fmt(total())}` : `Кошик (${count}) · ${fmt(total())}`;
+      if (isTg) { tg.MainButton.setText(label); tg.MainButton.show(); tg.MainButton.offClick(onMain); tg.MainButton.onClick(onMain); }
+      else { btn.textContent = label; bar.classList.add('visible'); }
+    }
+    function onMain() { haptic('medium'); document.getElementById('cartOverlay').classList.contains('open') ? submitOrder() : openCart(); }
+    document.getElementById('fallbackBtn').onclick = onMain;
+    function renderFilters() {
+      const brands = ['Усі', ...new Set(PRODUCTS.map(p => p.brand))];
+      document.getElementById('filters').innerHTML = brands.map(b => `<button class="chip ${b===activeBrand?'active':''}" data-b="${b}">${b}</button>`).join('');
+      document.querySelectorAll('.chip').forEach(el => el.onclick = () => { haptic('light'); activeBrand = el.dataset.b; renderFilters(); renderGrid(); });
+    }
+    function renderGrid() {
+      const list = activeBrand === 'Усі' ? PRODUCTS : PRODUCTS.filter(p => p.brand === activeBrand);
+      document.getElementById('grid').innerHTML = list.map(p => `<button type="button" class="card" data-id="${p.id}"><span class="card-visual"><img class="photo" src="assets/${p.image}.webp" alt="" width="480" height="480"></span><span class="card-body"><span class="brand-tag">${p.brand}</span><span class="item-name">${p.name}</span><strong class="item-price">${fmt(p.price)}</strong></span></button>`).join('');
+      document.querySelectorAll('.card').forEach(el => el.onclick = () => openProduct(el.dataset.id));
+    }
+    function openProduct(id) {
+      haptic('light'); selectedProduct = PRODUCTS.find(p => p.id === id); selectedSize = 'EU 42'; renderProductSheet();
+      document.getElementById('productOverlay').classList.add('open');
+      if (isTg) { tg.BackButton.show(); tg.BackButton.onClick(closeModals); }
+    }
+    function renderProductSheet() {
+      const p = selectedProduct;
+      document.getElementById('productSheet').innerHTML = `<div class="sheet-handle"></div><div class="sheet-head"><h2 class="sheet-title">${p.brand} ${p.name}</h2><button aria-label="Закрити" class="close-btn" onclick="closeModals()">✕</button></div><div class="card-visual" style="border-radius:14px;margin-bottom:14px;aspect-ratio:16/9;"><img class="photo" src="assets/${p.image}.webp" alt="" width="480" height="480"></div><p style="margin:0 0 12px;font-size:14px;color:var(--muted);">${p.desc}</p><div style="font-weight:700;font-size:13px;">Оберіть розмір:</div><div class="sizes">${SIZES.map(s=>`<button class="size-btn ${s===selectedSize?'selected':''}" data-s="${s}">${s}</button>`).join('')}</div><button class="btn-full" id="addBtn">Додати в кошик · ${fmt(p.price)}</button>`;
+      document.querySelectorAll('.size-btn').forEach(b => b.onclick = () => { haptic('light'); selectedSize = b.dataset.s; renderProductSheet(); });
+      document.getElementById('addBtn').onclick = () => {
+        haptic('medium');
+        const key = `${p.id}_${selectedSize}`, ex = cart.find(i => i.key === key);
+        if (ex) ex.qty++; else cart.push({ key, id:p.id, name:`${p.brand} ${p.name}`, size:selectedSize, price:p.price, qty:1 });
+        closeModals(); syncMainButton();
+      };
+    }
+    function openCart() {
+      haptic('light'); renderCartSheet(); document.getElementById('cartOverlay').classList.add('open');
+      if (isTg) { tg.BackButton.show(); tg.BackButton.onClick(closeModals); }
+      syncMainButton();
+    }
+    function renderCartSheet() {
+      const el = document.getElementById('cartSheet');
+      if (!cart.length) { el.innerHTML = `<div class="sheet-handle"></div><div class="sheet-head"><h2 class="sheet-title">Кошик</h2><button aria-label="Закрити" class="close-btn" onclick="closeModals()">✕</button></div><p style="color:var(--muted);text-align:center;padding:24px 0;">Кошик порожній — оберіть пару з каталогу.</p>`; return; }
+      el.innerHTML = `<div class="sheet-handle"></div><div class="sheet-head"><h2 class="sheet-title">Оформлення</h2><button aria-label="Закрити" class="close-btn" onclick="closeModals()">✕</button></div>${cart.map((i,idx)=>`<div class="cart-item"><div><div style="font-weight:700;font-size:14px;">${i.name}</div><div style="font-size:12px;color:var(--muted);">${i.size} · ${fmt(i.price)}</div></div><div class="qty-row"><button class="qty-btn" data-d="-1" data-i="${idx}">−</button><span style="font-family:'JetBrains Mono',monospace;font-size:13px;">${i.qty}</span><button class="qty-btn" data-d="1" data-i="${idx}">+</button></div></div>`).join('')}<div class="promo-row"><input class="field" id="promoInput" placeholder="Промокод (DROP10)" value="${promoApplied?'DROP10':''}"><button class="promo-apply" id="applyPromoBtn" type="button">${promoApplied?'✓ −10%':'Застосувати'}</button></div><div class="summary-row"><span>Товари</span><span>${fmt(subtotal())}</span></div>${promoApplied?`<div class="summary-row" style="color:var(--green);"><span>Промокод DROP10 (−10%)</span><span>−${fmt(subtotal()-total())}</span></div>`:''}<div class="summary-row total"><span>До сплати</span><span>${fmt(total())}</span></div><button class="btn-full" style="margin-top:14px;" onclick="submitOrder()">Оформити замовлення · ${fmt(total())}</button>`;
+      el.querySelectorAll('.qty-btn').forEach(b => b.onclick = () => { haptic('light'); const idx = Number(b.dataset.i); cart[idx].qty += Number(b.dataset.d); if (cart[idx].qty <= 0) cart.splice(idx,1); renderCartSheet(); syncMainButton(); });
+      document.getElementById('applyPromoBtn').onclick = () => { if (document.getElementById('promoInput').value.trim().toUpperCase()==='DROP10') { promoApplied=true; haptic('medium'); renderCartSheet(); syncMainButton(); } };
+    }
+    function submitOrder() {
+      if (!cart.length) return;
+      const orderId = 'DRP-' + Math.floor(1000 + Math.random()*9000);
+      try { if (canSend) tg.sendData(JSON.stringify({ app:'drop-store', orderId, items:cart, promoApplied, total:total() })); } catch {}
+      cart = []; promoApplied = false; syncMainButton();
+      document.getElementById('cartSheet').innerHTML = `<div class="sheet-handle"></div><div class="success-box"><div class="success-check">✓</div><h2 style="margin:0 0 8px;">Тестове замовлення ${orderId}</h2><p style="margin:0 0 18px;color:var(--muted);font-size:14px;">Ви пройшли оформлення замовлення. Оплата й доставка не виконуються.</p><button class="btn-full" onclick="closeModals()">Повернутись у каталог</button></div>`;
+    }
+    function closeModals() {
+      document.getElementById('productOverlay').classList.remove('open');
+      document.getElementById('cartOverlay').classList.remove('open');
+      if (isTg) { tg.BackButton.hide(); tg.BackButton.offClick(closeModals); }
+      syncMainButton();
+    }
+    document.getElementById('openCartBtn').onclick = openCart;
+    document.getElementById('productOverlay').onclick = e => { if (e.target.id==='productOverlay') closeModals(); };
+    document.getElementById('cartOverlay').onclick = e => { if (e.target.id==='cartOverlay') closeModals(); };
+    document.getElementById('copyPromo').onclick = () => { promoApplied=true; haptic('light'); document.getElementById('copyPromo').textContent='DROP10 ✓'; syncMainButton(); };
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeModals(); });
+    renderFilters(); renderGrid(); syncMainButton();
+  </script>
+</body>
+</html>

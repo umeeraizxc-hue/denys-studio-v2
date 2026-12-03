@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-18-final-5-sites",
+  "version": "2026-12-03-studio",
   "sites": [
     "AURELIA",
     "BLOOM",
@@ -14,5 +14,15 @@
     "REFINE/OPEN_REFINE.html",
     "KORA/OPEN_KORA.html",
     "OZERA/OPEN_OZERA.html"
+  ],
+  "mini_apps": [
+    "/miniapps/drop-store",
+    "/miniapps/barber-booking",
+    "/miniapps/brew-order"
+  ],
+  "bot_endpoints": [
+    "/api/bots/quiz",
+    "/api/bots/support",
+    "/api/bots/funnel"
   ]
 }

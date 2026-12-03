@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FBF7F0">
+  <title>BREW Coffee — Telegram Mini App</title>
+  <script>
+    if (location.pathname.toLowerCase() === '/miniapps/brew-order') {
+      const base = document.createElement('base');
+      base.href = '/MINIAPPS/brew-order/';
+      document.head.append(base);
+    }
+  </script>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#FBF7F0; --surface:#FFFFFF; --warm:#F1E8DA; --text:#291D16; --muted:#766458; --line:rgba(41,29,22,.1); --espresso:#3A2318; --caramel:#9A5B2F; --ease:cubic-bezier(.22,1,.36,1); }
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    html,body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:'Manrope',-apple-system,sans-serif; }
+    .app { max-width:480px; margin:0 auto; min-height:100vh; padding-bottom:100px; }
+    .topbar { position:sticky; top:0; z-index:20; padding:14px 16px; background:rgba(251,247,240,.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; }
+    .brand { font-weight:800; font-size:16px; letter-spacing:.06em; }
+    .pickup-badge { font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--caramel); font-weight:600; }
+    .loyalty { margin:14px 16px 6px; padding:14px 16px; border-radius:16px; background:var(--espresso); color:#FBF7F0; }
+    .loyalty-top { display:flex; justify-content:space-between; font-size:12.5px; opacity:.85; margin-bottom:10px; }
+    .stamps { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; }
+    .stamp { height:30px; border-radius:8px; border:1px dashed rgba(251,247,240,.3); display:grid; place-items:center; font-size:14px; }
+    .stamp.filled { background:var(--caramel); border-style:solid; border-color:var(--caramel); }
+    .time-bar { padding:10px 16px 4px; }
+    .time-label { font-size:12px; font-weight:700; color:var(--muted); margin-bottom:8px; }
+    .pills { display:flex; gap:7px; overflow-x:auto; scrollbar-width:none; }
+    .pills::-webkit-scrollbar { display:none; }
+    .pill { flex-shrink:0; padding:8px 13px; border-radius:99px; border:1px solid var(--line); background:var(--surface); font-size:12.5px; font-weight:700; color:var(--muted); cursor:pointer; }
+    .pill.active { background:var(--espresso); color:#FBF7F0; border-color:var(--espresso); }
+    .menu { padding:12px 16px; display:flex; flex-direction:column; gap:10px; }
+    .item { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:13px 14px; display:flex; align-items:center; justify-content:space-between; gap:12px; cursor:pointer; }
+    .item-ico { width:46px; height:46px; border-radius:12px; background:var(--warm); display:grid; place-items:center; font-size:22px; flex-shrink:0; }
+    .item-title { font-weight:700; font-size:14.5px; }
+    .item-desc { font-size:12px; color:var(--muted); margin-top:2px; }
+    .item-price { font-family:'JetBrains Mono',monospace; font-weight:600; font-size:14px; color:var(--espresso); }
+    .overlay { position:fixed; inset:0; z-index:50; background:rgba(41,29,22,.45); opacity:0; pointer-events:none; transition:opacity .25s var(--ease); display:flex; align-items:flex-end; justify-content:center; }
+    .overlay.open { opacity:1; pointer-events:auto; }
+    .sheet { width:100%; max-width:480px; background:var(--surface); border-radius:22px 22px 0 0; padding:12px 18px 28px; transform:translateY(100%); transition:transform .3s var(--ease); }
+    .overlay.open .sheet { transform:translateY(0); }
+    .handle { width:38px; height:4px; border-radius:99px; background:#DDD3C5; margin:0 auto 14px; }
+    .opt-group { margin:12px 0; }
+    .opt-label { font-size:12.5px; font-weight:700; color:var(--muted); margin-bottom:8px; }
+    .opt-grid { display:flex; flex-wrap:wrap; gap:7px; }
+    .opt-btn { padding:8px 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg); font-size:12.5px; font-weight:600; cursor:pointer; }
+    .opt-btn.selected { background:var(--espresso); color:#FBF7F0; border-color:var(--espresso); }
+    .btn-full { width:100%; padding:14px; border-radius:12px; border:none; background:var(--espresso); color:#FBF7F0; font-weight:700; font-size:15px; cursor:pointer; }
+    .fallback-bar { position:fixed; left:50%; bottom:0; transform:translateX(-50%); width:100%; max-width:480px; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); background:rgba(251,247,240,.95); backdrop-filter:blur(12px); border-top:1px solid var(--line); display:none; z-index:30; }
+    .fallback-bar.visible { display:block; }
+
+    .app { min-height: 100dvh; }
+    .topbar { padding-top: max(14px, env(safe-area-inset-top)); -webkit-backdrop-filter: blur(12px); }
+    button { font-family: inherit; }
+    button:focus-visible, input:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    button:disabled { cursor: default; }
+    .field { min-width: 0; font-size: 16px; }
+    .app-intro h1 { margin: 0; font-size: clamp(2.15rem, 7vw, 4.8rem); line-height: .98; letter-spacing: -.065em; font-weight: 800; }
+    .app-intro p { margin: 12px 0 0; max-width: 35ch; font-size: .9rem; }
+    .app-footer { padding: 12px 16px; color: var(--muted); font-size: .78rem; }
+    .sheet { max-height: min(88dvh, 780px); overflow: auto; overscroll-behavior: contain; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+    .overlay { visibility: hidden; }
+    .overlay.open { visibility: visible; }
+    .photo { width: 100%; height: 100%; display: block; object-fit: cover; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+    }
+
+    :root { --bg: #f8f0e6; --surface: #fffaf3; --espresso: #492b21; --caramel: #8e5133; }
+    .app { max-width: 1040px; }
+    .brew-intro { margin: 14px 16px 0; border-radius: 14px; background: #eecab2; color: #3c251b; overflow: hidden; display: grid; align-items: stretch; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .brew-intro div { padding: 18px clamp(14px, 4vw, 45px); align-self: center; }
+    .brew-intro .photo { max-height: 305px; min-height: 100%; }
+    .loyalty { margin-top: 10px; }
+    .stamp.filled { background: #b57753; color: #21140d; }
+    .item { display: grid; grid-template-columns: 74px minmax(0, 1fr) 28px; text-align: left; padding: 0 12px 0 0; overflow: hidden; border-radius: 10px; min-height: 76px; color: var(--text); }
+    .item-photo { height: 100%; }
+    .item-info { padding-block: 8px; }
+    .item-desc, .item-price { display: block; }
+    .item-price { margin-top: 4px; }
+    .item-action { display: grid; place-items: center; width: 28px; height: 28px; background: #f3dfcf; border-radius: 50%; font-size: 18px; }
+    .sheet { position: relative; }
+    .sheet-close { position: absolute; top: 6px; right: 9px; width: 34px; height: 34px; border: 0; background: var(--warm); border-radius: 50%; color: var(--text); font-size: 19px; cursor: pointer; }
+    .pill { min-height: 40px; }
+    @media (min-width: 680px) {
+      .menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .item { grid-template-columns: 100px minmax(0, 1fr) 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar"><div class="brand">BREW · COFFEE</div><div class="pickup-badge" id="pickupBadge">Заберу за 10 хв</div></header>
+    <section class="app-intro brew-intro" aria-labelledby="brew-heading">
+      <div><h1 id="brew-heading">Кава<br>із собою.</h1><p>Оберіть час, напій та випічку.</p></div>
+      <img class="photo" data-src="assets/latte.webp" alt="Лате з малюнком на молочній піні" width="480" height="480" fetchpriority="high">
+    </section>
+    <section class="loyalty"><div class="loyalty-top"><span>Картка гостя</span><strong>4 з 6 до безкоштовної</strong></div><div class="stamps"><div class="stamp filled" aria-hidden="true">✓</div><div class="stamp filled" aria-hidden="true">✓</div><div class="stamp filled" aria-hidden="true">✓</div><div class="stamp filled" aria-hidden="true">✓</div><div class="stamp">5</div><div class="stamp">6</div></div></section>
+    <div class="time-bar"><div class="time-label">Коли ви будете в кав’ярні?</div><div class="pills" id="timePills"></div></div>
+    <div class="time-bar"><div class="pills" id="catPills"></div></div>
+    <main class="menu" id="menu" aria-label="Меню кав’ярні"></main>
+    <footer class="app-footer">Портфоліо-концепт кав’ярні. Замовлення тестові.</footer>
+  </div>
+  <div class="fallback-bar" id="fallbackBar"><button class="btn-full" id="orderNowBtn" type="button">Замовити</button></div>
+  <div class="overlay" id="customOverlay"><div class="sheet" id="customSheet"></div></div>
+  <script>
+    const cover = document.querySelector('.app-intro img');
+    cover.src = cover.dataset.src;
+    const tg = window.Telegram && window.Telegram.WebApp;
+    const isTg = Boolean(tg && tg.platform && tg.platform !== 'unknown');
+    const canSend = isTg && new URLSearchParams(location.search).get('via') === 'keyboard';
+    if (isTg) {
+      tg.ready();
+      tg.expand();
+    }
+    const haptic = (t='light') => { try { tg?.HapticFeedback?.impactOccurred(t); } catch {} };
+    const TIMES = ['За 5 хв','За 10 хв','За 15 хв','За 25 хв'];
+    const MENU = [
+      { id:'fw', cat:'Кава', image:'espresso', name:'Подвійний еспресо', desc:'Дві порції еспресо зі свіжообсмаженого зерна', price:90, drink:false },
+      { id:'latte', cat:'Кава', image:'latte', name:'Солоний карамельний лате', desc:'Домашня карамель та свіже обсмаження', price:110, drink:true },
+      { id:'v60', cat:'Кава', image:'filter', name:'Фільтр-кава V60 (Ефіопія)', desc:'Ноти персика, жасмину та бергамоту', price:85, drink:false },
+      { id:'matcha', cat:'Матча', image:'matcha', name:'Матча-лате Ceremonial', desc:'Японська матча Уджі на обраному молоці', price:120, drink:true },
+      { id:'croissant', cat:'Випічка', image:'croissant', name:'Мигдалевий круасан', desc:'Хрустке листкове тісто, франжипан', price:95, drink:false },
+      { id:'bun', cat:'Випічка', image:'knot', name:'Кардамоновий вузлик', desc:'Свіжа ранкова випічка на вершковому маслі', price:80, drink:false },
+    ];
+    const MILKS = [{ name:'Звичайне', add:0 },{ name:'Вівсяне', add:25 },{ name:'Безлактозне', add:20 },{ name:'Мигдальне', add:30 }];
+    const SIZES = [{ name:'S', add:0 },{ name:'M', add:15 },{ name:'L', add:30 }];
+    let activeTime = 'За 10 хв', activeCat = 'Усі', cart = [], editing = null, pickSize = SIZES[0], pickMilk = MILKS[1];
+    const total = () => cart.reduce((s,i) => s + i.price, 0);
+    function syncBar() {
+      const bar = document.getElementById('fallbackBar'), btn = document.getElementById('orderNowBtn');
+      if (!cart.length) { bar.classList.remove('visible'); if (isTg) tg.MainButton.hide(); return; }
+      const txt = `Замовити без черги (${cart.length}) · ${total()} ₴`;
+      if (isTg) { tg.MainButton.setText(txt); tg.MainButton.show(); tg.MainButton.offClick(placeOrder); tg.MainButton.onClick(placeOrder); }
+      else { btn.textContent = txt; bar.classList.add('visible'); }
+    }
+    function renderControls() {
+      document.getElementById('pickupBadge').textContent = `Заберу ${activeTime.toLowerCase()}`;
+      document.getElementById('timePills').innerHTML = TIMES.map(t=>`<button class="pill ${t===activeTime?'active':''}" data-t="${t}">${t}</button>`).join('');
+      document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { haptic('light'); activeTime = b.dataset.t; renderControls(); });
+      document.getElementById('catPills').innerHTML = ['Усі','Кава','Матча','Випічка'].map(c=>`<button class="pill ${c===activeCat?'active':''}" data-c="${c}">${c}</button>`).join('');
+      document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { haptic('light'); activeCat = b.dataset.c; renderControls(); renderMenu(); });
+    }
+    function renderMenu() {
+      const list = activeCat === 'Усі' ? MENU : MENU.filter(m => m.cat === activeCat);
+      document.getElementById('menu').innerHTML = list.map(m=>`<button type="button" class="item" data-id="${m.id}"><img class="photo item-photo" src="assets/${m.image}.webp" width="480" height="480" alt=""><span class="item-info"><strong class="item-title">${m.name}</strong><span class="item-desc">${m.desc}</span><strong class="item-price">${m.price} ₴</strong></span><span class="item-action" aria-hidden="true">+</span></button>`).join('');
+      document.querySelectorAll('.item').forEach(el => el.onclick = () => openItem(el.dataset.id));
+    }
+    function openItem(id) {
+      haptic('light'); editing = MENU.find(m => m.id === id); pickSize = SIZES[0]; pickMilk = MILKS[0];
+      if (!editing.drink) { cart.push({ name:editing.name, meta:'Стандарт', price:editing.price }); haptic('medium'); syncBar(); return; }
+      renderCustom(); document.getElementById('customOverlay').classList.add('open');
+    }
+    function renderCustom() {
+      const p = editing.price + pickSize.add + pickMilk.add;
+      document.getElementById('customSheet').innerHTML = `<div class="handle"></div><button class="sheet-close" type="button" aria-label="Закрити" onclick="closeSheet()">×</button><h2 style="margin:0 0 4px;font-size:18px;">${editing.name}</h2><p style="margin:0 0 12px;font-size:13px;color:var(--muted);">${editing.desc}</p><div class="opt-group"><div class="opt-label">Розмір</div><div class="opt-grid">${SIZES.map(s=>`<button class="opt-btn ${pickSize.name===s.name?'selected':''}" data-sz="${s.name}">${s.name}${s.add?` (+${s.add}₴)`:''}</button>`).join('')}</div></div><div class="opt-group"><div class="opt-label">Молоко</div><div class="opt-grid">${MILKS.map(m=>`<button class="opt-btn ${pickMilk.name===m.name?'selected':''}" data-mk="${m.name}">${m.name}${m.add?` (+${m.add}₴)`:''}</button>`).join('')}</div></div><button class="btn-full" id="addDrinkBtn" style="margin-top:8px;">Додати до замовлення · ${p} ₴</button>`;
+      document.querySelectorAll('[data-sz]').forEach(b => b.onclick = () => { haptic('light'); pickSize = SIZES.find(x=>x.name===b.dataset.sz); renderCustom(); });
+      document.querySelectorAll('[data-mk]').forEach(b => b.onclick = () => { haptic('light'); pickMilk = MILKS.find(x=>x.name===b.dataset.mk); renderCustom(); });
+      document.getElementById('addDrinkBtn').onclick = () => { haptic('medium'); cart.push({ name:editing.name, meta:`${pickSize.name}, ${pickMilk.name}`, price:p }); document.getElementById('customOverlay').classList.remove('open'); syncBar(); };
+    }
+    function closeSheet() { document.getElementById('customOverlay').classList.remove('open'); }
+    function placeOrder() {
+      if (!cart.length) return;
+      haptic('medium'); const num = '#B-' + Math.floor(100 + Math.random()*900);
+      try { if (canSend) tg.sendData(JSON.stringify({ app:'brew-order', ticket:num, pickup:activeTime, items:cart, total:total() })); } catch {}
+      cart = []; syncBar();
+      document.getElementById('customSheet').innerHTML = `<div class="handle"></div><div style="text-align:center;padding:18px 6px;"><h2 style="margin:0 0 6px;">Тестове замовлення ${num}</h2><p style="margin:0 0 18px;font-size:14px;color:var(--muted);">Ви обрали забрати замовлення ${activeTime.toLowerCase()}.</p><button class="btn-full" onclick="document.getElementById('customOverlay').classList.remove('open')">Чудово</button></div>`;
+      document.getElementById('customOverlay').classList.add('open');
+    }
+    document.getElementById('orderNowBtn').onclick = placeOrder;
+    document.getElementById('customOverlay').onclick = e => { if (e.target.id==='customOverlay') document.getElementById('customOverlay').classList.remove('open'); };
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSheet(); });
+    renderControls(); renderMenu(); syncBar();
+  </script>
+</body>
+</html>

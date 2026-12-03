@@ -3588,3 +3588,22 @@ html.js-reveal .reveal-section.is-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Atelier cover with a full-width photograph under the headline. */
+.hero-section { min-height: 0; background: #efe5e9; padding-block: clamp(24px, 4vw, 53px) 26px; }
+.hero-section .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'showcase' 'strip'; gap: clamp(16px, 2.2vw, 27px); }
+.hero-section .hero-copy-col { text-align: center; }
+.hero-section .atelier-badge-row, .hero-section .hero-cta-row { justify-content: center; }
+.hero-section .hero-title { margin-inline: auto; font-size: clamp(37px, 6.3vw, 96px); max-width: 20ch; letter-spacing: -.05em; }
+.hero-section .hero-lead { margin-inline: auto; max-width: 58ch; }
+.hero-section .hero-editorial-cover { max-width: 100%; }
+.hero-section .hero-arch-frame { border-radius: 4px; aspect-ratio: 3.15 / 1; min-height: 248px; max-height: 425px; }
+.hero-section .hero-arch-frame::after { border-radius: 2px; }
+.hero-section .hero-editorial-img { object-position: center 45%; }
+.hero-section .hero-arch-ribbon { display: none; }
+.hero-section .hero-freshness-card { right: 14px; bottom: 14px; max-width: min(330px, calc(100% - 28px)); }
+@media (max-width: 640px) {
+  .hero-section .hero-arch-frame { aspect-ratio: 4 / 3; }
+  .hero-section .hero-editorial-img { object-position: center 40%; }
+  .hero-section .hero-freshness-card { position: relative; right: auto; bottom: auto; max-width: 100%; margin-top: 9px; }
+}

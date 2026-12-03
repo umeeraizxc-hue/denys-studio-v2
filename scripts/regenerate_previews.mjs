@@ -1,7 +1,7 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -16,6 +16,9 @@ const sites = [
 ];
 
 async function launchBrowser() {
+  if (process.env.CHROMIUM_PATH) {
+    return chromium.launch({ executablePath: process.env.CHROMIUM_PATH, headless: true });
+  }
   try {
     return await chromium.launch({ headless: true });
   } catch {
@@ -33,6 +36,10 @@ async function captureHeroWebp(page, converterPage, outPath, quality = 0.88) {
     window.scrollTo(0, 0);
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
+    await Promise.all([...document.images].filter((image) => {
+      const bounds = image.getBoundingClientRect();
+      return bounds.height > 0 && bounds.top < innerHeight && bounds.bottom > 0;
+    }).map((image) => image.decode().catch(() => {})));
     if (document.fonts && document.fonts.ready) {
       await document.fonts.ready;
     }
@@ -75,7 +82,9 @@ try {
   await converterPage.goto('about:blank');
 
   for (const [name, relPath] of sites) {
-    const url = 'file://' + path.join(root, relPath);
+    const url = process.env.PREVIEW_BASE_URL
+      ? new URL(relPath, process.env.PREVIEW_BASE_URL).href
+      : pathToFileURL(path.join(root, relPath)).href;
 
     const dPage = await browser.newPage({
       viewport: { width: 1440, height: 900 },
@@ -87,7 +96,8 @@ try {
 
     const mPage = await browser.newPage({
       viewport: { width: 390, height: 844 },
-      deviceScaleFactor: 2,
+      deviceScaleFactor: 1,
+      hasTouch: true,
       isMobile: true,
     });
     await mPage.goto(url, { waitUntil: 'networkidle' });

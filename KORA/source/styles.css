@@ -3414,3 +3414,17 @@ h4 {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Bakery and dinner modes alongside the room preview. */
+.hero__content .atmosphere-switch { align-self: flex-start; }
+.hero__showcase-shell, .hero__visual-frame { border-radius: 6px; }
+.hero__showcase-shell { padding: 0; overflow: hidden; }
+@media (min-width: 980px) {
+  .hero__split { grid-template-columns: minmax(0, 1.24fr) minmax(0, .86fr); align-items: center; }
+  .hero__content { grid-column: 2; grid-row: 1; gap: clamp(10px, 1.4vw, 22px); }
+  .hero__showcase { grid-column: 1; grid-row: 1; }
+  .hero__title { font-size: clamp(39px, 5vw, 82px); max-width: 13ch; margin: 0; }
+  .hero__visual-frame { max-height: 630px; aspect-ratio: 7 / 6; }
+  .hero__content .atmosphere-switch { width: 100%; align-items: stretch; }
+  .hero__content .atmosphere-switch__btn { flex: 1; white-space: normal; text-align: start; }
+}

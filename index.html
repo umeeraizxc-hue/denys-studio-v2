@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#F7F6F2">
+  <meta name="theme-color" content="#2a1c31">
   <title>DENYS STUDIO — Сайти, Telegram Mini Apps та боти для бізнесу</title>
-  <meta name="description" content="5 живих сайтів, 3 Telegram Mini Apps та 3 боти в портфоліо. Чистий дизайн без важких конструкторів, розробка під ключ від 4 500 грн за 2–4 дні.">
+  <meta name="description" content="5 живих сайтів, 3 Telegram Mini Apps та 3 боти в портфоліо. Чистий дизайн без важких конструкторів, розробка під ключ від 3 000 грн за 2–4 дні.">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="uk_UA">
   <meta property="og:url" content="https://denys-studio.vercel.app/">
   <meta property="og:title" content="DENYS STUDIO — Сайти, Telegram Mini Apps та боти для бізнесу">
-  <meta property="og:description" content="5 живих сайтів, 3 Telegram Mini Apps та 3 боти в портфоліо. Розробка під ключ від 4 500 грн за 2–4 дні.">
+  <meta property="og:description" content="5 живих сайтів, 3 Telegram Mini Apps та 3 боти в портфоліо. Розробка під ключ від 3 000 грн за 2–4 дні.">
   <meta property="og:image" content="https://denys-studio.vercel.app/PREVIEWS/REFINE_desktop_1440.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://denys-studio.vercel.app/PREVIEWS/REFINE_desktop_1440.webp">
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111111'/%3E%3Crect x='14' y='14' width='16' height='16' rx='3' fill='%23F7F6F2'/%3E%3Crect x='34' y='14' width='16' height='16' rx='3' fill='%23C2410C'/%3E%3Crect x='14' y='34' width='16' height='16' rx='3' fill='%23F7F6F2' fill-opacity='.45'/%3E%3Crect x='34' y='34' width='16' height='16' rx='3' fill='%23F7F6F2'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111111'/%3E%3Crect x='14' y='14' width='16' height='16' rx='3' fill='%23F7F6F2'/%3E%3Crect x='34' y='14' width='16' height='16' rx='3' fill='%23E5F38A'/%3E%3Crect x='14' y='34' width='16' height='16' rx='3' fill='%23F7F6F2' fill-opacity='.45'/%3E%3Crect x='34' y='34' width='16' height='16' rx='3' fill='%23F7F6F2'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Onest:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -1925,6 +1925,88 @@
         animation: none !important;
       }
     }
+    :root {
+      --bg: #f3f0e9;
+      --surface: #fdfbf6;
+      --surface-muted: #eae4dc;
+      --surface-hover: #ded7cd;
+      --text: #251c2a;
+      --muted: #5c505c;
+      --subtle: #685c68;
+      --line: rgba(39, 27, 45, .15);
+      --line-strong: rgba(39, 27, 45, .28);
+      --accent: #662b54;
+      --accent-hover: #49213e;
+      --accent-soft: rgba(102, 43, 84, .09);
+      --plum: #2a1c31;
+      --pear: #e5f38a;
+      --radius-xl: 10px;
+      --radius-lg: 8px;
+      --radius-md: 6px;
+      --container: 1400px;
+    }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .site-header { background: #f3f0e9f5; }
+    .brand { text-transform: uppercase; letter-spacing: .02em; }
+    .hero {
+      color: #f9f3eb;
+      background: var(--plum);
+      --line: #655369;
+      padding-block: clamp(36px, 6vw, 94px);
+    }
+    .hero :focus-visible { outline-color: var(--pear); }
+    .hero-grid { grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); gap: clamp(22px, 5vw, 84px); }
+    .studio-kicker { color: #e6d8e4; margin-bottom: clamp(16px, 2.1vw, 32px); }
+    .studio-kicker::before { background: var(--pear); border-radius: 50%; }
+    .hero-title {
+      color: inherit;
+      font-size: clamp(46px, 6.1vw, 100px);
+      line-height: .95;
+      letter-spacing: -.055em;
+      text-wrap: initial;
+      margin-bottom: clamp(14px, 2.1vw, 28px);
+    }
+    .hero-title em { color: var(--pear); font-style: normal; display: block; }
+    .hero-subtitle { color: #e2d4e1; max-width: 37ch; }
+    .hero .btn-primary { background: var(--pear); color: var(--plum); border-color: var(--pear); }
+    .hero .btn-primary:hover { background: #f2f9bf; }
+    .hero .btn-secondary { background: transparent; color: inherit; border-color: var(--line); }
+    .hero .btn-secondary:hover { background: #413147; }
+    .metric-val { color: #f9f3eb; }
+    .metric-label { color: #e2d4e1; }
+    .stack-column { color: #f9f3eb; }
+    .stack-card { color: var(--text); border-color: #8a778c; box-shadow: 0 18px 34px -16px #160e18; }
+    .stack-card[data-depth="1"] { background: #d0b9cd; }
+    .stack-card[data-depth="2"] { background: #977c95; }
+    .stack-card[data-depth="3"] { background: #745975; opacity: 1; }
+    .stack-card[data-depth="4"] { background: #56405a; opacity: .9; }
+    .stack-card-topbar { background: #ece5e9; }
+    .stack-route { color: #564654; }
+    .stack-card-footer { background: #f8f4ee; }
+    .stack-dot { background: #726076; border-color: #9b869d; }
+    .stack-dot.is-active { background: var(--pear); border-color: var(--pear); }
+    .stack-arrow-btn { background: transparent; color: #f9f3eb; border-color: #8a778c; }
+    .stack-arrow-btn:hover { background: #4b394f; border-color: #ab96aa; color: #fff; }
+    .stack-hint { color: #e2d4e1; }
+    .section-title { font-size: clamp(33px, 4.4vw, 64px); letter-spacing: -.045em; max-width: 19ch; }
+    .site-card { box-shadow: none; }
+    .mini-cover { width: 100%; height: 86px; object-fit: cover; object-position: center; border-radius: 5px; margin-bottom: 7px; }
+    .cta-panel { background: var(--plum); }
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: minmax(0, 1fr); }
+      .hero-metrics { display: none; }
+      .stack-column { width: min(100%, 590px); }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-block: 23px 26px; }
+      .studio-kicker { margin-bottom: 14px; }
+      .hero-title { font-size: clamp(41px, 11.1vw, 65px); }
+      .hero-subtitle { font-size: 14px; }
+      .hero-actions { grid-template-columns: 1fr 1fr; }
+      .hero-actions .btn { min-height: 44px; }
+      .stack-column { gap: 4px; }
+      .tabs-nav { flex-wrap: wrap; }
+    }
   </style>
 </head>
 <body>
@@ -1997,10 +2079,10 @@
           <div class="hero-copy">
             <div class="studio-kicker">DENYS STUDIO · Київ / Україна</div>
 
-            <h1 class="hero-title">Сайти, Telegram Mini Apps та боти для бізнесу</h1>
+            <h1 class="hero-title">Сайти й сервіси <em>для бізнесу.</em></h1>
 
             <p class="hero-subtitle">
-              Чистий дизайн без важких конструкторів, швидкий адаптив під телефон. Старт із живого прев’ю першого екрана.
+              Розробляю сайти, Telegram Mini Apps і ботів. Починаю з прототипу, який можна відкрити на телефоні.
             </p>
 
             <div class="hero-actions">
@@ -2056,7 +2138,7 @@
                       </div>
                     </div>
                     <a class="stack-open-btn" data-clean-route="/refine" href="/refine" target="_blank" rel="noopener noreferrer">
-                      Відкрити сайт ↗
+                      Відкрити сайт →
                     </a>
                   </div>
                 </article>
@@ -2080,7 +2162,7 @@
                       </div>
                     </div>
                     <a class="stack-open-btn" data-clean-route="/aurelia" href="/aurelia" target="_blank" rel="noopener noreferrer">
-                      Відкрити сайт ↗
+                      Відкрити сайт →
                     </a>
                   </div>
                 </article>
@@ -2104,7 +2186,7 @@
                       </div>
                     </div>
                     <a class="stack-open-btn" data-clean-route="/bloom" href="/bloom" target="_blank" rel="noopener noreferrer">
-                      Відкрити сайт ↗
+                      Відкрити сайт →
                     </a>
                   </div>
                 </article>
@@ -2128,7 +2210,7 @@
                       </div>
                     </div>
                     <a class="stack-open-btn" data-clean-route="/ozera" href="/ozera" target="_blank" rel="noopener noreferrer">
-                      Відкрити сайт ↗
+                      Відкрити сайт →
                     </a>
                   </div>
                 </article>
@@ -2152,7 +2234,7 @@
                       </div>
                     </div>
                     <a class="stack-open-btn" data-clean-route="/kora" href="/kora" target="_blank" rel="noopener noreferrer">
-                      Відкрити сайт ↗
+                      Відкрити сайт →
                     </a>
                   </div>
                 </article>
@@ -2161,7 +2243,7 @@
 
             <div class="stack-controls">
               <div class="stack-hint">
-                <div class="stack-dots" role="tablist" aria-label="Вибір картки в колоді">
+                <div class="stack-dots" role="group" aria-label="Вибір картки у стопці">
                   <button type="button" class="stack-dot is-active" data-goto="0" aria-label="REFINE (01 з 05)"></button>
                   <button type="button" class="stack-dot" data-goto="1" aria-label="AURELIA (02 з 05)"></button>
                   <button type="button" class="stack-dot" data-goto="2" aria-label="BLOOM (03 з 05)"></button>
@@ -2187,9 +2269,9 @@
         <div class="section-header reveal">
           <div class="section-header-copy">
             <span class="section-index">01 / Вітрина портфоліо · 11 незалежних проєктів</span>
-            <h2 class="section-title">Відкрийте та протестуйте кожен формат наживо</h2>
+            <h2 class="section-title">Вибрані роботи</h2>
             <p class="section-sub">
-              5 повноцінних сайтів, 3 автономні Telegram Mini Apps та 3 робочі Telegram-боти для різних ніш бізнесу — кожен проєкт працює як готовий комерційний продукт.
+              Сайти, застосунки та сценарії ботів, які можна випробувати.
             </p>
           </div>
         </div>
@@ -2200,11 +2282,11 @@
               <span>Сайти</span>
               <span class="tab-count">5</span>
             </button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-miniapps" id="tab-miniapps" data-tab="miniapps">
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-miniapps" id="tab-miniapps" data-tab="miniapps">
               <span>Telegram Mini Apps</span>
               <span class="tab-count">3</span>
             </button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-bots" id="tab-bots" data-tab="bots">
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-bots" id="tab-bots" data-tab="bots">
               <span>Telegram-боти</span>
               <span class="tab-count">3</span>
             </button>
@@ -2453,8 +2535,9 @@
                     <span class="tg-sheet-title">DROP · STORE</span>
                     <span>Mini App</span>
                   </div>
+                  <img class="mini-cover" src="MINIAPPS/drop-store/assets/runner.webp" alt="" width="480" height="480" loading="lazy">
                   <div class="mini-ui-row">
-                    <span>NB 1906R Protection Pack</span>
+                    <span>Runner 01 · Silver</span>
                     <span>6 480 ₴</span>
                   </div>
                   <div class="mini-pills">
@@ -2464,7 +2547,7 @@
                     <span class="mini-pill">EU 43</span>
                     <span class="mini-pill">DROP10 −10%</span>
                   </div>
-                  <div class="mini-main-btn">Оформити з Новою Поштою · 6 480 ₴</div>
+                  <div class="mini-main-btn">До кошика · 6 480 ₴</div>
                 </div>
               </div>
               <div class="product-body">
@@ -2472,17 +2555,17 @@
                   <span class="card-mono-num">01 / 03 · Стрітвір та кросівки</span>
                   <h3 class="product-title">DROP Store — Магазин у Telegram</h3>
                   <p class="product-desc">
-                    Мінімалістичний e-commerce рівня Nike SNKRS всередині месенджера: клієнт обирає пару, розмір EU 38–45, застосовує промокод і оформлює доставку Новою Поштою без переходу на зовнішній сайт.
+                    Каталог кросівок із підбором розміру й кошиком у Telegram. Спробуйте пройти оформлення замовлення зі знижкою.
                   </p>
                   <ul class="feature-tags">
-                    <li>Фільтри брендів та сітка розмірів EU 38–45</li>
+                    <li>Фільтри за категоріями та розміри EU 38–45</li>
                     <li>Живий кошик і промокод DROP10 на −10%</li>
                     <li>Нативний Telegram MainButton + HapticFeedback</li>
                   </ul>
                 </div>
                 <div class="product-actions">
                   <a class="btn btn-primary" data-clean-route="/miniapps/drop-store" href="/miniapps/drop-store" target="_blank" rel="noopener noreferrer">Відкрити демо ↗</a>
-                  <a class="btn btn-secondary" data-bot-link="dropStore" href="https://t.me/unorazer" target="_blank" rel="noopener noreferrer">Запустити в Telegram</a>
+                  <a class="btn btn-secondary" data-bot-link="dropStore" href="https://t.me/unorazer" target="_blank" rel="noopener noreferrer">Запитати про запуск у Telegram ↗</a>
                 </div>
               </div>
             </article>
@@ -2496,11 +2579,12 @@
                     <span class="tg-sheet-title">BLADE · BOOKING</span>
                     <span>Mini App</span>
                   </div>
+                  <img class="mini-cover" src="MINIAPPS/barber-booking/assets/fade.webp" alt="" width="480" height="480" loading="lazy">
                   <div class="mini-ui-row">
                     <span>Стрижка + Борода · 60 хв</span>
                     <span>950 ₴</span>
                   </div>
-                  <div class="mini-ui-sub">Топ-барбер Олексій · ★ 4.9 · Сьогодні</div>
+                  <div class="mini-ui-sub">Топ-барбер Олексій · ★ 4.9</div>
                   <div class="mini-pills">
                     <span class="mini-pill">13:00</span>
                     <span class="mini-pill is-selected-copper">15:30</span>
@@ -2519,13 +2603,13 @@
                   </p>
                   <ul class="feature-tags">
                     <li>Покроковий флоу: послуга → барбер → час</li>
-                    <li>Горизонтальний календар і живі вільні вікна</li>
+                    <li>Календар найближчих днів і тестові години</li>
                     <li>Миттєве підтвердження із номером бронювання</li>
                   </ul>
                 </div>
                 <div class="product-actions">
                   <a class="btn btn-primary" data-clean-route="/miniapps/barber-booking" href="/miniapps/barber-booking" target="_blank" rel="noopener noreferrer">Відкрити демо ↗</a>
-                  <a class="btn btn-secondary" data-bot-link="barberBooking" href="https://t.me/unorazer" target="_blank" rel="noopener noreferrer">Запустити в Telegram</a>
+                  <a class="btn btn-secondary" data-bot-link="barberBooking" href="https://t.me/unorazer" target="_blank" rel="noopener noreferrer">Запитати про запуск у Telegram ↗</a>
                 </div>
               </div>
             </article>
@@ -2539,9 +2623,10 @@
                     <span class="tg-sheet-title">BREW · ORDER</span>
                     <span>Mini App</span>
                   </div>
+                  <img class="mini-cover" src="MINIAPPS/brew-order/assets/latte.webp" alt="" width="480" height="480" loading="lazy">
                   <div class="mini-ui-row">
-                    <span>Флет-вайт · Вівсяне молоко</span>
-                    <span>115 ₴</span>
+                    <span>Карамельний лате · Вівсяне молоко</span>
+                    <span>135 ₴</span>
                   </div>
                   <div class="mini-ui-sub">Лояльність: 4 з 6 кав до безкоштовної ●●●●○○</div>
                   <div class="mini-pills">
@@ -2549,7 +2634,7 @@
                     <span class="mini-pill is-selected-espresso">За 10 хв</span>
                     <span class="mini-pill">За 15 хв</span>
                   </div>
-                  <div class="mini-main-btn">Замовити без черги · 115 ₴</div>
+                  <div class="mini-main-btn">Замовити без черги · 135 ₴</div>
                 </div>
               </div>
               <div class="product-body">
@@ -2557,17 +2642,17 @@
                   <span class="card-mono-num">03 / 03 · Кав’ярні та take-away</span>
                   <h3 class="product-title">BREW Coffee — Кава до приходу гостя</h3>
                   <p class="product-desc">
-                    Теплий застосунок передзамовлення для локальних кав’ярень і пекарень: кастомізація об’єму, молока й сиропів, таймер готовності «Заберу за 5/10/15 хв» і вбудована картка лояльності.
+                    Передзамовлення кави й випічки. Оберіть розмір, молоко та час, коли заберете замовлення.
                   </p>
                   <ul class="feature-tags">
-                    <li>Кастомізація об’єму S/M/L, молока та додатків</li>
+                    <li>Розміри S/M/L і чотири види молока</li>
                     <li>Вибір точного часу приходу гостя без черги</li>
                     <li>Цифрова картка «4 з 6 кав до безкоштовної»</li>
                   </ul>
                 </div>
                 <div class="product-actions">
                   <a class="btn btn-primary" data-clean-route="/miniapps/brew-order" href="/miniapps/brew-order" target="_blank" rel="noopener noreferrer">Відкрити демо ↗</a>
-                  <a class="btn btn-secondary" data-bot-link="brewOrder" href="https://t.me/unorazer" target="_blank" rel="noopener noreferrer">Запустити в Telegram</a>
+                  <a class="btn btn-secondary" data-bot-link="brewOrder" href="https://t.me/unorazer" target="_blank" rel="noopener noreferrer">Запитати про запуск у Telegram ↗</a>
                 </div>
               </div>
             </article>
@@ -2607,7 +2692,7 @@
                   </ul>
                 </div>
                 <div class="product-actions">
-                  <a class="btn btn-primary" data-bot-link="quizBot" href="https://t.me/unorazer" target="_blank" rel="noopener noreferrer">Протестувати в TG ↗</a>
+                  <a class="btn btn-primary" data-bot-link="quizBot" href="https://t.me/unorazer" target="_blank" rel="noopener noreferrer">Запитати про бота в Telegram ↗</a>
                 </div>
               </div>
             </article>
@@ -2641,7 +2726,7 @@
                   </ul>
                 </div>
                 <div class="product-actions">
-                  <a class="btn btn-primary" data-bot-link="supportBot" href="https://t.me/unorazer" target="_blank" rel="noopener noreferrer">Протестувати в TG ↗</a>
+                  <a class="btn btn-primary" data-bot-link="supportBot" href="https://t.me/unorazer" target="_blank" rel="noopener noreferrer">Запитати про бота в Telegram ↗</a>
                 </div>
               </div>
             </article>
@@ -2676,7 +2761,7 @@
                   </ul>
                 </div>
                 <div class="product-actions">
-                  <a class="btn btn-primary" data-bot-link="funnelBot" href="https://t.me/unorazer" target="_blank" rel="noopener noreferrer">Протестувати в TG ↗</a>
+                  <a class="btn btn-primary" data-bot-link="funnelBot" href="https://t.me/unorazer" target="_blank" rel="noopener noreferrer">Запитати про бота в Telegram ↗</a>
                 </div>
               </div>
             </article>
@@ -2691,7 +2776,7 @@
         <div class="section-header reveal">
           <div class="section-header-copy">
             <span class="section-index">02 / Прозорі тарифи</span>
-            <h2 class="section-title">Фіксована вартість під вашу задачу</h2>
+            <h2 class="section-title">Вартість розробки</h2>
             <p class="section-sub">
               Без щомісячних абонплат конструкторам і без прихованих доплат за мобільну адаптацію чи підключення сповіщень у Telegram.
             </p>
@@ -2712,7 +2797,7 @@
               </div>
               <h3 class="price-title">Лендінг під ключ</h3>
               <div class="price-figure-row">
-                <span class="price-figure">від 4 500 грн</span>
+                <span class="price-figure">від 3 000 грн</span>
                 <span class="price-term">2–3 дні</span>
               </div>
               <p class="price-summary">
@@ -2727,7 +2812,7 @@
             </div>
             <a
               class="btn btn-secondary"
-              href="https://t.me/unorazer?text=%D0%9F%D1%80%D0%B8%D0%B2%D1%96%D1%82%2C%20%D0%94%D0%B5%D0%BD%D0%B8%D1%81%D0%B5!%20%D0%A6%D1%96%D0%BA%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%20%C2%AB%D0%9B%D0%B5%D0%BD%D0%B4%D1%96%D0%BD%D0%B3%20%D0%BF%D1%96%D0%B4%20%D0%BA%D0%BB%D1%8E%D1%87%20(%D0%B2%D1%96%D0%B4%204%20500%20%D0%B3%D1%80%D0%BD)%C2%BB."
+              href="https://t.me/unorazer?text=%D0%9F%D1%80%D0%B8%D0%B2%D1%96%D1%82%2C%20%D0%94%D0%B5%D0%BD%D0%B8%D1%81%D0%B5!%20%D0%A6%D1%96%D0%BA%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%20%C2%AB%D0%9B%D0%B5%D0%BD%D0%B4%D1%96%D0%BD%D0%B3%20%D0%BF%D1%96%D0%B4%20%D0%BA%D0%BB%D1%8E%D1%87%20(%D0%B2%D1%96%D0%B4%203%20000%20%D0%B3%D1%80%D0%BD)%C2%BB."
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -2744,7 +2829,7 @@
               </div>
               <h3 class="price-title">Сайт із калькулятором або Telegram-бот</h3>
               <div class="price-figure-row">
-                <span class="price-figure">від 7 500 грн</span>
+                <span class="price-figure">від 5 500 грн</span>
                 <span class="price-term">3–5 днів</span>
               </div>
               <p class="price-summary">
@@ -2759,7 +2844,7 @@
             </div>
             <a
               class="btn btn-accent"
-              href="https://t.me/unorazer?text=%D0%9F%D1%80%D0%B8%D0%B2%D1%96%D1%82%2C%20%D0%94%D0%B5%D0%BD%D0%B8%D1%81%D0%B5!%20%D0%A6%D1%96%D0%BA%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%20%C2%AB%D0%A1%D0%B0%D0%B9%D1%82%20%D1%96%D0%B7%20%D0%BA%D0%B0%D0%BB%D1%8C%D0%BA%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80%D0%BE%D0%BC%20%D0%B0%D0%B1%D0%BE%20Telegram-%D0%B1%D0%BE%D1%82%20(%D0%B2%D1%96%D0%B4%207%20500%20%D0%B3%D1%80%D0%BD)%C2%BB."
+              href="https://t.me/unorazer?text=%D0%9F%D1%80%D0%B8%D0%B2%D1%96%D1%82%2C%20%D0%94%D0%B5%D0%BD%D0%B8%D1%81%D0%B5!%20%D0%A6%D1%96%D0%BA%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%20%C2%AB%D0%A1%D0%B0%D0%B9%D1%82%20%D1%96%D0%B7%20%D0%BA%D0%B0%D0%BB%D1%8C%D0%BA%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80%D0%BE%D0%BC%20%D0%B0%D0%B1%D0%BE%20Telegram-%D0%B1%D0%BE%D1%82%20(%D0%B2%D1%96%D0%B4%205%20500%20%D0%B3%D1%80%D0%BD)%C2%BB."
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -2775,7 +2860,7 @@
               </div>
               <h3 class="price-title">Каталог або Telegram Mini App</h3>
               <div class="price-figure-row">
-                <span class="price-figure">від 9 500 грн</span>
+                <span class="price-figure">від 8 000 грн</span>
                 <span class="price-term">4–6 днів</span>
               </div>
               <p class="price-summary">
@@ -2790,7 +2875,7 @@
             </div>
             <a
               class="btn btn-secondary"
-              href="https://t.me/unorazer?text=%D0%9F%D1%80%D0%B8%D0%B2%D1%96%D1%82%2C%20%D0%94%D0%B5%D0%BD%D0%B8%D1%81%D0%B5!%20%D0%A6%D1%96%D0%BA%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%20%C2%AB%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%20%D0%B0%D0%B1%D0%BE%20Telegram%20Mini%20App%20(%D0%B2%D1%96%D0%B4%209%20500%20%D0%B3%D1%80%D0%BD)%C2%BB."
+              href="https://t.me/unorazer?text=%D0%9F%D1%80%D0%B8%D0%B2%D1%96%D1%82%2C%20%D0%94%D0%B5%D0%BD%D0%B8%D1%81%D0%B5!%20%D0%A6%D1%96%D0%BA%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%20%C2%AB%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%20%D0%B0%D0%B1%D0%BE%20Telegram%20Mini%20App%20(%D0%B2%D1%96%D0%B4%208%20000%20%D0%B3%D1%80%D0%BD)%C2%BB."
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -3037,12 +3122,14 @@
             const depth = (idx - activeIndex + total) % total;
             card.setAttribute('data-depth', String(depth));
             card.setAttribute('aria-hidden', depth === 0 ? 'false' : 'true');
+            card.querySelector('a').tabIndex = depth === 0 ? 0 : -1;
             card.style.transform = '';
             card.style.opacity = '';
             card.classList.remove('is-dragging', 'is-throwing-left', 'is-throwing-right');
           });
           dots.forEach((dot, idx) => {
             dot.classList.toggle('is-active', idx === activeIndex);
+            dot.setAttribute('aria-pressed', String(idx === activeIndex));
           });
         };
 
@@ -3069,10 +3156,12 @@
             const depth = (idx - activeIndex + total) % total;
             card.setAttribute('data-depth', String(depth));
             card.setAttribute('aria-hidden', depth === 0 ? 'false' : 'true');
+            card.querySelector('a').tabIndex = depth === 0 ? 0 : -1;
             card.style.transform = '';
           });
           dots.forEach((dot, idx) => {
             dot.classList.toggle('is-active', idx === activeIndex);
+            dot.setAttribute('aria-pressed', String(idx === activeIndex));
           });
 
           window.setTimeout(() => {
@@ -3082,10 +3171,10 @@
           }, 340);
         };
 
-        const stepNext = (dir = -1) => goToIndex(activeIndex + 1, dir);
+        const stepNext = () => goToIndex(activeIndex + 1, -1);
         const stepPrev = () => goToIndex(activeIndex - 1, 1);
 
-        if (nextBtn) nextBtn.addEventListener('click', () => stepNext(-1));
+        if (nextBtn) nextBtn.addEventListener('click', () => stepNext());
         if (prevBtn) prevBtn.addEventListener('click', () => stepPrev());
 
         dots.forEach((dot) => {
@@ -3110,13 +3199,14 @@
         document.addEventListener('keydown', (e) => {
           const tag = document.activeElement ? document.activeElement.tagName : '';
           if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+          if (e.target.closest?.('[role=tablist]')) return;
           const rect = stackEl.getBoundingClientRect();
           const inViewport = rect.bottom > 80 && rect.top < window.innerHeight - 80;
           if (!inViewport) return;
 
           if (e.key === 'ArrowRight') {
             e.preventDefault();
-            stepNext(-1);
+            stepNext();
           } else if (e.key === 'ArrowLeft') {
             e.preventDefault();
             stepPrev();
@@ -3213,7 +3303,7 @@
           const shouldSwipe = Math.abs(state.dx) > 54 || Math.abs(state.vx) > 0.45;
           if (shouldSwipe) {
             const dir = state.dx >= 0 ? 1 : -1;
-            goToIndex(activeIndex + 1, dir);
+            goToIndex(activeIndex + (dir < 0 ? 1 : -1), dir);
           } else {
             topCard.style.transform = '';
             if (nextCard) nextCard.style.transform = '';
@@ -3238,12 +3328,27 @@
       const globalDeviceToggle = document.getElementById('global-device-toggle');
 
       tabBtns.forEach((btn) => {
+        btn.addEventListener('keydown', (event) => {
+          const index = tabBtns.indexOf(btn);
+          const destinations = {
+            ArrowLeft: (index + tabBtns.length - 1) % tabBtns.length,
+            ArrowRight: (index + 1) % tabBtns.length,
+            Home: 0,
+            End: tabBtns.length - 1,
+          };
+          if (!Object.hasOwn(destinations, event.key)) return;
+          event.preventDefault();
+          const destination = tabBtns[destinations[event.key]];
+          destination.focus();
+          destination.click();
+        });
         btn.addEventListener('click', () => {
           const target = btn.getAttribute('data-tab');
           tabBtns.forEach((b) => {
             const active = b === btn;
             b.classList.toggle('is-active', active);
             b.setAttribute('aria-selected', active ? 'true' : 'false');
+            b.tabIndex = active ? 0 : -1;
           });
           Object.keys(tabPanels).forEach((key) => {
             const panel = tabPanels[key];

@@ -2897,3 +2897,20 @@ body::before {
   background: linear-gradient(180deg, rgba(7, 19, 34, 0.65) 0%, rgba(7, 19, 34, 0) 100%);
 }
 section[id] { scroll-margin-top: 88px; }
+
+/* The lodge search stays near the top of the first screen. */
+.hero__stage { justify-content: center; }
+.hero__grid { margin: 0; }
+.hero__title { max-width: 19ch; font-size: clamp(39px, 5.3vw, 80px); letter-spacing: -.048em; }
+.hero__capsule { border-radius: clamp(12px, 2vw, 28px); }
+@media (max-width: 960px) {
+  .hero__grid { display: contents; }
+  .hero__copy { order: 0; }
+  .booking-bar { order: 1; }
+  .hero__atmo { order: 2; }
+  .hero__stage { justify-content: flex-start; }
+}
+@media (max-width: 640px) {
+  .hero__chips { display: none; }
+  .hero__title { font-size: clamp(34px, 9.5vw, 48px); }
+}
